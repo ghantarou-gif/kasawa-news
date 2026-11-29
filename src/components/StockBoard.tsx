@@ -142,12 +142,12 @@ export function StockBoard() {
           {busy ? "作業中…" : "20本足す"}
         </button>
         <button className="open-btn px-5" type="button" onClick={addImagePost} disabled={busy}>
-          {busy ? "作業中…" : "画像つきを1本足す"}
+          {busy ? "作業中…" : "5万いいねの型で1本"}
         </button>
         <p className="text-sm text-muted">未使用 {unused}</p>
       </div>
       <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
-        未使用が上です。コピーすると済が付きます。夜3時（日本時間）に20本足します。画像つきは、その30分前に1本足します。画像は下書きです。投稿前に事実を見て、必要なら自分の写真に差し替えてください。
+        未使用が上です。コピーすると済が付きます。夜3時（日本時間）に20本足します。5万いいねの型は、その30分前に1本足します。台帳で5万を超えた投稿は短い一文と画像1枚でした。案内の長文は入れません。画像は下書きです。投稿前に事実を見て、必要なら自分の写真に差し替えてください。
       </p>
       {error ? (
         <p className="mt-3 text-sm text-accent" role="alert">

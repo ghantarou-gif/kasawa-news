@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { parseGeminiPost } from "../src/lib/studio/gemini-parse.ts";
+import { likeBarIssues } from "../src/lib/studio/like-bar.ts";
 import { readStockImage, saveStockImage } from "../src/lib/studio/stock-images.ts";
 
 const SAMPLE = `{
@@ -42,6 +43,31 @@ test("parseGeminiPost accepts a Japanese type name and invents one shot", () => 
 
 test("parseGeminiPost rejects an empty body", () => {
   assert.throws(() => parseGeminiPost('{"text":"   "}'), /empty post/);
+});
+
+test("like bar keeps a short measured post and rejects a travel guide", () => {
+  const short = likeBarIssues({
+    text: "For fifty eight years, my boss sliced beef as thin as paper.\nHe still checks the edge with his thumb.",
+    templateId: "B",
+    imageCount: 1,
+  });
+  assert.deepEqual(short, []);
+
+  const guide = likeBarIssues({
+    text: "There is a hidden gem nestled in Hokkaido. You should add it to your bucket list. The ship leaves at 9. Tickets are 3000 yen. Stay for the view and tell your friends this is why Japan is special. Bring a coat and come back in January when the ice is thick enough to walk.",
+    templateId: "A",
+    imageCount: 3,
+  });
+  assert.ok(guide.some((issue) => issue.includes("保存型")));
+  assert.ok(guide.some((issue) => issue.includes("パンフレット")));
+  assert.ok(guide.some((issue) => issue.includes("1枚")));
+
+  const address = likeBarIssues({
+    text: "Dear Muslims, there is something I want to say.\nThis kitchen still cooks the same broth.",
+    templateId: "B",
+    imageCount: 1,
+  });
+  assert.ok(address.some((issue) => issue.includes("呼びかけ")));
 });
 
 test("stock images round-trip on disk", async () => {

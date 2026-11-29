@@ -1,19 +1,17 @@
 import { geminiImage, geminiText } from "./gemini";
-import { parseGeminiPost } from "./gemini-parse";
+import { type DraftedPost, parseGeminiPost } from "./gemini-parse";
+import { likeBarIssues } from "./like-bar";
 import { loadPostSkill } from "./post-skill";
 import { appendStock, listStock } from "./stock";
 import { saveStockImage } from "./stock-images";
 import type { StockPost, StockShot } from "./types";
 
 const TOPICS = [
-  "網走の流氷砕氷船。型A。本人は現地に立っていない。",
-  "紋別の砕氷船。型A。網走の投稿とは船を変える。",
-  "蔵王の樹氷。型A。",
-  "層雲峡の氷瀑。型A。",
-  "白金青池の冬。型A。混雑と代替の時間帯が取れなければ数字は書かない。",
-  "知床の流氷ウォーク。型A。装備と案内の数字が取れなければ本文に入れない。",
-  "毎日同じ精度で回る日本の現場を型Bで。新幹線の車内清掃の既出の切り口は使わない。事件は書かない。",
-  "冬のコンビニで温かい食べ物。型C。たまごサンドの既出の観察は繰り返さない。",
+  "何十年も同じ作法を守っている東京の一人。年数と、その人が信じている一つの所作。顔は写さない。型Bの短文。",
+  "日本の小さな習慣を、感情の短い一行で始める。次の文で、物の名前と何が起きたかを書く。型B。画像1枚。",
+  "分または回数で割れる日本の仕事。全体を二つに分解するところで止める。長文の解説にしない。",
+  "一つの食べ物の切り方、温度、秒数。店名は確認できたときだけ。型Bの短文。",
+  "一つの動物、駅、道具が町の数字を変えた話。確認できない数字は本文に入れない。",
 ];
 
 function japanDateLabel(date = new Date()): string {
@@ -29,16 +27,27 @@ function userPrompt(topic: string, recent: string[]): string {
   const openings = recent.length > 0 ? recent.map((line) => `- ${line}`).join("\n") : "- （まだ無い）";
   return [
     `今日は${japanDateLabel()}です。おまかせで1本書いてください。質問はしないでください。`,
+    "ねらいはいいね5万の形です。このアカウントの台帳で5万を超えた投稿は短い一文でした。保存型の行き方案内は書かないでください。",
+    "本文は60〜320字。1行目に主張の全部を置く。",
+    "年数、分数、金額のどれかを入れる。確認できない数字は本文に入れず、感情の短い一行と具体的な物で書く。",
+    "画像はちょうど1枚。カルーセルにしない。",
+    "宗教、国籍、移民への呼びかけでは始めない。事件ニュースは書かない。",
+    "手本の本文はコピーしない。本人が現地に立った一文は書かない。",
     `ネタ: ${topic}`,
-    "本人はこの場所に立っていません。行った体の一文は禁止です。",
     "直近の書き出し（繰り返さない）:",
     openings,
     "出力は次のJSONオブジェクト1つだけ。説明文は付けない。",
-    '{"templateId":"A","templateName":"保存型","text":"英語本文。1文1行。段落のあいだは空行。","gloss":"日本語の確認。3行以内。","hooks":["書き出し案10個"],"images":[{"brief":"何を写すか（日本語）","prompt":"英語の写真プロンプト。文字・ロゴ・人物の顔は入れない"}],"facts":["確認した事実、または [要確認] と理由"]}',
-    "画像は景色・スポットなら3枚、仕組みや食なら1枚。",
-    "料金・時間・本数を確認できないときは本文に書かず、facts に [要確認] と書く。",
+    '{"templateId":"B","templateName":"拡散型","text":"英語本文","gloss":"日本語の確認。3行以内。","hooks":["書き出し案を3個"],"images":[{"brief":"何を写すか（日本語）","prompt":"英語の写真プロンプト。文字・ロゴ・人物の顔は入れない"}],"facts":["確認した事実、または [要確認] と理由"]}',
     "本文にURL、ハッシュタグ、絵文字の多用を入れない。",
   ].join("\n");
+}
+
+function barIssues(post: DraftedPost): string[] {
+  return likeBarIssues({
+    text: post.text,
+    templateId: post.templateId,
+    imageCount: post.images.length,
+  });
 }
 
 export async function generateGeminiStockPost(): Promise<StockPost> {
@@ -50,12 +59,28 @@ export async function generateGeminiStockPost(): Promise<StockPost> {
     .map((post) => post.text.split("\n").find((line) => line.trim())?.trim() ?? "")
     .filter(Boolean);
 
-  const drafted = parseGeminiPost(
-    await geminiText(
-      `${skill.text}\n\n上のスキルに従う。自動実行なので質問で止めず、7章の中身をJSONに入れる。`,
-      userPrompt(topic, recent),
-    ),
-  );
+  const instruction = `${skill.text}\n\n上のスキルに従う。自動実行なので質問で止めず、JSONだけ返す。今回のねらいはいいね5万の短文で、型B、画像1枚。`;
+  let drafted = parseGeminiPost(await geminiText(instruction, userPrompt(topic, recent)));
+  let issues = barIssues(drafted);
+  if (issues.length > 0) {
+    drafted = parseGeminiPost(
+      await geminiText(
+        instruction,
+        [
+          "直前の下書きは、いいね5万の形に届いていません。同じネタで書き直してください。",
+          issues.map((issue) => `- ${issue}`).join("\n"),
+          "直前の本文:",
+          drafted.text,
+          userPrompt(topic, recent),
+        ].join("\n"),
+      ),
+    );
+    issues = barIssues(drafted);
+  }
+  if (issues.length > 0) {
+    throw new Error(`5万いいねの型に届きません。${issues.join("、")}`);
+  }
+  drafted = { ...drafted, images: drafted.images.slice(0, 1) };
 
   const id = crypto.randomUUID();
   const started = Date.now();
