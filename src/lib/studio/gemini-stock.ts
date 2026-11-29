@@ -2,7 +2,7 @@ import { geminiImage, geminiText } from "./gemini";
 import { type DraftedPost, parseGeminiPost } from "./gemini-parse";
 import { likeBarIssues } from "./like-bar";
 import { loadPostSkill } from "./post-skill";
-import { appendStock, listStock } from "./stock";
+import { appendHits, listHits } from "./stock";
 import { saveStockImage } from "./stock-images";
 import type { StockPost, StockShot } from "./types";
 
@@ -52,7 +52,7 @@ function barIssues(post: DraftedPost): string[] {
 
 export async function generateGeminiStockPost(): Promise<StockPost> {
   const skill = loadPostSkill();
-  const existing = await listStock();
+  const existing = await listHits();
   const topic = TOPICS[existing.length % TOPICS.length];
   const recent = existing
     .slice(0, 12)
@@ -112,6 +112,6 @@ export async function generateGeminiStockPost(): Promise<StockPost> {
     createdAt: new Date().toISOString(),
     copiedAt: null,
   };
-  await appendStock([post]);
+  await appendHits([post]);
   return post;
 }

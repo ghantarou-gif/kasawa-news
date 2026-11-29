@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { memberRequestOpen } from "@/lib/studio/access";
-import { listStock } from "@/lib/studio/stock";
+import { findStockPost } from "@/lib/studio/stock";
 import { readStockImage } from "@/lib/studio/stock-images";
 
 export const dynamic = "force-dynamic";
@@ -18,8 +18,7 @@ export async function GET(
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 
-  const posts = await listStock();
-  const post = posts.find((item) => item.id === id);
+  const post = await findStockPost(id);
   const shot = post?.shots?.[index];
   if (!post || !shot?.stored) {
     return NextResponse.json({ error: "Not found." }, { status: 404 });

@@ -43,6 +43,7 @@ const dictionary = {
     memberNavFrequency: "投稿本数",
     memberNavTool: "構文メーカー",
     memberNavStock: "投稿在庫",
+    memberNavHits: "5万いいね",
     memberBlurbGuide: "投稿前に決める12の原則。",
     memberBlurbNews: "イスラム・ムスリム関連の見出しを自動収集。",
     memberBlurbSources: "拡散ネタを一次情報までたどった記録。",
@@ -51,6 +52,7 @@ const dictionary = {
     memberBlurbFrequency: "1日何本が伸びるかの集計。",
     memberBlurbTool: "構文を選んで下書きするメーカー。",
     memberBlurbStock: "夜3時に20本足す英語下書き。コピーすると済が付く。",
+    memberBlurbHits: "短い一文と画像1枚の下書き。夜2時30分に1本足す。",
     watchTitle: "イスラム・ムスリム情報 元ネタ帳",
     watchLead:
       "日本で拡散しているイスラム・ムスリム関連の投稿を、元の動画や発言までたどった記録です。新しいものが上です。",
@@ -177,6 +179,7 @@ const dictionary = {
     memberNavFrequency: "Posts per day",
     memberNavTool: "Template maker",
     memberNavStock: "Post stock",
+    memberNavHits: "50k likes",
     memberBlurbGuide: "Twelve principles before you write.",
     memberBlurbNews: "Auto-collected headlines about Islam and Muslims.",
     memberBlurbSources: "Viral claims traced back to primary sources.",
@@ -185,6 +188,7 @@ const dictionary = {
     memberBlurbFrequency: "How many posts a day actually grew.",
     memberBlurbTool: "Pick a template and draft in the browser.",
     memberBlurbStock: "Twenty English drafts added at 3:00 JST. Copying marks one done.",
+    memberBlurbHits: "Short posts with one image. One draft added at 2:30 JST.",
     watchTitle: "Islam and Muslims: source log",
     watchLead:
       "Viral posts in Japan about Islam and Muslims, traced back to the original video or statement. Newest first.",
