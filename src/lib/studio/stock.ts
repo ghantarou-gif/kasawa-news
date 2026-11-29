@@ -17,6 +17,32 @@ function isStockPost(value: unknown): value is StockPost {
   return typeof row.id === "string" && typeof row.text === "string";
 }
 
+function asShots(value: unknown): StockPost["shots"] {
+  if (!Array.isArray(value)) return undefined;
+  const shots = value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const row = item as { brief?: unknown; stored?: unknown; mime?: unknown };
+    if (typeof row.brief !== "string" || !row.brief.trim()) return [];
+    return [
+      {
+        brief: row.brief.trim(),
+        stored: row.stored === true,
+        mime: typeof row.mime === "string" ? row.mime : undefined,
+      },
+    ];
+  });
+  return shots.length > 0 ? shots : undefined;
+}
+
+function asHooks(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const hooks = value
+    .filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+    .map((item) => item.trim())
+    .slice(0, 10);
+  return hooks.length > 0 ? hooks : undefined;
+}
+
 function asPosts(value: unknown): StockPost[] {
   if (!Array.isArray(value)) return [];
   return value.filter(isStockPost).map((post) => ({
@@ -26,6 +52,9 @@ function asPosts(value: unknown): StockPost[] {
     templateName: post.templateName ?? "",
     createdAt: post.createdAt ?? new Date(0).toISOString(),
     copiedAt: post.copiedAt ?? null,
+    facts: typeof post.facts === "string" && post.facts.trim() ? post.facts.trim() : undefined,
+    hooks: asHooks(post.hooks),
+    shots: asShots(post.shots),
   }));
 }
 

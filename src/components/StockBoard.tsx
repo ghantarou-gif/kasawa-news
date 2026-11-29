@@ -110,6 +110,29 @@ export function StockBoard() {
     );
   }
 
+  async function addImagePost() {
+    setError("");
+    setBusy(true);
+    try {
+      if (useBrowser) {
+        throw new Error("画像つきの在庫は、サーバーの在庫画面で足します。");
+      }
+      const response = await fetch(stockUrl("/gemini"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      const payload = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(payload.error || "追加に失敗しました。");
+      const latest = await readApi();
+      if (latest) setPosts(latest);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "追加に失敗しました。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const unused = posts.filter((post) => !post.copiedAt).length;
 
   return (
@@ -118,10 +141,13 @@ export function StockBoard() {
         <button className="open-btn px-5" type="button" onClick={addTwenty} disabled={busy}>
           {busy ? "作業中…" : "20本足す"}
         </button>
+        <button className="open-btn px-5" type="button" onClick={addImagePost} disabled={busy}>
+          {busy ? "作業中…" : "画像つきを1本足す"}
+        </button>
         <p className="text-sm text-muted">未使用 {unused}</p>
       </div>
       <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
-        未使用が上です。コピーすると済が付きます。夜3時（日本時間）に20本足します。
+        未使用が上です。コピーすると済が付きます。夜3時（日本時間）に20本足します。画像つきは、その30分前に1本足します。画像は下書きです。投稿前に事実を見て、必要なら自分の写真に差し替えてください。
       </p>
       {error ? (
         <p className="mt-3 text-sm text-accent" role="alert">
@@ -142,7 +168,39 @@ export function StockBoard() {
               ) : null}
             </p>
             <pre className="mt-3 whitespace-pre-wrap font-sans text-[16px] leading-7">{post.text}</pre>
+            {post.shots && post.shots.length > 0 ? (
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                {post.shots.map((shot, index) => (
+                  <figure key={`${post.id}-${index}`}>
+                    {shot.stored ? (
+                      <img
+                        src={stockUrl(`/${post.id}/image/${index}`)}
+                        alt={shot.brief}
+                        className="aspect-[4/5] w-full rounded-xl object-cover"
+                      />
+                    ) : (
+                      <p className="rounded-xl border border-line px-3 py-6 text-sm text-muted">
+                        画像は未生成
+                      </p>
+                    )}
+                    <figcaption className="mt-2 text-sm leading-6 text-muted">{shot.brief}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : null}
             {post.gloss ? <p className="mt-3 text-sm leading-6 text-muted">{post.gloss}</p> : null}
+            {post.facts ? (
+              <pre className="mt-3 whitespace-pre-wrap font-sans text-sm leading-6 text-muted">
+                {post.facts}
+              </pre>
+            ) : null}
+            {post.hooks && post.hooks.length > 0 ? (
+              <ul className="mt-3 list-disc pl-5 text-sm leading-6 text-muted">
+                {post.hooks.map((hook) => (
+                  <li key={hook}>{hook}</li>
+                ))}
+              </ul>
+            ) : null}
             <button className="open-btn mt-4 px-5" type="button" onClick={() => copyPost(post)}>
               {copied === post.id ? "コピーしました" : "本文をコピー"}
             </button>
