@@ -51,6 +51,12 @@ export type HeadlineOption = {
   source: string;
 };
 
+export type StockShot = {
+  brief: string;
+  stored: boolean;
+  mime?: string;
+};
+
 export type StockPost = {
   id: string;
   text: string;
@@ -59,4 +65,10 @@ export type StockPost = {
   templateName: string;
   createdAt: string;
   copiedAt: string | null;
+  /** Japanese fact check, including items still marked 要確認. */
+  facts?: string;
+  /** Opening lines the skill asks for, so one can be swapped in before posting. */
+  hooks?: string[];
+  /** Photo briefs. `stored` means a generated draft image exists for that brief. */
+  shots?: StockShot[];
 };

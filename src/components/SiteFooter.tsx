@@ -20,8 +20,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <Link href={`/${locale}`} className="hover:text-accent">
             {copy.top}
           </Link>
-          <Link href={`/${locale}/travel`} className="hover:text-accent">
-            {copy.travel}
+          <Link href={`/${locale}/members/x/hits`} className="hover:text-accent">
+            {copy.memberNavHits}
           </Link>
           <a href={publicHref("/phrasebook.html")} className="hover:text-accent">
             {copy.phrasebook}

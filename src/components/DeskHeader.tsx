@@ -91,8 +91,8 @@ export function DeskHeader({
           <Link href={`/${locale}/election`} className="header-nav-link">
             {copy.election}
           </Link>
-          <Link href={`/${locale}/travel`} className="header-nav-link">
-            {copy.travel}
+          <Link href={`/${locale}/members/x/hits`} className="header-nav-link">
+            {copy.memberNavHits}
           </Link>
           <a href={publicHref("/phrasebook.html")} className="header-nav-link">
             {copy.phrasebook}

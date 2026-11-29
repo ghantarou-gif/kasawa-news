@@ -41,6 +41,9 @@ yarn-error.log*
 /data/headlines.json
 /data/pages-stories.json
 
+# local studio stock and generated draft images
+/.data/
+
 # vercel
 .vercel
 

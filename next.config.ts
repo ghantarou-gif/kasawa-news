@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 import { githubPages, githubPagesBasePath } from "./src/lib/hosting";
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/api/studio/stock/gemini": [
+      ".cursor/skills/japan-spot-culture-post/**",
+      "src/lib/studio/skills/**",
+    ],
+  },
   ...(githubPages
     ? {
         output: "export" as const,
