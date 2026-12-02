@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>HomeTL — スクロールでID、リプまで取得</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0f1117; --bg2: #1a1d27; --bg3: #22263a;
+  --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.15);
+  --text: #e8eaf6; --text2: #9ba3c7; --text3: #5a6390;
+  --accent: #7c6ffa; --accent2: #a78bfa;
+  --green: #22d3a0; --amber: #f0c14a; --gold: #ffe58a;
+}
+body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: var(--bg2); }
+.logo { width: 34px; height: 34px; background: #3a3114; color: var(--gold); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+header h1 { font-size: 16px; font-weight: 600; }
+header p { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.tools { margin-left: auto; display: flex; gap: 14px; }
+.tools a { color: var(--text2); font-size: 12px; text-decoration: none; }
+.tools a:hover { color: var(--accent2); }
+main { max-width: 920px; margin: 0 auto; padding: 22px 16px 64px; display: flex; flex-direction: column; gap: 16px; }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+h2 { font-size: 13px; letter-spacing: 0.04em; margin-bottom: 8px; }
+.lead, .note { color: var(--text2); font-size: 13px; line-height: 1.7; }
+.note { margin-top: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+a.bookmark {
+  display: inline-block; background: #3a3114; color: var(--gold); text-decoration: none;
+  border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700;
+}
+button, .ghost {
+  border-radius: 9px; font-size: 13px; font-weight: 650; cursor: pointer; font-family: inherit;
+}
+.primary { background: linear-gradient(135deg, var(--accent), #9b59f9); color: #fff; border: 0; padding: 10px 14px; }
+.gold { background: var(--amber); color: #1a1404; border: 0; padding: 10px 14px; }
+.ghost { background: transparent; color: var(--text2); border: 1px solid var(--border2); padding: 9px 12px; text-decoration: none; display: inline-block; }
+button:disabled { opacity: 0.45; cursor: default; }
+textarea {
+  width: 100%; min-height: 110px; margin-top: 10px; background: var(--bg3); color: var(--text);
+  border: 1px solid var(--border2); border-radius: 10px; padding: 10px; font: 12px/1.5 ui-monospace, monospace; resize: vertical;
+}
+textarea:focus, input:focus { outline: none; border-color: var(--accent); }
+#bookmarkUrl {
+  width: 100%; margin-top: 10px; background: var(--bg3); color: var(--text3);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: 11px/1.4 ui-monospace, monospace;
+}
+.drop { border: 1px dashed var(--border2); border-radius: 10px; padding: 10px; color: var(--text3); font-size: 12px; }
+.drop.over { border-color: var(--amber); color: var(--gold); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge { background: rgba(240,193,74,0.14); color: var(--gold); border: 1px solid rgba(240,193,74,0.35); border-radius: 999px; padding: 3px 8px; font-size: 12px; font-weight: 700; }
+.log { color: var(--text3); font-size: 12px; }
+.conv { display: flex; gap: 10px; padding: 12px 0; border-top: 1px solid var(--border); }
+.conv:first-child { border-top: 0; }
+.conv p { white-space: pre-wrap; font-size: 14px; line-height: 1.65; margin-top: 6px; }
+.meta { color: var(--text3); font-size: 12px; }
+.meta a { color: var(--accent2); }
+.thread, .replies { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.bit { font-size: 13px; line-height: 1.55; color: var(--text2); }
+.who { color: var(--text); font-weight: 650; }
+.failed { color: #f0a36b; }
+#list:empty { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TL</div>
+  <div>
+    <h1>HomeTL</h1>
+    <p>スクロールでポストID。そのあとスレッドとリプを取って、バズの材料にする。</p>
+  </div>
+  <nav class="tools">
+    <a href="buzz.html">バズ生成</a>
+    <a href="ja/">ニュース</a>
+  </nav>
+</header>
+<main>
+  <section class="card">
+    <h2>1. ホームにバーを出す</h2>
+    <p class="lead">パソコンは下のリンクをブックマークバーへドラッグする。スマホはURLをコピーして、ブックマークのアドレスをそれに差し替える。Xのアプリでは動かない。SafariかChromeで x.com/home を開き、そのブックマークを押すと、上に「HomeTL: 0件」が出る。指でスクロールしても、自動スクロールでも、見えたポストのIDが残る。保存でJSONが落ち、クリップボードにも入る。</p>
+    <div class="row">
+      <a class="bookmark" id="bookmarklet" href="#">HomeTLを記録</a>
+      <button class="ghost" id="copyBookmark" type="button">ブックマーク用URLをコピー</button>
+      <a class="ghost" href="hometl.js">userscript を開く</a>
+    </div>
+    <input id="bookmarkUrl" readonly aria-label="ブックマーク用URL">
+  </section>
+
+  <section class="card">
+    <h2>2. 保存したJSONを読む</h2>
+    <div class="drop" id="drop">JSONファイルをここに落とす。URLやIDを貼っても読める。</div>
+    <textarea id="raw" placeholder='{"kind":"hometl","ids":["123..."],"posts":[{"id":"123...","text":"見えていた文"}]}'></textarea>
+    <div class="row">
+      <button class="gold" id="load" type="button">読み込む</button>
+      <span class="badge" id="idCount">0件</span>
+      <span class="log" id="loadLog"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. 本文とリプを取得</h2>
+    <p class="lead">fxtwitter の会話API（/2/conversation）で、ルートまでのスレッドと、いいね順のリプを最大60件取る。検索式だと元ネタがエコーチェンバーにずれるので、ホームに並んでいたものだけを材料にする。</p>
+    <p class="note">syndication の埋め込みは1ポストだけでリプが入らない。ブラウザからはCORSで本文を読めないことが多いので、リプまで取れる会話APIを使う。一度に80件まで。</p>
+    <div class="row">
+      <button class="primary" id="fetch" type="button" disabled>スレッドとリプを取得</button>
+      <button class="ghost" id="stop" type="button" disabled>中止</button>
+      <span class="log" id="fetchLog"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="bar">
+      <h2 style="margin:0;">材料</h2>
+      <span class="badge" id="convCount">0会話</span>
+      <span style="flex:1;"></span>
+      <button class="ghost" id="copy" type="button">元ネタをコピー</button>
+      <button class="gold" id="buzz" type="button">バズ生成へ</button>
+      <button class="ghost" id="save" type="button">取得JSONを保存</button>
+    </div>
+    <p class="note" id="empty">IDを読み込むと、ここに会話が出る。チェックしたものをバズ生成の材料にする。元の文面はそのまま投稿しない。</p>
+    <div id="list"></div>
+  </section>
+</main>
+<script src="hometl-core.js"></script>
+<script>
+var core = window.HomeTLCore;
+var FETCH_CAP = 80;
+var PAGES = 2;
+var capture = { ids: [], snippets: {}, capturedAt: "" };
+var conversations = [];
+var checked = new Set();
+var errors = [];
+var abort = null;
+
+var bookmark = document.getElementById("bookmarklet");
+var scriptUrl = new URL("hometl.js", location.href).href;
+bookmark.href = "javascript:" +
+  "(function(){var s=document.createElement('script');s.src=" + JSON.stringify(scriptUrl) + ";document.documentElement.appendChild(s);})();";
+var bookmarkUrl = document.getElementById("bookmarkUrl");
+bookmarkUrl.value = bookmark.href;
+bookmark.addEventListener("click", function (event) {
+  event.preventDefault();
+  alert("パソコンはブックマークバーへドラッグ。スマホは「ブックマーク用URLをコピー」を使い、x.com/home でそのブックマークを押してください。");
+});
+document.getElementById("copyBookmark").addEventListener("click", function () {
+  var url = bookmark.href;
+  bookmarkUrl.value = url;
+  function show(message) {
+    document.getElementById("loadLog").textContent = message;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () {
+      show("ブックマーク用URLをコピーした");
+    }).catch(function () {
+      bookmarkUrl.focus();
+      bookmarkUrl.select();
+      show("下のURLを長押しでコピー");
+    });
+    return;
+  }
+  bookmarkUrl.focus();
+  bookmarkUrl.select();
+  show("下のURLを長押しでコピー");
+});
+
+function toast(message) {
+  document.getElementById("fetchLog").textContent = message;
+}
+
+function setIdCount() {
+  document.getElementById("idCount").textContent = capture.ids.length + "件";
+  document.getElementById("fetch").disabled = capture.ids.length === 0;
+}
+
+function loadCapture() {
+  capture = core.parseCapture(document.getElementById("raw").value);
+  setIdCount();
+  document.getElementById("loadLog").textContent = capture.ids.length
+    ? "IDを読み込んだ"
+    : "IDが見つからない";
+}
+
+document.getElementById("load").addEventListener("click", loadCapture);
+var drop = document.getElementById("drop");
+drop.addEventListener("dragover", function (event) {
+  event.preventDefault();
+  drop.classList.add("over");
+});
+drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+drop.addEventListener("drop", function (event) {
+  event.preventDefault();
+  drop.classList.remove("over");
+  var file = event.dataTransfer.files && event.dataTransfer.files[0];
+  if (!file) return;
+  file.text().then(function (text) {
+    document.getElementById("raw").value = text;
+    loadCapture();
+  });
+});
+
+function wait(ms) {
+  return new Promise(function (resolve) { setTimeout(resolve, ms); });
+}
+
+async function fetchPage(id, cursor, signal) {
+  var url = new URL("https://api.fxtwitter.com/2/conversation/" + id);
+  url.searchParams.set("ranking_mode", "likes");
+  url.searchParams.set("lang", "ja");
+  if (cursor) url.searchParams.set("cursor", cursor);
+  var res = await fetch(url, { signal: signal });
+  if (res.status === 429) {
+    await wait(1600);
+    res = await fetch(url, { signal: signal });
+  }
+  if (!res.ok) throw new Error(String(res.status));
+  return res.json();
+}
+
+async function fetchConversation(id, signal) {
+  var pages = [];
+  var cursor = null;
+  for (var i = 0; i < PAGES; i++) {
+    var page = await fetchPage(id, cursor, signal);
+    pages.push(page);
+    var got = core.mergePages(pages);
+    if (got && got.replies.length >= core.MAX_REPLIES) break;
+    cursor = page.cursor && page.cursor.bottom;
+    if (!cursor) break;
+  }
+  return core.mergePages(pages);
+}
+
+function snippetItem(id) {
+  var text = capture.snippets[id] || "";
+  var post = {
+    id: id,
+    url: "https://x.com/i/status/" + id,
+    text: text,
+    authorName: "",
+    screenName: "",
+    likes: null,
+    replyCount: null,
+    reposts: null,
+    createdAt: "",
+    replyingTo: null,
+    quote: null,
+    note: "",
+  };
+  return { status: post, thread: text ? [post] : [], replies: [], capturedIds: [id], failed: true };
+}
+
+async function pull() {
+  var ids = capture.ids.slice(0, FETCH_CAP);
+  var skipped = capture.ids.length - ids.length;
+  abort = new AbortController();
+  document.getElementById("fetch").disabled = true;
+  document.getElementById("stop").disabled = false;
+  var covered = new Set();
+  var found = [];
+  var failed = [];
+  var cursor = 0;
+  var finished = 0;
+
+  async function worker() {
+    while (cursor < ids.length) {
+      if (abort.signal.aborted) return;
+      var id = ids[cursor++];
+      if (covered.has(id)) {
+        finished++;
+        continue;
+      }
+      covered.add(id);
+      try {
+        var conv = await fetchConversation(id, abort.signal);
+        if (!conv || !conv.status) throw new Error("empty");
+        core.coveredIds(conv).forEach(function (seen) { covered.add(seen); });
+        found.push(conv);
+      } catch (error) {
+        if (abort.signal.aborted) return;
+        failed.push({ id: id, message: error.message || "failed" });
+        if (capture.snippets[id]) found.push(snippetItem(id));
+      }
+      finished++;
+      toast("取得 " + finished + " / " + ids.length);
+    }
+  }
+
+  await Promise.all([worker(), worker()]);
+  var stopped = abort.signal.aborted;
+  var seenRoot = new Set();
+  conversations = [];
+  found.forEach(function (conv) {
+    var root = (conv.thread[0] && conv.thread[0].id) || (conv.status && conv.status.id);
+    if (!root || seenRoot.has(root)) return;
+    seenRoot.add(root);
+    var have = new Set(core.coveredIds(conv));
+    conv.capturedIds = ids.filter(function (item) { return have.has(item); });
+    if (!conv.capturedIds.length && conv.failed) conv.capturedIds = [root];
+    conversations.push(conv);
+  });
+  conversations.sort(function (a, b) {
+    function at(conv) {
+      var have = new Set(conv.capturedIds || []);
+      for (var i = 0; i < ids.length; i++) if (have.has(ids[i])) return i;
+      return ids.length;
+    }
+    return at(a) - at(b);
+  });
+  var ranked = conversations.slice().sort(function (a, b) {
+    return ((b.status && b.status.likes) || 0) - ((a.status && a.status.likes) || 0);
+  });
+  checked = new Set(ranked.slice(0, 12).map(function (conv) { return conv.status.id; }));
+  errors = failed;
+  render();
+  document.getElementById("fetch").disabled = capture.ids.length === 0;
+  document.getElementById("stop").disabled = true;
+  var tail = skipped ? "（先頭" + FETCH_CAP + "件まで）" : "";
+  toast(stopped
+    ? "中止した。" + conversations.length + "会話まで取得"
+    : conversations.length + "会話。取れなかったID " + failed.length + "件" + tail);
+  try {
+    sessionStorage.setItem("nyanchu-hometl-result", JSON.stringify({
+      capturedAt: capture.capturedAt,
+      conversations: conversations,
+      errors: errors,
+      checked: Array.from(checked),
+    }));
+  } catch (error) {}
+}
+
+document.getElementById("fetch").addEventListener("click", function () {
+  pull().catch(function (error) {
+    if (error && error.name === "AbortError") toast("中止した");
+    else toast("取得に失敗した");
+    document.getElementById("fetch").disabled = capture.ids.length === 0;
+    document.getElementById("stop").disabled = true;
+  });
+});
+document.getElementById("stop").addEventListener("click", function () {
+  if (abort) abort.abort();
+});
+
+function safeUrl(url, id) {
+  return typeof url === "string" && /^https:\/\//i.test(url) ? url : "https://x.com/i/status/" + id;
+}
+function esc(text) {
+  return String(text == null ? "" : text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+function who(post) {
+  return post && post.screenName ? "@" + post.screenName : "ポスト";
+}
+function stats(post) {
+  var bits = [];
+  if (!post) return "";
+  if (post.likes != null) bits.push("いいね " + post.likes);
+  if (post.replyCount != null) bits.push("リプ " + post.replyCount);
+  if (post.reposts != null) bits.push("リポスト " + post.reposts);
+  return bits.join(" · ");
+}
+
+function render() {
+  document.getElementById("convCount").textContent = conversations.length + "会話";
+  document.getElementById("empty").style.display = conversations.length ? "none" : "block";
+  var list = document.getElementById("list");
+  var blocks = conversations.map(function (conv) {
+    var head = (conv.thread && conv.thread[0]) || conv.status;
+    var on = checked.has(head.id);
+    var thread = (conv.thread || []).map(function (post, index) {
+      return "<div class='bit'><span class='who'>" + (index + 1) + ". " + esc(who(post)) + "</span> " + esc(post.text) + "</div>";
+    }).join("");
+    var replies = conv.replies || [];
+    var shown = replies.slice(0, 5).map(function (post) {
+      var like = post.likes != null ? " · いいね " + post.likes : "";
+      return "<div class='bit'><span class='who'>" + esc(who(post)) + esc(like) + "</span> " + esc(post.text) + "</div>";
+    }).join("");
+    var more = replies.length > 5
+      ? "<button type='button' class='ghost more' data-more='" + esc(head.id) + "' style='margin-top:8px;'>リプ残り " + (replies.length - 5) + "件</button>"
+      : "";
+    var quote = head.quote && head.quote.text
+      ? "<div class='bit'>引用 " + esc(who(head.quote)) + ": " + esc(head.quote.text) + "</div>"
+      : "";
+    var note = head.note ? "<div class='bit'>コミュニティノート: " + esc(head.note) + "</div>" : "";
+    var fail = conv.failed ? "<div class='failed'>本文APIは取れなかった。スクロール中に見えていた文だけ。</div>" : "";
+    return "<article class='conv' data-id='" + esc(head.id) + "'>" +
+      "<input type='checkbox' " + (on ? "checked" : "") + " aria-label='材料にする'>" +
+      "<div>" + fail +
+      "<div class='meta'>" + esc(who(head)) + " · " + esc(stats(head)) +
+      " · <a href='" + esc(safeUrl(head.url, head.id)) + "' target='_blank' rel='noopener noreferrer'>開く</a></div>" +
+      "<div class='thread'>" + thread + quote + note + "</div>" +
+      (shown ? "<div class='replies'>" + shown + "</div>" : "") + more +
+      "</div></article>";
+  }).join("");
+  var err = errors.length
+    ? "<p class='note'>取れなかったID: " + errors.map(function (item) {
+        return esc(item.id) + "（" + esc(item.message) + "）";
+      }).join("、") + "</p>"
+    : "";
+  list.innerHTML = err + blocks;
+}
+
+document.getElementById("list").addEventListener("change", function (event) {
+  var box = event.target;
+  if (box.type !== "checkbox") return;
+  var article = box.closest(".conv");
+  if (!article) return;
+  if (box.checked) checked.add(article.dataset.id);
+  else checked.delete(article.dataset.id);
+});
+document.getElementById("list").addEventListener("click", function (event) {
+  var button = event.target.closest("[data-more]");
+  if (!button) return;
+  var conv = conversations.find(function (item) {
+    var head = (item.thread && item.thread[0]) || item.status;
+    return head && head.id === button.dataset.more;
+  });
+  if (!conv) return;
+  var holder = button.parentElement.querySelector(".replies");
+  holder.innerHTML = (conv.replies || []).map(function (post) {
+    var like = post.likes != null ? " · いいね " + post.likes : "";
+    return "<div class='bit'><span class='who'>" + esc(who(post)) + esc(like) + "</span> " + esc(post.text) + "</div>";
+  }).join("");
+  button.remove();
+});
+
+function selectedItems() {
+  return conversations.filter(function (conv) {
+    var head = (conv.thread && conv.thread[0]) || conv.status;
+    return head && checked.has(head.id);
+  }).map(function (conv) {
+    return {
+      status: conv.status,
+      thread: conv.thread,
+      replies: conv.replies,
+      snippet: capture.snippets[conv.status.id] || "",
+    };
+  });
+}
+function seedText() {
+  return core.formatSeed({
+    capturedAt: capture.capturedAt || new Date().toISOString(),
+    replyLimit: core.SEED_REPLIES,
+    items: selectedItems(),
+  });
+}
+document.getElementById("copy").addEventListener("click", function () {
+  var text = seedText();
+  if (!text.trim() || !selectedItems().length) { toast("会話を選んでください"); return; }
+  navigator.clipboard.writeText(text).then(function () {
+    toast("元ネタをコピーした");
+  }).catch(function () {
+    toast("コピーできなかった");
+  });
+});
+document.getElementById("buzz").addEventListener("click", function () {
+  var text = seedText();
+  if (!selectedItems().length) { toast("会話を選んでください"); return; }
+  try { localStorage.setItem("nyanchu-hometl-seed", text); } catch (error) {}
+  location.href = "buzz.html?from=hometl";
+});
+document.getElementById("save").addEventListener("click", function () {
+  if (!conversations.length) { toast("先に取得してください"); return; }
+  var payload = {
+    kind: "hometl-fetched",
+    via: "https://api.fxtwitter.com/2/conversation/{id}",
+    capturedAt: capture.capturedAt || new Date().toISOString(),
+    conversations: conversations,
+    errors: errors,
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "hometl-fetched.json";
+  link.click();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 1500);
+});
+
+try {
+  var restored = JSON.parse(sessionStorage.getItem("nyanchu-hometl-result") || "null");
+  if (restored && Array.isArray(restored.conversations) && restored.conversations.length) {
+    conversations = restored.conversations;
+    errors = restored.errors || [];
+    checked = new Set(restored.checked || []);
+    capture.capturedAt = restored.capturedAt || "";
+    render();
+    toast("さきほどの取得を表示している");
+  }
+} catch (error) {}
+setIdCount();
+</script>
+</body>
+</html>
