@@ -44,6 +44,17 @@ const nextConfig: NextConfig = {
               destination: "/buzz.html",
               permanent: false,
             },
+            { source: "/hometl", destination: "/hometl.html", permanent: false },
+            {
+              source: "/:locale(ja|en)/hometl",
+              destination: "/hometl.html",
+              permanent: false,
+            },
+            {
+              source: "/:locale(ja|en)/hometl.html",
+              destination: "/hometl.html",
+              permanent: false,
+            },
           ];
         },
         async headers() {
