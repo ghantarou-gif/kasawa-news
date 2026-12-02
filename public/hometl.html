@@ -43,7 +43,11 @@ textarea {
   width: 100%; min-height: 110px; margin-top: 10px; background: var(--bg3); color: var(--text);
   border: 1px solid var(--border2); border-radius: 10px; padding: 10px; font: 12px/1.5 ui-monospace, monospace; resize: vertical;
 }
-textarea:focus { outline: none; border-color: var(--accent); }
+textarea:focus, input:focus { outline: none; border-color: var(--accent); }
+#bookmarkUrl {
+  width: 100%; margin-top: 10px; background: var(--bg3); color: var(--text3);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: 11px/1.4 ui-monospace, monospace;
+}
 .drop { border: 1px dashed var(--border2); border-radius: 10px; padding: 10px; color: var(--text3); font-size: 12px; }
 .drop.over { border-color: var(--amber); color: var(--gold); }
 .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -76,11 +80,13 @@ textarea:focus { outline: none; border-color: var(--accent); }
 <main>
   <section class="card">
     <h2>1. ホームにバーを出す</h2>
-    <p class="lead">下のリンクをブックマークバーへドラッグする。x.com/home を開いて押すと、画面の上に「HomeTL: 0件」が出る。手でスクロールしても、自動スクロールでも、見えたポストのIDが残る。保存でJSONが落ち、クリップボードにも入る。</p>
+    <p class="lead">パソコンは下のリンクをブックマークバーへドラッグする。スマホはURLをコピーして、ブックマークのアドレスをそれに差し替える。Xのアプリでは動かない。SafariかChromeで x.com/home を開き、そのブックマークを押すと、上に「HomeTL: 0件」が出る。指でスクロールしても、自動スクロールでも、見えたポストのIDが残る。保存でJSONが落ち、クリップボードにも入る。</p>
     <div class="row">
       <a class="bookmark" id="bookmarklet" href="#">HomeTLを記録</a>
+      <button class="ghost" id="copyBookmark" type="button">ブックマーク用URLをコピー</button>
       <a class="ghost" href="hometl.js">userscript を開く</a>
     </div>
+    <input id="bookmarkUrl" readonly aria-label="ブックマーク用URL">
   </section>
 
   <section class="card">
@@ -133,9 +139,31 @@ var bookmark = document.getElementById("bookmarklet");
 var scriptUrl = new URL("hometl.js", location.href).href;
 bookmark.href = "javascript:" +
   "(function(){var s=document.createElement('script');s.src=" + JSON.stringify(scriptUrl) + ";document.documentElement.appendChild(s);})();";
+var bookmarkUrl = document.getElementById("bookmarkUrl");
+bookmarkUrl.value = bookmark.href;
 bookmark.addEventListener("click", function (event) {
   event.preventDefault();
-  alert("ブックマークバーへドラッグして、x.com/home で押してください。");
+  alert("パソコンはブックマークバーへドラッグ。スマホは「ブックマーク用URLをコピー」を使い、x.com/home でそのブックマークを押してください。");
+});
+document.getElementById("copyBookmark").addEventListener("click", function () {
+  var url = bookmark.href;
+  bookmarkUrl.value = url;
+  function show(message) {
+    document.getElementById("loadLog").textContent = message;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () {
+      show("ブックマーク用URLをコピーした");
+    }).catch(function () {
+      bookmarkUrl.focus();
+      bookmarkUrl.select();
+      show("下のURLを長押しでコピー");
+    });
+    return;
+  }
+  bookmarkUrl.focus();
+  bookmarkUrl.select();
+  show("下のURLを長押しでコピー");
 });
 
 function toast(message) {
