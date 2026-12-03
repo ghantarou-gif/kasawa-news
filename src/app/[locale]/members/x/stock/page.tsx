@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MemberChrome } from "@/components/MemberChrome";
-import { StoryStock } from "@/components/StoryStock";
-import { t } from "@/lib/i18n";
+import { StockBoard } from "@/components/StockBoard";
 import { isLocale } from "@/lib/locale";
+import { stockPageDescription, stockPageTitle } from "@/lib/studio/stock-shelves";
+import { shelfCounts } from "@/lib/studio/stock";
 
 export async function generateMetadata({
   params,
@@ -12,10 +13,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const copy = t(locale);
   return {
-    title: `${copy.memberNavStock} · ${copy.memberTitle}`,
-    description: copy.memberBlurbStock,
+    title: stockPageTitle(locale, "story"),
+    description: stockPageDescription(locale, "story"),
     robots: { index: false, follow: false },
   };
 }
@@ -30,11 +30,10 @@ export default async function MemberStockPage({
   const { locale } = await params;
   const { genre } = await searchParams;
   if (!isLocale(locale)) notFound();
-  const copy = t(locale);
 
   return (
-    <MemberChrome locale={locale} current="stock" title={copy.memberNavStock}>
-      <StoryStock locale={locale} initialGenre={typeof genre === "string" ? genre : undefined} />
+    <MemberChrome locale={locale} current="stock" title="投稿在庫">
+      <StockBoard shelf="story" genre={typeof genre === "string" ? genre : ""} counts={await shelfCounts()} />
     </MemberChrome>
   );
 }
