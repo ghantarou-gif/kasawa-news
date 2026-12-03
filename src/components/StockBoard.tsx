@@ -14,6 +14,9 @@ function compareStock(a: StockPost, b: StockPost): number {
   const aCopied = a.copiedAt ? 1 : 0;
   const bCopied = b.copiedAt ? 1 : 0;
   if (aCopied !== bCopied) return aCopied - bCopied;
+  const aBookmark = a.source === "bookmark" ? 0 : 1;
+  const bBookmark = b.source === "bookmark" ? 0 : 1;
+  if (aBookmark !== bBookmark) return aBookmark - bBookmark;
   return b.createdAt.localeCompare(a.createdAt);
 }
 
@@ -121,7 +124,7 @@ export function StockBoard() {
         <p className="text-sm text-muted">未使用 {unused}</p>
       </div>
       <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
-        未使用が上です。コピーすると済が付きます。夜3時（日本時間）に20本足します。
+        未使用が上です。ブクマ由来はそのさらに上です。コピーすると済が付きます。夜3時（日本時間）に20本足します。言い回しと文の並びを変えたものだけ在庫に入り、リンクだけ・宣伝・あいさつ・自分の投稿は入りません。
       </p>
       {error ? (
         <p className="mt-3 text-sm text-accent" role="alert">
@@ -137,6 +140,11 @@ export function StockBoard() {
           >
             <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-accent">
               {post.templateName || "ポスト"}
+              {post.source === "bookmark" ? (
+                <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-[11px] text-paper">
+                  ブクマ
+                </span>
+              ) : null}
               {post.copiedAt ? (
                 <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[11px] text-paper">済</span>
               ) : null}

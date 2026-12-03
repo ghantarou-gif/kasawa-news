@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getStore } from "@netlify/blobs";
+import { BOOKMARK_DRAFTS } from "./bookmark-drafts";
 import type { StockPost } from "./types";
 
 const STORE = "studio-stock";
@@ -26,6 +27,7 @@ function asPosts(value: unknown): StockPost[] {
     templateName: post.templateName ?? "",
     createdAt: post.createdAt ?? new Date(0).toISOString(),
     copiedAt: post.copiedAt ?? null,
+    source: post.source === "bookmark" ? "bookmark" : undefined,
   }));
 }
 
@@ -34,6 +36,9 @@ export function sortStock(posts: StockPost[]): StockPost[] {
     const aCopied = a.copiedAt ? 1 : 0;
     const bCopied = b.copiedAt ? 1 : 0;
     if (aCopied !== bCopied) return aCopied - bCopied;
+    const aBookmark = a.source === "bookmark" ? 0 : 1;
+    const bBookmark = b.source === "bookmark" ? 0 : 1;
+    if (aBookmark !== bBookmark) return aBookmark - bBookmark;
     return b.createdAt.localeCompare(a.createdAt);
   });
 }
@@ -66,8 +71,18 @@ async function writeAll(posts: StockPost[]): Promise<void> {
   await store.setJSON(KEY, posts);
 }
 
+function missingBookmarkDrafts(posts: StockPost[]): StockPost[] {
+  const known = new Set(posts.map((post) => post.id));
+  return BOOKMARK_DRAFTS.filter((post) => !known.has(post.id));
+}
+
 export async function listStock(): Promise<StockPost[]> {
-  return sortStock(await readAll());
+  const posts = await readAll();
+  const missing = missingBookmarkDrafts(posts);
+  if (missing.length === 0) return sortStock(posts);
+  const next = [...missing, ...posts];
+  await writeAll(next);
+  return sortStock(next);
 }
 
 export async function appendStock(items: StockPost[]): Promise<StockPost[]> {

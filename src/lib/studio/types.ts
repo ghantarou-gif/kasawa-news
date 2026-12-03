@@ -59,4 +59,5 @@ export type StockPost = {
   templateName: string;
   createdAt: string;
   copiedAt: string | null;
+  source?: "bookmark";
 };

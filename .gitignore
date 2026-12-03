@@ -40,6 +40,7 @@ yarn-error.log*
 # local headline archive and static-export story cache
 /data/headlines.json
 /data/pages-stories.json
+/.data/
 
 # vercel
 .vercel

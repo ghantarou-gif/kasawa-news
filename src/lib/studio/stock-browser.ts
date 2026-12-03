@@ -1,3 +1,4 @@
+import { BOOKMARK_DRAFTS } from "./bookmark-drafts";
 import { TANPUKUNOKAMI } from "./tanpukunokami";
 import type { StockPost } from "./types";
 
@@ -133,6 +134,7 @@ function asPosts(value: unknown): StockPost[] {
         templateName: row.templateName ?? "",
         createdAt: row.createdAt ?? new Date(0).toISOString(),
         copiedAt: row.copiedAt ?? null,
+        source: row.source === "bookmark" ? "bookmark" : undefined,
       },
     ];
   });
@@ -143,8 +145,19 @@ function sortStock(posts: StockPost[]): StockPost[] {
     const aCopied = a.copiedAt ? 1 : 0;
     const bCopied = b.copiedAt ? 1 : 0;
     if (aCopied !== bCopied) return aCopied - bCopied;
+    const aBookmark = a.source === "bookmark" ? 0 : 1;
+    const bBookmark = b.source === "bookmark" ? 0 : 1;
+    if (aBookmark !== bBookmark) return aBookmark - bBookmark;
     return b.createdAt.localeCompare(a.createdAt);
   });
+}
+
+export function absorbBookmarkDrafts(): StockPost[] {
+  const existing = readBrowserStock();
+  const known = new Set(existing.map((post) => post.id));
+  const added = BOOKMARK_DRAFTS.filter((post) => !known.has(post.id));
+  if (added.length === 0) return sortStock(existing);
+  return writeBrowserStock([...added, ...existing]);
 }
 
 export function readBrowserStock(): StockPost[] {
@@ -221,9 +234,10 @@ export function japanDayKey(date = new Date()): string {
 }
 
 export function maybeNightlyBrowserStock(): StockPost[] {
+  const withBookmarks = absorbBookmarkDrafts();
   const today = japanDayKey();
   try {
-    if (localStorage.getItem(NIGHTLY_KEY) === today) return readBrowserStock();
+    if (localStorage.getItem(NIGHTLY_KEY) === today) return withBookmarks;
     localStorage.setItem(NIGHTLY_KEY, today);
   } catch {
     return addBrowserDrafts(STOCK_NIGHTLY);
