@@ -23,12 +23,18 @@ export async function collectOverseas(limit?: number): Promise<CollectReport> {
   }
   const now = new Date();
   const source = createXClient(token, config.replySample);
+  const state = await readOverseas();
   const result = await runCollect({
     config,
-    state: await readOverseas(),
+    state,
     now,
     limit: clampLimit(limit, config.maxCandidates),
-    search: () => source.searchPosts(recentPostQuery(config.minLikes), searchStartTime(now, config.maxAgeDays)),
+    search: () =>
+      source.searchPosts(
+        recentPostQuery(config.minLikes),
+        searchStartTime(now, config.maxAgeDays),
+        state.archiveUntil,
+      ),
     replies: (postId) => source.searchReplies(postId),
   });
   await writeOverseas(result.state);

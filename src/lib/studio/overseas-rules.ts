@@ -136,6 +136,8 @@ export type OverseasState = {
   updatedAt: string | null;
   posts: OverseasPost[];
   skipped: SkippedPost[];
+  /** Next archive search stops here and continues with older posts. */
+  archiveUntil?: string | null;
 };
 
 export type BuzzConfig = {
@@ -183,7 +185,7 @@ export type CollectReport = {
 
 const DEFAULTS = {
   minLikes: 5000,
-  maxAgeDays: 7,
+  maxAgeDays: 3650,
   minEnglishRatio: 0.3,
   minReplies: 8,
   minEnglishReplies: 3,
@@ -219,7 +221,7 @@ function ratioFrom(env: Record<string, string | undefined>, name: string, fallba
 export function readBuzzConfig(env: Record<string, string | undefined> = process.env): BuzzConfig {
   return {
     minLikes: intFrom(env, "X_BUZZ_MIN_LIKES", DEFAULTS.minLikes, 1, 1_000_000),
-    maxAgeDays: intFrom(env, "X_BUZZ_MAX_AGE_DAYS", DEFAULTS.maxAgeDays, 1, 7),
+    maxAgeDays: intFrom(env, "X_BUZZ_MAX_AGE_DAYS", DEFAULTS.maxAgeDays, 1, 3660),
     minEnglishRatio: ratioFrom(env, "X_BUZZ_MIN_EN_RATIO", DEFAULTS.minEnglishRatio),
     minReplies: intFrom(env, "X_BUZZ_MIN_REPLIES", DEFAULTS.minReplies, 1, 100),
     minEnglishReplies: intFrom(env, "X_BUZZ_MIN_ENGLISH", DEFAULTS.minEnglishReplies, 1, 5),
@@ -521,7 +523,15 @@ export function readNextToken(body: unknown): string {
 }
 
 function emptyState(): OverseasState {
-  return { updatedAt: null, posts: [], skipped: [] };
+  return { updatedAt: null, posts: [], skipped: [], archiveUntil: null };
+}
+
+function oldestCreatedAt(posts: RawPost[]): string | null {
+  let oldest: string | null = null;
+  for (const post of posts) {
+    if (!oldest || post.createdAt < oldest) oldest = post.createdAt;
+  }
+  return oldest;
 }
 
 function blocksRecheck(row: SkippedPost, now: Date): boolean {
@@ -686,7 +696,15 @@ export async function runCollect(input: {
     state.skipped.filter((row) => blocksRecheck(row, now)).map((row) => row.id),
   );
   const remaining = candidates.filter((post) => !postIds.has(post.id) && !blockedAfter.has(post.id)).length;
-  state = { ...state, updatedAt: now.toISOString() };
+  const floor = searchStartTime(now, config.maxAgeDays);
+  let archiveUntil = input.state.archiveUntil ?? null;
+  if (found.length === 0) {
+    archiveUntil = null;
+  } else if (remaining === 0 && !rateLimited) {
+    const oldest = oldestCreatedAt(found);
+    archiveUntil = oldest && oldest > floor ? oldest : null;
+  }
+  state = { ...state, updatedAt: now.toISOString(), archiveUntil };
 
   return {
     state,

@@ -84,7 +84,7 @@ function englishBatch(count: number, english: number): RawReply[] {
 test("defaults and env overrides", () => {
   const defaults = readBuzzConfig({});
   assert.equal(defaults.minLikes, 5000);
-  assert.equal(defaults.maxAgeDays, 7);
+  assert.equal(defaults.maxAgeDays, 3650);
   assert.equal(defaults.minEnglishRatio, 0.3);
   assert.equal(defaults.maxFollowers, 500_000);
   const custom = readBuzzConfig({
@@ -95,18 +95,19 @@ test("defaults and env overrides", () => {
     X_BUZZ_MAX_FOLLOWERS: "0",
   });
   assert.equal(custom.minLikes, 8000);
-  assert.equal(custom.maxAgeDays, 7);
+  assert.equal(custom.maxAgeDays, 14);
   assert.equal(custom.minEnglishRatio, 0.3);
   assert.equal(custom.maxFollowers, 0);
   assert.deepEqual(custom.excludeHandles, ["foo", "bar"]);
   assert.equal(readBuzzConfig({ X_BUZZ_MIN_EN_RATIO: "nope" }).minEnglishRatio, 0.3);
 });
 
-test("search window stays inside the recent-search limit", () => {
+test("search window covers about ten years", () => {
   assert.equal(recentPostQuery(5000), "lang:ja -is:retweet -is:reply min_faves:5000");
-  const start = Date.parse(searchStartTime(NOW, 7));
-  assert.ok(NOW.getTime() - start < 7 * 24 * 60 * 60 * 1000);
-  assert.ok(NOW.getTime() - start > 6 * 24 * 60 * 60 * 1000);
+  const start = Date.parse(searchStartTime(NOW, 3650));
+  const span = NOW.getTime() - start;
+  assert.ok(span > 9.5 * 365 * 24 * 60 * 60 * 1000);
+  assert.ok(span < 10.5 * 365 * 24 * 60 * 60 * 1000);
 });
 
 test("excludes media, companies, and huge accounts", () => {

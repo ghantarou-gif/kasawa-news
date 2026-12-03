@@ -227,10 +227,20 @@ export function OverseasBoard({ locale, minLikes = 0 }: { locale: Locale; minLik
     }
   }
 
+  const age =
+    config && config.maxAgeDays >= 365
+      ? locale === "ja"
+        ? `過去${Math.round(config.maxAgeDays / 365)}年`
+        : `past ${Math.round(config.maxAgeDays / 365)} years`
+      : config
+        ? locale === "ja"
+          ? `${config.maxAgeDays}日以内`
+          : `last ${config.maxAgeDays} days`
+        : "";
   const rules = config
     ? locale === "ja"
-      ? `いいね ${count(config.minLikes, locale)} 以上 / ${config.maxAgeDays} 日以内 / 英語の返信 ${percent(config.minEnglishRatio)} 以上（${config.minReplies} 件以上見て、英語 ${config.minEnglishReplies} 件以上） / フォロワー ${config.maxFollowers === 0 ? "上限なし" : `${count(config.maxFollowers, locale)} 以下`}`
-      : `${count(config.minLikes, locale)}+ likes / last ${config.maxAgeDays} days / ${percent(config.minEnglishRatio)}+ English replies (sample ${config.minReplies}, at least ${config.minEnglishReplies} English) / followers ${config.maxFollowers === 0 ? "uncapped" : `≤ ${count(config.maxFollowers, locale)}`}`
+      ? `いいね ${count(config.minLikes, locale)} 以上 / ${age} / 英語の返信 ${percent(config.minEnglishRatio)} 以上（${config.minReplies} 件以上見て、英語 ${config.minEnglishReplies} 件以上） / フォロワー ${config.maxFollowers === 0 ? "上限なし" : `${count(config.maxFollowers, locale)} 以下`}`
+      : `${count(config.minLikes, locale)}+ likes / ${age} / ${percent(config.minEnglishRatio)}+ English replies (sample ${config.minReplies}, at least ${config.minEnglishReplies} English) / followers ${config.maxFollowers === 0 ? "uncapped" : `≤ ${count(config.maxFollowers, locale)}`}`
     : "";
 
   return (

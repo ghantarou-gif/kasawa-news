@@ -93,6 +93,7 @@ export function asOverseasState(value: unknown): OverseasState {
   if (!row) return emptyOverseasState();
   return {
     updatedAt: typeof row.updatedAt === "string" ? row.updatedAt : null,
+    archiveUntil: typeof row.archiveUntil === "string" ? row.archiveUntil : null,
     posts: Array.isArray(row.posts)
       ? row.posts.flatMap((item) => {
           const post = asPost(item);

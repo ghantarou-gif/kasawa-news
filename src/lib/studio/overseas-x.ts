@@ -33,7 +33,7 @@ async function xGet(
   }
   if (response.status === 403) {
     throw new XApiError(
-      "X API の権限が足りません。直近検索ができるプランの Bearer トークンが必要です。",
+      "X API の権限が足りません。過去10年を検索できるプランの Bearer トークンが必要です。",
       403,
     );
   }
@@ -49,13 +49,13 @@ function errorDetail(body: unknown): string {
 }
 
 export type XSource = {
-  searchPosts: (query: string, startTime: string) => Promise<RawPost[]>;
+  searchPosts: (query: string, startTime: string, endTime?: string | null) => Promise<RawPost[]>;
   searchReplies: (conversationId: string) => Promise<RawReply[]>;
 };
 
 export function createXClient(bearer: string, replySample: number): XSource {
   return {
-    async searchPosts(query, startTime) {
+    async searchPosts(query, startTime, endTime) {
       const posts: RawPost[] = [];
       let token = "";
       for (let page = 0; page < 2; page += 1) {
@@ -69,8 +69,9 @@ export function createXClient(bearer: string, replySample: number): XSource {
           expansions: "author_id,attachments.media_keys",
           "media.fields": "url,preview_image_url,type",
         };
+        if (endTime) params.end_time = endTime;
         if (token) params.pagination_token = token;
-        const body = await xGet("/tweets/search/recent", params, bearer);
+        const body = await xGet("/tweets/search/all", params, bearer);
         posts.push(...normalizeSearchBody(body));
         token = readNextToken(body);
         if (!token) break;
@@ -79,7 +80,7 @@ export function createXClient(bearer: string, replySample: number): XSource {
     },
     async searchReplies(conversationId) {
       const body = await xGet(
-        "/tweets/search/recent",
+        "/tweets/search/all",
         {
           query: `conversation_id:${conversationId} is:reply`,
           max_results: String(Math.min(100, Math.max(10, replySample))),
