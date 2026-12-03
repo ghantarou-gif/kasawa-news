@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { memberRequestOpen } from "@/lib/studio/access";
-import { listStock, placeStock } from "@/lib/studio/stock";
+import { listStock, placeStock, postsForShelf } from "@/lib/studio/stock";
 import { isLaneId, placementFor } from "@/lib/studio/story-stock";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +9,9 @@ export async function GET(request: Request) {
   if (!memberRequestOpen(request)) {
     return NextResponse.json({ error: "Locked." }, { status: 401 });
   }
-  return NextResponse.json({ posts: await listStock() });
+  const shelf = new URL(request.url).searchParams.get("shelf");
+  const posts = await listStock();
+  return NextResponse.json({ posts: shelf ? postsForShelf(posts, shelf) : posts });
 }
 
 export async function POST(request: Request) {
