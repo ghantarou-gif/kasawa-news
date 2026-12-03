@@ -12,6 +12,7 @@ import {
 const STORE = "overseas-buzz";
 const KEY = "posts";
 const LOCAL_FILE = path.join(process.cwd(), ".data", "overseas-buzz.json");
+const BUNDLED_FILE = path.join(process.cwd(), "data", "overseas-buzz.json");
 
 function onNetlify(): boolean {
   return process.env.NETLIFY === "true";
@@ -120,10 +121,20 @@ async function writeLocal(state: OverseasState): Promise<void> {
   await writeFile(LOCAL_FILE, JSON.stringify(state));
 }
 
+async function readBundled(): Promise<OverseasState> {
+  try {
+    return asOverseasState(JSON.parse(await readFile(BUNDLED_FILE, "utf8")));
+  } catch {
+    return emptyOverseasState();
+  }
+}
+
 export async function readOverseas(): Promise<OverseasState> {
-  if (!onNetlify()) return readLocal();
-  const store = getStore(STORE);
-  return asOverseasState(await store.get(KEY, { type: "json" }));
+  const stored = onNetlify()
+    ? asOverseasState(await getStore(STORE).get(KEY, { type: "json" }))
+    : await readLocal();
+  if (stored.posts.length > 0) return stored;
+  return readBundled();
 }
 
 export async function writeOverseas(state: OverseasState): Promise<void> {
