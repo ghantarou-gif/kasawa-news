@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "X TL ID Recorder",
+  "version": "1.2",
+  "description": "Records post IDs shown in the X timeline on screen (home, search, profile, lists, bookmarks) and saves them as a JSON file. Each timeline is kept in a separate bucket. Read-only: no network calls, no clicks.",
+  "action": {"default_title": "X TL ID Recorder: x.com のページ右下に枠が出ます"},
+  "content_scripts": [{
+    "matches": ["https://x.com/*", "https://twitter.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}

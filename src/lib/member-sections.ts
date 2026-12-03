@@ -11,6 +11,7 @@ export const memberSections = [
   "frequency",
   "tool",
   "stock",
+  "pack",
 ] as const;
 
 export type MemberSection = (typeof memberSections)[number];
@@ -24,6 +25,7 @@ const pathBySection: Record<MemberSection, string> = {
   frequency: "frequency",
   tool: "tool",
   stock: "stock",
+  pack: "pack",
 };
 
 const labelKey: Record<MemberSection, keyof Dictionary> = {
@@ -35,6 +37,7 @@ const labelKey: Record<MemberSection, keyof Dictionary> = {
   frequency: "memberNavFrequency",
   tool: "memberNavTool",
   stock: "memberNavStock",
+  pack: "memberNavPack",
 };
 
 const blurbKey: Record<MemberSection, keyof Dictionary> = {
@@ -46,6 +49,7 @@ const blurbKey: Record<MemberSection, keyof Dictionary> = {
   frequency: "memberBlurbFrequency",
   tool: "memberBlurbTool",
   stock: "memberBlurbStock",
+  pack: "memberBlurbPack",
 };
 
 export function isMemberSection(value: string): value is MemberSection {
