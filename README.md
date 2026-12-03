@@ -34,6 +34,7 @@ Vercel 本番（https://kasawa-news.vercel.app）が `402 DEPLOYMENT_DISABLED` �
   - `/ja/members/x/checklist` … チェックリスト
   - `/ja/members/x/frequency` … 投稿本数
   - `/ja/members/x/tool` … 構文メーカー
+  - `/ja/members/x/pack` … バズパク。拡張機能で集めたポストIDから本文・画像・動画を取り、確認用HTMLと投稿用JSONを作る。取得だけなら `npm run buzz-pack -- ids.json`
 
 ## 会員限定（編集者思考）
 
