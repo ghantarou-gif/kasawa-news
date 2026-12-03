@@ -83,6 +83,7 @@ export function placementFor(laneId: StoryLaneId, shelfId: string): { lane: Stor
 }
 
 export function resolveGenre(genre: string | undefined): { lane: StoryLaneId; shelf: string } {
+  if (genre === "ask" || genre === "reply") return { lane: "reply", shelf: ALL_SHELF };
   if (genre && isStoryShelf(genre)) return { lane: "story", shelf: genre };
   if (genre === ARCHIVE_SHELF) return { lane: "story", shelf: ARCHIVE_SHELF };
   if (genre && isLaneId(genre)) {
@@ -108,10 +109,18 @@ export function shelfTitle(laneId: StoryLaneId, shelfId: string): string {
   return storyLanes.find((lane) => lane.id === laneId)?.label ?? "在庫";
 }
 
+export function replyShelfNote(locale: "ja" | "en"): string {
+  if (locale === "en") {
+    return "Japanese posts with mostly English replies are collected automatically at 09:15 and 21:15 JST. Collect now uses the same rules. New posts show under Unused.";
+  }
+  return "毎日 9:15 と 21:15（日本時間）に、返信が英語中心の日本語投稿を自動で集めます。今すぐ集めるでも、同じ条件で追加できます。新しい投稿は未使用に出ます。";
+}
+
 export function shelfNote(laneId: StoryLaneId, shelfId: string): string {
   if (laneId === "story" && isStoryShelf(shelfId)) {
     return storyShelves.find((shelf) => shelf.id === shelfId)?.note ?? "";
   }
+  if (laneId === "reply") return replyShelfNote("ja");
   if (SOURCE_LANES.has(laneId)) return "日本語の投稿で、返信が英語中心のものを集めます。";
   return "この棚に下書きを置きます。コピーすると済が付きます。";
 }

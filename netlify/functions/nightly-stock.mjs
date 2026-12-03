@@ -35,5 +35,6 @@ export default async () => {
 };
 
 export const config = {
-  schedule: "0 18 * * *",
+  // Live deploy schedule. 02:00, 06:00, 11:00, 16:00, and 21:00 UTC.
+  schedule: "0 2,6,11,16,21 * * *",
 };

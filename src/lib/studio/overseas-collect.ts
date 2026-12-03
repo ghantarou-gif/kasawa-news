@@ -53,3 +53,19 @@ export function collectErrorCode(error: XApiError): string {
   if (error.status === 429) return "rate_limit";
   return "x_api";
 }
+
+export async function collectOverseasResult(
+  limit?: number,
+): Promise<{ status: number; body: CollectReport & { skipped: number } | { error: string; code: string } }> {
+  try {
+    const report = await collectOverseas(limit);
+    return { status: 200, body: { ...report, skipped: report.passedOver } };
+  } catch (error) {
+    if (error instanceof XApiError) {
+      const status = error.status === 429 ? 429 : error.status === 400 ? 400 : 502;
+      return { status, body: { error: error.message, code: collectErrorCode(error) } };
+    }
+    const message = error instanceof Error ? error.message : "収集に失敗しました。";
+    return { status: 500, body: { error: message, code: "x_api" } };
+  }
+}

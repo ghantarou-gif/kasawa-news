@@ -11,6 +11,7 @@ import {
   isSourceLane,
   laneCount,
   postsOnShelf,
+  replyShelfNote,
   resolveGenre,
   shelfChoices,
   shelfNote,
@@ -67,18 +68,28 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
     setShelf(nextShelf);
     setUse("unused");
     setError("");
+    if (nextLane === "reply") {
+      router.replace(`/${locale}/members/x/stock/ask`, { scroll: false });
+      return;
+    }
     const genre = nextShelf === ALL_SHELF ? nextLane : nextShelf;
     router.replace(`/${locale}/members/x/stock?genre=${genre}`, { scroll: false });
   }
 
   const choices = shelfChoices(lane);
   const title = shelfTitle(lane, shelf);
-  const note = shelfNote(lane, shelf);
+  const replyLane = lane === "reply";
+  const note = replyLane ? replyShelfNote(locale) : shelfNote(lane, shelf);
   const source = isSourceLane(lane);
+  const useLabel =
+    locale === "ja"
+      ? { unused: "未使用", done: "済", all: "すべて", group: "使用" }
+      : { unused: "Unused", done: "Done", all: "All", group: "Use" };
   const onShelf = useMemo(() => postsOnShelf(posts, lane, shelf), [posts, lane, shelf]);
   const visible = useMemo(() => filterByUse(onShelf, use), [onShelf, use]);
-  const unusedCount = onShelf.filter((post) => !post.copiedAt).length;
-  const doneCount = onShelf.length - unusedCount;
+  const unusedCount = replyLane ? overseas.length : onShelf.filter((post) => !post.copiedAt).length;
+  const doneCount = replyLane ? 0 : onShelf.length - unusedCount;
+  const allCount = replyLane ? overseas.length : onShelf.length;
 
   async function placeDraft() {
     setBusy(true);
@@ -149,7 +160,15 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
           })}
         </div>
         <h2 className="story-title">
-          投稿在庫の<span>{title}</span>
+          {locale === "en" && replyLane ? (
+            <>
+              Reply <span>stock</span>
+            </>
+          ) : (
+            <>
+              投稿在庫の<span>{title}</span>
+            </>
+          )}
         </h2>
         <p className="story-note">{note}</p>
         <div className="story-row" role="tablist" aria-label={title}>
@@ -169,20 +188,21 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
                 className={active ? "story-chip story-chip-hot" : "story-chip"}
                 onClick={() => openGenre(lane, choice.id)}
               >
-                {choice.label} <span className="story-count">{count}</span>
+                {locale === "en" && choice.label === "すべて" ? "All" : choice.label}{" "}
+                <span className="story-count">{count}</span>
               </button>
             );
           })}
         </div>
-        {source ? null : (
-          <div className="story-row story-use" role="tablist" aria-label="使用">
+        {source && !replyLane ? null : (
+          <div className="story-row story-use" role="tablist" aria-label={useLabel.group}>
             <button
               type="button"
               className={use === "unused" ? "story-use-btn story-use-on" : "story-use-btn"}
               aria-pressed={use === "unused"}
               onClick={() => setUse("unused")}
             >
-              未使用 {unusedCount}
+              {useLabel.unused} {unusedCount}
             </button>
             <button
               type="button"
@@ -190,7 +210,7 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
               aria-pressed={use === "done"}
               onClick={() => setUse("done")}
             >
-              済 {doneCount}
+              {useLabel.done} {doneCount}
             </button>
             <button
               type="button"
@@ -198,14 +218,22 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
               aria-pressed={use === "all"}
               onClick={() => setUse("all")}
             >
-              すべて {onShelf.length}
+              {useLabel.all} {allCount}
             </button>
           </div>
         )}
       </section>
 
       {source ? (
-        <OverseasBoard locale={locale} minLikes={lane === "viral" ? 50_000 : 0} />
+        <OverseasBoard
+          locale={locale}
+          minLikes={lane === "viral" ? 50_000 : 0}
+          use={replyLane ? use : "all"}
+          onUpdated={(next) => {
+            setOverseas(next);
+            setUse("unused");
+          }}
+        />
       ) : (
         <div className="mt-6">
           {error ? (

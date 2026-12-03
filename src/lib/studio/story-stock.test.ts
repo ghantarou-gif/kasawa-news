@@ -5,6 +5,7 @@ import {
   laneCount,
   placementFor,
   postsOnShelf,
+  replyShelfNote,
   resolveGenre,
   type StoryLaneId,
 } from "./story-stock.ts";
@@ -39,6 +40,22 @@ test("patriot is the stock shelf opened by genre=patriot", () => {
   assert.deepEqual(resolveGenre("patriot"), { lane: "story", shelf: "patriot" });
   assert.deepEqual(resolveGenre("nfl"), { lane: "nfl" as StoryLaneId, shelf: "all" });
   assert.deepEqual(resolveGenre(undefined), { lane: "story", shelf: "patriot" });
+});
+
+test("ask and reply open the reply lane that shows overseas posts", () => {
+  assert.deepEqual(resolveGenre("ask"), { lane: "reply", shelf: "all" });
+  assert.deepEqual(resolveGenre("reply"), { lane: "reply", shelf: "all" });
+});
+
+test("reply intro names the automatic collection times", () => {
+  const ja = replyShelfNote("ja");
+  assert.match(ja, /9:15/);
+  assert.match(ja, /21:15/);
+  assert.equal(ja.includes("入っていません"), false);
+  const en = replyShelfNote("en");
+  assert.match(en, /09:15/);
+  assert.match(en, /21:15/);
+  assert.match(en, /Unused/);
 });
 
 test("shelf counts keep archive out of the themed total", () => {

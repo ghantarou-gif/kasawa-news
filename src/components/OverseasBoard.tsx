@@ -13,6 +13,9 @@ const copy = {
     collect: "今すぐ集める",
     working: "集めています…",
     empty: "まだありません。ボタンを押すか、次の自動実行（毎日 9:15 と 21:15）を待ってください。",
+    doneEmpty: "済の投稿はまだありません。",
+    summary: (checked: number, added: number, skipped: number) =>
+      `確認 ${checked} 件、追加 ${added} 件、見送り ${skipped} 件。`,
     missingApi: "この一覧の収集は Netlify 上の会員サイトで動きます。",
     locked: "会員コードが確認できませんでした。開き直してください。",
     network: "通信に失敗しました。",
@@ -38,6 +41,9 @@ const copy = {
     collect: "Collect now",
     working: "Collecting…",
     empty: "Nothing yet. Use the button, or wait for the next run (09:15 and 21:15 JST).",
+    doneEmpty: "No used posts yet.",
+    summary: (checked: number, added: number, skipped: number) =>
+      `Checked ${checked}, added ${added}, skipped ${skipped}.`,
     missingApi: "Collection runs on the Netlify member site.",
     locked: "The member code could not be confirmed. Open the page again.",
     network: "The request failed.",
@@ -63,6 +69,10 @@ const copy = {
 
 function endpoint(): string {
   return publicHref("/api/studio/overseas");
+}
+
+function collectEndpoint(): string {
+  return publicHref("/api/studio/overseas/collect");
 }
 
 function count(value: number | null, locale: Locale): string {
@@ -117,6 +127,8 @@ type Payload = {
   config?: PublicBuzzConfig;
   added?: number;
   checked?: number;
+  skipped?: number;
+  passedOver?: number;
   remaining?: number;
   rateLimited?: boolean;
   warning?: string | null;
@@ -124,7 +136,17 @@ type Payload = {
   code?: string;
 };
 
-export function OverseasBoard({ locale, minLikes = 0 }: { locale: Locale; minLikes?: number }) {
+export function OverseasBoard({
+  locale,
+  minLikes = 0,
+  use = "all",
+  onUpdated,
+}: {
+  locale: Locale;
+  minLikes?: number;
+  use?: "unused" | "done" | "all";
+  onUpdated?: (posts: OverseasPost[]) => void;
+}) {
   const text = copy[locale];
   const [posts, setPosts] = useState<OverseasPost[]>([]);
   const [config, setConfig] = useState<PublicBuzzConfig | null>(null);
@@ -165,10 +187,11 @@ export function OverseasBoard({ locale, minLikes = 0 }: { locale: Locale; minLik
     };
   }, [text.locked, text.network]);
 
-  const visible = useMemo(
+  const ranked = useMemo(
     () => sortPosts(posts.filter((post) => post.likes >= minLikes), sort),
     [posts, sort, minLikes],
   );
+  const visible = use === "done" ? [] : ranked;
 
   function errorText(payload: Payload): string {
     if (payload.code === "no_token") return text.noToken;
@@ -182,44 +205,39 @@ export function OverseasBoard({ locale, minLikes = 0 }: { locale: Locale; minLik
     setBusy(true);
     setError("");
     setNote("");
-    let added = 0;
-    let checked = 0;
-    let remaining = 0;
-    let warning = "";
-    let failed = false;
     try {
-      for (let round = 0; round < 6; round += 1) {
-        const response = await fetch(endpoint(), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ limit: 3 }),
-        });
-        const payload = (await response.json()) as Payload;
-        if (!response.ok) {
-          setError(errorText(payload));
-          failed = true;
-          break;
-        }
-        added += payload.added ?? 0;
-        checked += payload.checked ?? 0;
-        remaining = payload.remaining ?? 0;
-        if (payload.posts) setPosts(payload.posts);
-        if (payload.config) setConfig(payload.config);
-        if (payload.updatedAt) setUpdatedAt(payload.updatedAt);
-        if (payload.warning) warning = payload.warning;
-        if (!payload.checked || !payload.remaining || payload.rateLimited) break;
+      const response = await fetch(collectEndpoint(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ limit: 3 }),
+      });
+      const payload = (await response.json().catch(() => ({}))) as Payload;
+      if (response.status === 404) {
+        setMissingApi(true);
+        return;
       }
-      const summary =
-        locale === "ja"
-          ? `今回 ${added} 件追加しました（${checked} 件の返信欄を確認）。`
-          : `Added ${added} (checked replies on ${checked}).`;
+      if (!response.ok) {
+        setError(errorText(payload));
+        setNote(text.summary(payload.checked ?? 0, payload.added ?? 0, payload.skipped ?? payload.passedOver ?? 0));
+        return;
+      }
+      const added = payload.added ?? 0;
+      const checked = payload.checked ?? 0;
+      const skipped = payload.skipped ?? payload.passedOver ?? 0;
+      const remaining = payload.remaining ?? 0;
+      if (payload.posts) {
+        setPosts(payload.posts);
+        onUpdated?.(payload.posts);
+      }
+      if (payload.config) setConfig(payload.config);
+      if (payload.updatedAt) setUpdatedAt(payload.updatedAt);
       const more =
         remaining > 0
           ? locale === "ja"
             ? "まだ候補が残っています。もう一度押すと続きます。"
             : "More candidates are waiting. Press again to continue."
           : "";
-      if (!failed || checked > 0) setNote([summary, more, warning].filter(Boolean).join(" "));
+      setNote([text.summary(checked, added, skipped), more, payload.warning ?? ""].filter(Boolean).join(" "));
     } catch {
       setError(text.network);
     } finally {
@@ -246,7 +264,13 @@ export function OverseasBoard({ locale, minLikes = 0 }: { locale: Locale; minLik
   return (
     <div className="mt-8">
       <div className="flex flex-wrap items-center gap-3">
-        <button className="open-btn px-5 disabled:opacity-60" type="button" onClick={collectNow} disabled={busy || missingApi}>
+        <button
+          className="open-btn px-5 disabled:opacity-60"
+          type="button"
+          onClick={collectNow}
+          disabled={busy || missingApi}
+          aria-busy={busy}
+        >
           {busy ? text.working : text.collect}
         </button>
         <div className="chip-nav" role="group" aria-label={text.rules}>
@@ -275,7 +299,7 @@ export function OverseasBoard({ locale, minLikes = 0 }: { locale: Locale; minLik
           {updatedAt ? ` / ${text.updated} ${formatStamp(updatedAt)}` : ""}
         </p>
       ) : null}
-      {config && !config.hasToken ? (
+      {config && !config.hasToken && !error ? (
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{text.noToken}</p>
       ) : null}
       {error ? (
@@ -290,7 +314,9 @@ export function OverseasBoard({ locale, minLikes = 0 }: { locale: Locale; minLik
       ) : null}
       <div className="mt-6 flex flex-col gap-3">
         {missingApi ? <p className="text-sm text-muted">{text.missingApi}</p> : null}
-        {!missingApi && visible.length === 0 ? <p className="text-sm text-muted">{text.empty}</p> : null}
+        {!missingApi && visible.length === 0 ? (
+          <p className="text-sm text-muted">{use === "done" ? text.doneEmpty : text.empty}</p>
+        ) : null}
         {visible.map((post) => {
           const thumb = safeThumb(post.thumbnailUrl);
           return (

@@ -51,6 +51,17 @@ export type HeadlineOption = {
   source: string;
 };
 
+export type StockShot = {
+  brief: string;
+  stored: boolean;
+  mime?: string;
+};
+
+export type StockImage = {
+  src: string;
+  alt?: string;
+};
+
 export type StockPost = {
   id: string;
   text: string;
@@ -61,6 +72,15 @@ export type StockPost = {
   copiedAt: string | null;
   /** Story-stock lane, such as `story` or `nfl`. Missing posts sit in the story archive. */
   lane?: string | null;
-  /** Shelf inside the lane, such as `patriot`. `archive` is the past shelf. */
+  /** Production shelf, such as `story`, `ask`, or `hits`. */
   shelf?: string | null;
+  /** Story-shelf genre chip, such as `patriot` or `bridge`. */
+  genre?: string | null;
+  facts?: string;
+  hooks?: string[];
+  points?: string;
+  shots?: StockShot[];
+  images?: StockImage[];
+  chars?: number;
+  model?: string;
 };

@@ -6,6 +6,7 @@ import {
   countableReplies,
   isCandidatePost,
   isExcludedAccount,
+  memberCollectLimit,
   normalizeReplies,
   normalizeSearchBody,
   pickCandidates,
@@ -100,6 +101,14 @@ test("defaults and env overrides", () => {
   assert.equal(custom.maxFollowers, 0);
   assert.deepEqual(custom.excludeHandles, ["foo", "bar"]);
   assert.equal(readBuzzConfig({ X_BUZZ_MIN_EN_RATIO: "nope" }).minEnglishRatio, 0.3);
+});
+
+test("a member click checks at most three posts and never above the run cap", () => {
+  assert.equal(memberCollectLimit(undefined, 8), 3);
+  assert.equal(memberCollectLimit(3, 8), 3);
+  assert.equal(memberCollectLimit(20, 8), 3);
+  assert.equal(memberCollectLimit(3, 1), 1);
+  assert.equal(memberCollectLimit(0, 8), 1);
 });
 
 test("search window covers about ten years", () => {

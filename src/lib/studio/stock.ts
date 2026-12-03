@@ -28,6 +28,14 @@ function asPosts(value: unknown): StockPost[] {
     copiedAt: post.copiedAt ?? null,
     lane: typeof post.lane === "string" ? post.lane : null,
     shelf: typeof post.shelf === "string" ? post.shelf : null,
+    genre: typeof post.genre === "string" ? post.genre : null,
+    facts: typeof post.facts === "string" ? post.facts : undefined,
+    points: typeof post.points === "string" ? post.points : undefined,
+    hooks: Array.isArray(post.hooks) ? post.hooks.filter((hook) => typeof hook === "string") : undefined,
+    chars: typeof post.chars === "number" ? post.chars : undefined,
+    model: typeof post.model === "string" ? post.model : undefined,
+    shots: Array.isArray(post.shots) ? post.shots : undefined,
+    images: Array.isArray(post.images) ? post.images : undefined,
   }));
 }
 
@@ -100,6 +108,52 @@ export async function placeStock(input: {
   };
   await appendStock([post]);
   return post;
+}
+
+const STORY_GENRE_SHELVES = new Set([
+  "patriot",
+  "bridge",
+  "war",
+  "object",
+  "citizen",
+  "older",
+  "archive",
+  "japan-us",
+  "america-war",
+  "crossed",
+  "civilian-guns",
+]);
+
+export function postsForShelf(posts: StockPost[], shelf: string): StockPost[] {
+  return posts.filter((post) => {
+    if (post.shelf === shelf || post.lane === shelf) return true;
+    if (shelf !== "story") return false;
+    if (!post.shelf) return post.lane == null || post.lane === "story";
+    return STORY_GENRE_SHELVES.has(post.shelf);
+  });
+}
+
+export async function shelfCounts(): Promise<Record<string, number>> {
+  const posts = await listStock();
+  const ids = ["story", "modern", "athlete", "exec", "actor", "short", "ask", "culture", "spots", "nyan", "know", "hits"];
+  return Object.fromEntries(ids.map((id) => [id, postsForShelf(posts, id).filter((post) => !post.copiedAt).length]));
+}
+
+export async function findStockPost(id: string): Promise<StockPost | null> {
+  const posts = await readAll();
+  return posts.find((post) => post.id === id) ?? null;
+}
+
+export async function listHits(): Promise<StockPost[]> {
+  return postsForShelf(await listStock(), "hits");
+}
+
+export async function appendHits(items: StockPost[]): Promise<StockPost[]> {
+  return appendStock(items.map((post) => ({ ...post, shelf: post.shelf ?? "hits", lane: post.lane ?? "hits" })));
+}
+
+export async function markHitCopied(id: string): Promise<StockPost | null> {
+  return markStockCopied(id);
 }
 
 export async function markStockCopied(id: string): Promise<StockPost | null> {
