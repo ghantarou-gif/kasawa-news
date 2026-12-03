@@ -8,6 +8,7 @@ export const BOOKMARK_BATCH = 2;
 
 export const BOOKMARK_STOCK_RULES = [
   "Each pass stocks at most 2 bookmarks.",
+  "Write the pass with Gemini 4 Neon high. Gemini 4 Carbon cannot be launched here.",
   "Write a new English post in the tanpukunokami templates.",
   "Keep only the underlying claim. Do not reuse a 4-word run from the bookmark.",
   "Do not keep the bookmark's sentence order, bullet order, joke, or closing punch.",
