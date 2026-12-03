@@ -3,11 +3,20 @@ import type { StockPost } from "./types";
 
 const AT = "2026-12-03T11:30:00.000Z";
 
-function draft(id: string, templateId: string, text: string, gloss: string): StockPost {
+function draft(
+  id: string,
+  templateId: string,
+  text: string,
+  gloss: string,
+  translation?: string,
+  points?: string[],
+): StockPost {
   return {
     id,
     text,
     gloss,
+    translation,
+    points,
     templateId,
     templateName: TANPUKUNOKAMI.templates.find((item) => item.id === templateId)?.name ?? "ポスト",
     createdAt: AT,
@@ -16,30 +25,80 @@ function draft(id: string, templateId: string, text: string, gloss: string): Sto
   };
 }
 
+export function overlayBookmarkDrafts(posts: StockPost[]): { posts: StockPost[]; changed: boolean } {
+  const bundled = new Map(BOOKMARK_DRAFTS.map((item) => [item.id, item]));
+  let changed = false;
+  const next = posts.map((post) => {
+    const fresh = bundled.get(post.id);
+    if (!fresh) return post;
+    const same =
+      fresh.text === post.text &&
+      fresh.gloss === post.gloss &&
+      fresh.translation === post.translation &&
+      fresh.templateId === post.templateId &&
+      JSON.stringify(fresh.points ?? []) === JSON.stringify(post.points ?? []);
+    if (same) return post;
+    changed = true;
+    return { ...fresh, copiedAt: post.copiedAt };
+  });
+  const known = new Set(next.map((post) => post.id));
+  const missing = BOOKMARK_DRAFTS.filter((item) => !known.has(item.id));
+  if (missing.length > 0) changed = true;
+  return { posts: missing.length > 0 ? [...missing, ...next] : next, changed };
+}
+
 export const BOOKMARK_DRAFTS: StockPost[] = [
   draft(
     "bm-filter",
     "15",
     [
-      "I think X has been treating harmless pictures like an emergency.",
-      "They say the system is only being careful.",
-      "The answer is pretty simple.",
-      "Because a drawing, a fashion still, and a costume photo got swept up together.",
-      "If the account went quiet, the appeal is the door that can still open.",
+      "I think the picture sorter on X has been jumping at shadows.",
+      "They say it is only being careful.",
+      "What I actually see is a drawing, a fashion still, and a costume photo landing in the same bin.",
+      "No threat required. Just a shape the screen did not like.",
+      "If an account went dark over an image, the appeal desk is the part that can still switch the light back on.",
     ].join("\n"),
-    "自動判定が、絵や衣装の写真まで緊急扱いしている、という話。止まったアカウントには異議の窓口が残る。",
+    "画像の仕分けが、絵とファッションと衣装を同じ箱に入れている。脅威がなくてもアカウントは暗くなる。戻すなら異議の窓口。",
+    [
+      "Xの画像仕分けは、影にまで飛びついていると思う。",
+      "慎重にやっているだけだ、と言う。",
+      "実際に見えているのは、絵と、ファッションの静止画と、衣装写真が、同じ箱に入ることだ。",
+      "脅威は要らない。画面が嫌った形があれば足りる。",
+      "画像が原因でアカウントが消えたなら、まだ明かりを戻せる場所は異議の窓口だ。",
+    ].join("\n"),
+    [
+      "元は「誤りを認めた」「異議で戻るかもしれない」「衣装・ファッション・絵が過敏に引っかかる」という順の報告。投稿は結果（同じ箱）から入って、窓口は最後に一度だけ出す。",
+      "肩書、復旧の確率、元の三分類の並びは使っていない。絵→静止画→衣装の順も、元の並びとは逆。",
+      "自分が見た事件としては書いていない。仕分けの話に留める。",
+      "構文15。1文目で主張、相手の言い訳、見えている事実、短いダメ押し、窓口で閉じる。",
+    ],
   ),
   draft(
     "bm-quiet",
-    "15",
+    "9",
     [
-      "I think a quiet algorithm is its own kind of news.",
-      "They say no update means nothing changed.",
-      "The answer is pretty simple.",
-      "Because a pause this long did not happen through the late summer, so either a larger change is being held or the current scoring is the one they trust.",
-      "I am not rebuilding my posts around a guess.",
+      "I keep a habit of reading the public scoring notes.",
+      "This stretch went quiet for a week.",
+      "Through the late summer, a gap that long did not appear.",
+      "A bigger rewrite may be sitting offstage.",
+      "Or the numbers they have now are the ones they mean to keep.",
+      "Either way, I am not rearranging the posts I already trust.",
     ].join("\n"),
-    "配点の更新がしばらく止まっている。大きな変更の前か、今の配点を信じているか。予想で投稿は組み直さない。",
+    "公開されている配点メモが、一週間動いていない。夏の終わりから、これほど長い空白はなかった。大きな書き換えの前か、今の数字を残すつもりか。どちらでも、信じている投稿は組み直さない。",
+    [
+      "公開されている配点メモを読む癖が、自分にはある。",
+      "この区間は、一週間ずっと静かだった。",
+      "夏の終わりからこちら、これほど長い空白は出ていない。",
+      "もっと大きい書き換えが、舞台袖で待っているのかもしれない。",
+      "あるいは、今の数字を残すつもりなのかもしれない。",
+      "どちらにしても、すでに信じている投稿の並べ方は変えない。",
+    ].join("\n"),
+    [
+      "元は「更新だと思ったら無更新」「7日」「8月半ば以降は4日以上空いたことがない」「大きい仕込みか、完成か」というオチの形。数字と月名と、そのオチの文は置いていない。",
+      "一週間、夏の終わり、舞台袖、は長さと時期と様子だけを別の言葉にした。",
+      "締めは元の二択をなぞらず、自分の投稿は動かさない、に変えた。",
+      "構文9。豆知識の「へえ」で入り、予想で投稿を組み替えない、で終える。",
+    ],
   ),
   draft(
     "bm-flood",

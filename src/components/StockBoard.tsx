@@ -124,7 +124,7 @@ export function StockBoard() {
         <p className="text-sm text-muted">未使用 {unused}</p>
       </div>
       <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
-        未使用が上です。ブクマ由来はそのさらに上です。コピーすると済が付きます。夜3時（日本時間）に20本足します。言い回しと文の並びを変えたものだけ在庫に入り、リンクだけ・宣伝・あいさつ・自分の投稿は入りません。
+        未使用が上です。ブクマ由来はそのさらに上で、1回に2本です。英語はコードのままコピーできます。下に翻訳とポイントがあります。夜3時（日本時間）に20本足します。リンクだけ・宣伝・あいさつ・自分の投稿は入りません。
       </p>
       {error ? (
         <p className="mt-3 text-sm text-accent" role="alert">
@@ -149,8 +149,28 @@ export function StockBoard() {
                 <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[11px] text-paper">済</span>
               ) : null}
             </p>
-            <pre className="mt-3 whitespace-pre-wrap font-sans text-[16px] leading-7">{post.text}</pre>
-            {post.gloss ? <p className="mt-3 text-sm leading-6 text-muted">{post.gloss}</p> : null}
+            <pre className="mt-3 overflow-x-auto rounded-xl bg-ink px-4 py-3 text-paper">
+              <code className="whitespace-pre-wrap font-mono text-[14px] leading-6">{post.text}</code>
+            </pre>
+            {post.translation ? (
+              <div className="mt-4">
+                <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-muted">翻訳</p>
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-6">{post.translation}</p>
+              </div>
+            ) : null}
+            {post.points && post.points.length > 0 ? (
+              <div className="mt-4">
+                <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-muted">ポイント</p>
+                <ul className="mt-2 list-disc pl-5 text-sm leading-6 text-muted">
+                  {post.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {!post.translation && post.gloss ? (
+              <p className="mt-3 text-sm leading-6 text-muted">{post.gloss}</p>
+            ) : null}
             <button className="open-btn mt-4 px-5" type="button" onClick={() => copyPost(post)}>
               {copied === post.id ? "コピーしました" : "本文をコピー"}
             </button>

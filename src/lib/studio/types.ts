@@ -60,4 +60,6 @@ export type StockPost = {
   createdAt: string;
   copiedAt: string | null;
   source?: "bookmark";
+  translation?: string;
+  points?: string[];
 };

@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getStore } from "@netlify/blobs";
-import { BOOKMARK_DRAFTS } from "./bookmark-drafts";
+import { overlayBookmarkDrafts } from "./bookmark-drafts";
 import type { StockPost } from "./types";
 
 const STORE = "studio-stock";
@@ -28,6 +28,10 @@ function asPosts(value: unknown): StockPost[] {
     createdAt: post.createdAt ?? new Date(0).toISOString(),
     copiedAt: post.copiedAt ?? null,
     source: post.source === "bookmark" ? "bookmark" : undefined,
+    translation: typeof post.translation === "string" ? post.translation : undefined,
+    points: Array.isArray(post.points)
+      ? post.points.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+      : undefined,
   }));
 }
 
@@ -71,18 +75,12 @@ async function writeAll(posts: StockPost[]): Promise<void> {
   await store.setJSON(KEY, posts);
 }
 
-function missingBookmarkDrafts(posts: StockPost[]): StockPost[] {
-  const known = new Set(posts.map((post) => post.id));
-  return BOOKMARK_DRAFTS.filter((post) => !known.has(post.id));
-}
-
 export async function listStock(): Promise<StockPost[]> {
   const posts = await readAll();
-  const missing = missingBookmarkDrafts(posts);
-  if (missing.length === 0) return sortStock(posts);
-  const next = [...missing, ...posts];
-  await writeAll(next);
-  return sortStock(next);
+  const overlay = overlayBookmarkDrafts(posts);
+  if (!overlay.changed) return sortStock(posts);
+  await writeAll(overlay.posts);
+  return sortStock(overlay.posts);
 }
 
 export async function appendStock(items: StockPost[]): Promise<StockPost[]> {

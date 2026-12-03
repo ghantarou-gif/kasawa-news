@@ -1,4 +1,4 @@
-import { BOOKMARK_DRAFTS } from "./bookmark-drafts";
+import { overlayBookmarkDrafts } from "./bookmark-drafts";
 import { TANPUKUNOKAMI } from "./tanpukunokami";
 import type { StockPost } from "./types";
 
@@ -135,6 +135,10 @@ function asPosts(value: unknown): StockPost[] {
         createdAt: row.createdAt ?? new Date(0).toISOString(),
         copiedAt: row.copiedAt ?? null,
         source: row.source === "bookmark" ? "bookmark" : undefined,
+        translation: typeof row.translation === "string" ? row.translation : undefined,
+        points: Array.isArray(row.points)
+          ? row.points.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+          : undefined,
       },
     ];
   });
@@ -154,10 +158,9 @@ function sortStock(posts: StockPost[]): StockPost[] {
 
 export function absorbBookmarkDrafts(): StockPost[] {
   const existing = readBrowserStock();
-  const known = new Set(existing.map((post) => post.id));
-  const added = BOOKMARK_DRAFTS.filter((post) => !known.has(post.id));
-  if (added.length === 0) return sortStock(existing);
-  return writeBrowserStock([...added, ...existing]);
+  const overlay = overlayBookmarkDrafts(existing);
+  if (!overlay.changed) return sortStock(existing);
+  return writeBrowserStock(overlay.posts);
 }
 
 export function readBrowserStock(): StockPost[] {
