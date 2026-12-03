@@ -1,0 +1,34 @@
+name: overseas-buzz
+
+on:
+  workflow_dispatch:
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect Japanese posts with English replies
+        env:
+          SITE: ${{ secrets.NETLIFY_SITE_URL }}
+          SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -eu
+          if [ -z "$SITE" ] || [ -z "$SECRET" ]; then
+            echo "Add GitHub Actions secrets NETLIFY_SITE_URL and CRON_SECRET."
+            echo "The daily run is the Netlify scheduled function. This workflow is the manual trigger."
+            exit 1
+          fi
+          site="${SITE%/}"
+          for round in 1 2 3 4 5 6; do
+            body=$(curl -fsS -X POST "$site/api/studio/overseas" \
+              -H "Authorization: Bearer $SECRET" \
+              -H "Content-Type: application/json" \
+              -d '{"limit":3}')
+            echo "$body"
+            checked=$(node -e 'const body=JSON.parse(process.argv[1]); process.stdout.write(String(body.checked??0))' "$body")
+            remaining=$(node -e 'const body=JSON.parse(process.argv[1]); process.stdout.write(String(body.remaining??0))' "$body")
+            limited=$(node -e 'const body=JSON.parse(process.argv[1]); process.stdout.write(body.rateLimited ? "1" : "0")' "$body")
+            if [ "$checked" = "0" ] || [ "$remaining" = "0" ] || [ "$limited" = "1" ]; then
+              break
+            fi
+          done

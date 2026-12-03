@@ -26,6 +26,8 @@ function asPosts(value: unknown): StockPost[] {
     templateName: post.templateName ?? "",
     createdAt: post.createdAt ?? new Date(0).toISOString(),
     copiedAt: post.copiedAt ?? null,
+    lane: typeof post.lane === "string" ? post.lane : null,
+    shelf: typeof post.shelf === "string" ? post.shelf : null,
   }));
 }
 
@@ -75,6 +77,29 @@ export async function appendStock(items: StockPost[]): Promise<StockPost[]> {
   const posts = await readAll();
   await writeAll([...items, ...posts]);
   return sortStock([...items, ...posts]);
+}
+
+export async function placeStock(input: {
+  text: string;
+  gloss?: string;
+  lane: string;
+  shelf: string | null;
+}): Promise<StockPost> {
+  const text = input.text.trim();
+  if (!text) throw new Error("本文が空です。");
+  const post: StockPost = {
+    id: crypto.randomUUID(),
+    text,
+    gloss: input.gloss?.trim() ?? "",
+    templateId: "",
+    templateName: "",
+    createdAt: new Date().toISOString(),
+    copiedAt: null,
+    lane: input.lane,
+    shelf: input.shelf,
+  };
+  await appendStock([post]);
+  return post;
 }
 
 export async function markStockCopied(id: string): Promise<StockPost | null> {

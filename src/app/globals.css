@@ -795,3 +795,94 @@ button.chip {
     border-right: 1px solid var(--color-line);
   }
 }
+
+.story-stock {
+  border-radius: 1.5rem;
+  background: #2a221c;
+  color: #f6f1ea;
+  padding: 1.75rem 1.1rem 1.5rem;
+  text-align: center;
+}
+
+.story-kicker {
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #d9c7b6;
+}
+
+.story-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+}
+
+.story-chip,
+.story-use-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 14px;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.story-chip {
+  background: #3a322b;
+  color: #f6f1ea;
+}
+
+.story-chip-on {
+  background: #fff;
+  color: #1c1612;
+}
+
+.story-chip-hot {
+  background: #f15a24;
+  color: #fff;
+}
+
+.story-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.story-title {
+  margin-top: 1.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.story-title span {
+  color: #f15a24;
+}
+
+.story-note {
+  margin-top: 0.7rem;
+  color: #e7ddd3;
+  font-size: 15px;
+}
+
+.story-use {
+  margin-top: 1.25rem;
+}
+
+.story-use-btn {
+  background: transparent;
+  color: #f15a24;
+  border-color: #f15a24;
+}
+
+.story-use-btn.story-use-on {
+  background: #f15a24;
+  color: #fff;
+}

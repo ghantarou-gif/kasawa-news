@@ -41,6 +41,9 @@ yarn-error.log*
 /data/headlines.json
 /data/pages-stories.json
 
+# local stand-in for Netlify Blobs (post stock, overseas buzz)
+/.data/
+
 # vercel
 .vercel
 
