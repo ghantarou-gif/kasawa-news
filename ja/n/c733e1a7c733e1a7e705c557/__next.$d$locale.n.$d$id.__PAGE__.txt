@@ -1,0 +1,107 @@
+1:"$Sreact.fragment"
+2:I[22016,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],""]
+:HL["https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261202-00108938-forbes-000-1-view.jpg?pri=l&w=450&h=300&exp=10800","image"]
+15:X
+1a:X
+1a:C
+0:{"buildId":"96DLS3np9aema8QtQhHSR","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"break-words py-6 sm:py-8","children":[["$","$L2",null,{"href":"/ja/d/2026-12-02","className":"font-sans text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent","children":"この日の一覧へ"}],["$","div",null,{"className":"mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-muted","children":[["$","span",null,{"children":"Yahoo!ニュース"}],["$","span",null,{"children":["💻"," ","テック"]}]]}],["$","h1",null,{"className":"font-display mt-4 text-[clamp(1.45rem,6.5vw,2.75rem)] leading-tight tracking-[-0.03em]","children":"60年ぶりに再発見された「卵を産む哺乳類」、アッテンボローハリモグラの正体(Forbes JAPAN)"}],["$","p",null,{"className":"mt-3 text-[13px] text-muted","children":"21 時間前"}],["$","div",null,{"className":"story-image mt-6","children":["$","img",null,{"src":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261202-00108938-forbes-000-1-view.jpg?pri=l&w=450&h=300&exp=10800","alt":""}]}],["$","div",null,{"className":"article-copy","children":[[["$","p","0",{"children":"60年以上にわたり、アッテンボローミユビハリモグラ（学名：Zaglossus attenboroughi）は、1件の標本しか知られていなかった。この標本は、1960年代はじめにオランダ人の植物学者が、ニューギニア島のインドネシア側にあるサイクロプス山脈で採集したもので、現在はオランダの博物館に収蔵されているが、以後、この種の個体が再び確認されることはなかった。それから10年、また10年と過ぎるごとに、生物学者たちは、この種は絶滅したのだろうという確信を深めていった。"}],["$","p","1",{"children":"ところが、2023年のこと。オックスフォード大学率いる調査チームが同山脈へ赴き、自動撮影カメラ（カメラトラップ）を用いて驚くべき映像を捉えた。夜間に下生えのあいだを通り抜ける、トゲだらけの体と、長く突き出した口（吻）を持つ動物の姿だ。"}],["$","p","2",{"children":"オックスフォード大学が2023年11月に発表したように、英国の動植物学者サー・デイビッド・アッテンボローにちなんで名付けられたこの種は、まだ生き残っていたのだ。"}],["$","p","3",{"children":"この再発見がなぜそれほど重要なのかを理解するには、まず、この動物がどれほど奇妙な存在であるかを理解しなければならない。"}],["$","p","4",{"children":"■数少ない「卵を産む哺乳類」の仲間"}],["$","p","5",{"children":"ハリモグラ科の動物は、単孔目に属する。単孔目とは、子どもを産む代わりに卵を産む、ごく少数の哺乳類のグループだ。"}],["$","p","6",{"children":"現存する種はわずか5種のみ。カモノハシと、4種のハリモグラだ。4種のうちの1種は、オーストラリアとニューギニア島に広く分布するハリモグラ属のハリモグラ。残る3種は、ニューギニア島にのみ生息するミユビハリモグラ属の仲間だ（ハリモグラ科はこの4種のみで構成されている）。"}],["$","p","7",{"children":"単孔目は、卵を産むとはいえ、完全な哺乳類だ。毛皮を持ち、恒温動物で、子に乳を与える。しかし単孔目の系統は、非常に早い時期に分岐した。2008年に『Nature』誌に発表されたカモノハシのゲノム解読研究によると、単孔目と、他のすべての現生哺乳類が分岐したのはおよそ1億6000万～2億1000万年前で、恐竜時代の真っただ中であったと推定されている。"}],["$","p","8",{"children":"ハリモグラ科のメスは、柔らかい革のような殻をもつ卵を1個産み、腹部の袋状のひだの中で抱えて育てる。"}],["$","p","9",{"children":"ハリモグラ科のなかでも最もよく研究されている種であるハリモグラでは、約10日後にそこで卵が孵化する。孵化したばかりのハリモグラの幼獣は、英語圏で「パグル（puggle）」とも呼ばれる。"}],["$","p","10",{"children":"単孔目には、他の哺乳類のような乳頭もない。幼獣は、母親の乳がにじみ出てくる皮膚の部位から、乳を舐めて摂取する。"}],["$","p","11",{"children":"こうしたハリモグラについては「生きた化石」と呼びたくなるが、生物学者の多くはその表現を避けている──単孔目は、太古から変わらない生き残りではないからだ。他のあらゆる哺乳類の系統と同様に、長いあいだ進化を続けてきたのだ。"}],["$","p","12",{"children":"彼らは異なる道を歩み、ほとんどの哺乳類がはるか昔に放棄した繁殖戦略を維持した。ブリタニカ百科事典の単孔目に関する解説記事は、このグループがどれほど特異な存在かを知るための良い入門資料だ。"}],["$","p","13",{"children":"■暗闇でミミズを狩ることに特化した体"}],["$","p","14",{"children":"ミユビハリモグラは、オーストラリアに生息する、吻の短い近縁種のハリモグラよりも体が大きく、脚が長い。吻は長く、緩やかに下向きにカーブしている。ハリモグラのようにアリやシロアリの巣を襲うよりも、主に湿った森林の土壌にいる、ミミズやその他の柔らかい無脊椎動物を捕食している。"}],["$","p","15",{"children":"その吻には、とりわけ注目すべき能力が備わっている。それは「電気受容」という、生きた獲物が発する微弱な電場を感知する能力だ。この能力ではカモノハシがよく知られるが、ハリモグラも、程度は劣るものの同じ特性を有する。"}],["$","p","16",{"children":"研究者たちは、この能力は湿った土中でミミズを見つけるのに役立つと考えている。ハリモグラはミミズを見つけると、後ろ向きの小さなトゲに覆われた長い舌でミミズを引っかけて、引き寄せる。ちょうど、金属探知機を内蔵した体に、返しのついた釣り糸が組み合わさっているようなものだ。"}],["$","p","17",{"children":"アッテンボローミユビハリモグラは、ミユビハリモグラ属のなかで最も小型の種だ。また、夜行性で警戒心が強く、ほとんどの時間を巣穴で過ごす。このような特徴を備えた動物だけに、雲に包まれた険しい山岳地帯において、その存在を把握することは容易ではない。"}],["$","p","18",{"children":"■60年以上ぶりに再発見された経緯"}],["$","p","19",{"children":"サイクロプス山脈は、急峻で湿潤な環境ゆえに、調査には困難を伴う。長年にわたってこの地域を探索してきた研究者たちは、アッテンボローミユビハリモグラがまだ生息している可能性を示す痕跡を発見していた。"}],["$","p","20",{"children":"地域の一部コミュニティからは、この動物が依然として存在するという報告が寄せられていた。最も決定的だったのは、彼らがミミズを狩る際に土に残す、特徴的な「鼻を突っ込んだ跡」だ。しかし、確かな証拠を学術的に提示できた者はいなかった。"}],["$","p","21",{"children":"2023年の調査チームは、忍耐強いアプローチをとった。チームは、森の至る所に80台以上のカメラトラップを設置し、約4週間にわたって稼働させたが、そのほぼ全期間を通じて、ハリモグラの姿は一切捉えられなかった。"}],"$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb"],"$Lc"]}],"$Ld","$Le","$Lf",null,"$L10","$L11"]}],["$L12"],"$L13"]}],"isPartial":"$@14","staleTime":"$15","varyParams":null},{"rsc":"$L16","isPartial":"$@17","staleTime":"$15","varyParams":null},{"rsc":"$L18","isPartial":"$@19","staleTime":"$15","varyParams":"$1a"},{"rsc":"$L1b","isPartial":"$@1c","staleTime":"$15","varyParams":"$1a"}],"isUpgradeableISRFallback":false,"a":"$@1d","rootVaryParams":null,"needsRuntimeRequest":"$@1e"}
+1f:I[36936,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ShareBar"]
+20:I[98337,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ArticleBuzz"]
+23:I[9441,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"AdSlot"]
+24:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+25:"$Sreact.suspense"
+27:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+28:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+29:I[27201,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"IconMark"]
+2a:I[39756,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+2b:I[37457,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+3:["$","p","22",{"children":"現地調査にあたったオックスフォード大学マートン・カレッジによると、この動物がついに姿を現したのは調査最終日で、チームが回収した最後のメモリーカードに記録されていたという。"}]
+4:["$","p","23",{"children":"このように、カメラトラップという技術は、人目につかない生物種の探索方法を一変させた。カメラトラップは、人間のにおいや物音で動物を遠ざけることがないし、決して眠らない。現地調査を行うどの研究者よりもはるかに長い時間、その場で待ち続けることができる。"}]
+5:["$","p","24",{"children":"生物学の世界では、すでに絶滅したと考えられていたが、のちに再発見された生物種を「ラザロ分類群（Lazarus taxon）」と呼ぶことがある（新約聖書に登場する、死からよみがえった人物にちなむ名前だ）。こうした再発見はまれであり、その一つ一つが、「姿が見えない」からといって「もういない」とは限らない、ということを思い出させてくれる。"}]
+6:["$","p","25",{"children":"■再発見されても、危機から脱したわけではない"}]
+7:["$","p","26",{"children":"この再発見は、安堵をもたらすものではあるが、それでこの種が安泰というわけではない。アッテンボローミユビハリモグラは、国際自然保護連合（IUCN）のレッドリストで「深刻な危機（Critically Endangered）」に分類されている。"}]
+8:["$","p","27",{"children":"生息範囲はごく狭い地域に限られるとみられ、個体数も依然として、実質的に不明だ。他のミユビハリモグラ近縁種と同様に、生息地の喪失や、狩猟による脅威に直面している。繁殖速度が遅く、一度に1個の卵しか産まない動物は、個体数が大幅に減少した際に回復する力が乏しい。"}]
+9:["$","p","28",{"children":"この動物は、進化学における価値も並外れて高い。ロンドン動物学会によるプログラム「EDGE of Existence」は、このハリモグラを優先種の一つに挙げている。同プログラムは、絶滅の危機に瀕していると同時に「進化的に独自性の高い」動物、すなわち、近縁の現生種が少ない動物に焦点を当てた保全の取り組みだ。"}]
+a:["$","p","29",{"children":"この基準によると、地球上の哺乳類のなかで、単孔目よりも高く評価される種はほとんどない。現存する5種のうち1種でも失うことは、1億6000万年以上も存続してきた哺乳類の系統樹の一つの枝から、無視できないほど大きな部分が消えてしまうことを意味する。"}]
+b:["$","p","30",{"children":"調査チームが捉えた映像は、この動物がまだ生息していることを証明した。しかし、生息域の把握、個体数の推定、そして山岳地帯の森林保護という、さらに困難な作業はまだ始まったばかりだ。60年間も姿が確認できなかった動物に関して、今何よりも重要なことは、彼らが再び姿を消さないようにすることだ。"}]
+c:["$","p",null,{"className":"article-credit","children":"本文の著作権はYahoo!ニュースにあります。"}]
+d:["$","div",null,{"className":"action-row mt-6","children":["$","a",null,{"href":"https://news.yahoo.co.jp/articles/b1b86747658fd51c801e4e36ee37b9be981aac0e?source=rss","target":"_blank","rel":"noopener noreferrer","className":"open-btn text-[13px]","children":"原文はYahoo!ニュースで読む"}]}]
+21:T242d,60年以上にわたり、アッテンボローミユビハリモグラ（学名：Zaglossus attenboroughi）は、1件の標本しか知られていなかった。この標本は、1960年代はじめにオランダ人の植物学者が、ニューギニア島のインドネシア側にあるサイクロプス山脈で採集したもので、現在はオランダの博物館に収蔵されているが、以後、この種の個体が再び確認されることはなかった。それから10年、また10年と過ぎるごとに、生物学者たちは、この種は絶滅したのだろうという確信を深めていった。
+
+ところが、2023年のこと。オックスフォード大学率いる調査チームが同山脈へ赴き、自動撮影カメラ（カメラトラップ）を用いて驚くべき映像を捉えた。夜間に下生えのあいだを通り抜ける、トゲだらけの体と、長く突き出した口（吻）を持つ動物の姿だ。
+
+オックスフォード大学が2023年11月に発表したように、英国の動植物学者サー・デイビッド・アッテンボローにちなんで名付けられたこの種は、まだ生き残っていたのだ。
+
+この再発見がなぜそれほど重要なのかを理解するには、まず、この動物がどれほど奇妙な存在であるかを理解しなければならない。
+
+■数少ない「卵を産む哺乳類」の仲間
+
+ハリモグラ科の動物は、単孔目に属する。単孔目とは、子どもを産む代わりに卵を産む、ごく少数の哺乳類のグループだ。
+
+現存する種はわずか5種のみ。カモノハシと、4種のハリモグラだ。4種のうちの1種は、オーストラリアとニューギニア島に広く分布するハリモグラ属のハリモグラ。残る3種は、ニューギニア島にのみ生息するミユビハリモグラ属の仲間だ（ハリモグラ科はこの4種のみで構成されている）。
+
+単孔目は、卵を産むとはいえ、完全な哺乳類だ。毛皮を持ち、恒温動物で、子に乳を与える。しかし単孔目の系統は、非常に早い時期に分岐した。2008年に『Nature』誌に発表されたカモノハシのゲノム解読研究によると、単孔目と、他のすべての現生哺乳類が分岐したのはおよそ1億6000万～2億1000万年前で、恐竜時代の真っただ中であったと推定されている。
+
+ハリモグラ科のメスは、柔らかい革のような殻をもつ卵を1個産み、腹部の袋状のひだの中で抱えて育てる。
+
+ハリモグラ科のなかでも最もよく研究されている種であるハリモグラでは、約10日後にそこで卵が孵化する。孵化したばかりのハリモグラの幼獣は、英語圏で「パグル（puggle）」とも呼ばれる。
+
+単孔目には、他の哺乳類のような乳頭もない。幼獣は、母親の乳がにじみ出てくる皮膚の部位から、乳を舐めて摂取する。
+
+こうしたハリモグラについては「生きた化石」と呼びたくなるが、生物学者の多くはその表現を避けている──単孔目は、太古から変わらない生き残りではないからだ。他のあらゆる哺乳類の系統と同様に、長いあいだ進化を続けてきたのだ。
+
+彼らは異なる道を歩み、ほとんどの哺乳類がはるか昔に放棄した繁殖戦略を維持した。ブリタニカ百科事典の単孔目に関する解説記事は、このグループがどれほど特異な存在かを知るための良い入門資料だ。
+
+■暗闇でミミズを狩ることに特化した体
+
+ミユビハリモグラは、オーストラリアに生息する、吻の短い近縁種のハリモグラよりも体が大きく、脚が長い。吻は長く、緩やかに下向きにカーブしている。ハリモグラのようにアリやシロアリの巣を襲うよりも、主に湿った森林の土壌にいる、ミミズやその他の柔らかい無脊椎動物を捕食している。
+
+その吻には、とりわけ注目すべき能力が備わっている。それは「電気受容」という、生きた獲物が発する微弱な電場を感知する能力だ。この能力ではカモノハシがよく知られるが、ハリモグラも、程度は劣るものの同じ特性を有する。
+
+研究者たちは、この能力は湿った土中でミミズを見つけるのに役立つと考えている。ハリモグラはミミズを見つけると、後ろ向きの小さなトゲに覆われた長い舌でミミズを引っかけて、引き寄せる。ちょうど、金属探知機を内蔵した体に、返しのついた釣り糸が組み合わさっているようなものだ。
+
+アッテンボローミユビハリモグラは、ミユビハリモグラ属のなかで最も小型の種だ。また、夜行性で警戒心が強く、ほとんどの時間を巣穴で過ごす。このような特徴を備えた動物だけに、雲に包まれた険しい山岳地帯において、その存在を把握することは容易ではない。
+
+■60年以上ぶりに再発見された経緯
+
+サイクロプス山脈は、急峻で湿潤な環境ゆえに、調査には困難を伴う。長年にわたってこの地域を探索してきた研究者たちは、アッテンボローミユビハリモグラがまだ生息している可能性を示す痕跡を発見していた。
+
+地域の一部コミュニティからは、この動物が依然として存在するという報告が寄せられていた。最も決定的だったのは、彼らがミミズを狩る際に土に残す、特徴的な「鼻を突っ込んだ跡」だ。しかし、確かな証拠を学術的に提示できた者はいなかった。
+
+2023年の調査チームは、忍耐強いアプローチをとった。チームは、森の至る所に80台以上のカメラトラップを設置し、約4週間にわたって稼働させたが、そのほぼ全期間を通じて、ハリモグラの姿は一切捉えられなかった。
+
+現地調査にあたったオックスフォード大学マートン・カレッジによると、この動物がついに姿を現したのは調査最終日で、チームが回収した最後のメモリーカードに記録されていたという。
+
+このように、カメラトラップという技術は、人目につかない生物種の探索方法を一変させた。カメラトラップは、人間のにおいや物音で動物を遠ざけることがないし、決して眠らない。現地調査を行うどの研究者よりもはるかに長い時間、その場で待ち続けることができる。
+
+生物学の世界では、すでに絶滅したと考えられていたが、のちに再発見された生物種を「ラザロ分類群（Lazarus taxon）」と呼ぶことがある（新約聖書に登場する、死からよみがえった人物にちなむ名前だ）。こうした再発見はまれであり、その一つ一つが、「姿が見えない」からといって「もういない」とは限らない、ということを思い出させてくれる。
+
+■再発見されても、危機から脱したわけではない
+
+この再発見は、安堵をもたらすものではあるが、それでこの種が安泰というわけではない。アッテンボローミユビハリモグラは、国際自然保護連合（IUCN）のレッドリストで「深刻な危機（Critically Endangered）」に分類されている。
+
+生息範囲はごく狭い地域に限られるとみられ、個体数も依然として、実質的に不明だ。他のミユビハリモグラ近縁種と同様に、生息地の喪失や、狩猟による脅威に直面している。繁殖速度が遅く、一度に1個の卵しか産まない動物は、個体数が大幅に減少した際に回復する力が乏しい。
+
+この動物は、進化学における価値も並外れて高い。ロンドン動物学会によるプログラム「EDGE of Existence」は、このハリモグラを優先種の一つに挙げている。同プログラムは、絶滅の危機に瀕していると同時に「進化的に独自性の高い」動物、すなわち、近縁の現生種が少ない動物に焦点を当てた保全の取り組みだ。
+
+この基準によると、地球上の哺乳類のなかで、単孔目よりも高く評価される種はほとんどない。現存する5種のうち1種でも失うことは、1億6000万年以上も存続してきた哺乳類の系統樹の一つの枝から、無視できないほど大きな部分が消えてしまうことを意味する。
+
+調査チームが捉えた映像は、この動物がまだ生息していることを証明した。しかし、生息域の把握、個体数の推定、そして山岳地帯の森林保護という、さらに困難な作業はまだ始まったばかりだ。60年間も姿が確認できなかった動物に関して、今何よりも重要なことは、彼らが再び姿を消さないようにすることだ。e:["$","section",null,{"className":"article-actions","children":[["$","$L1f",null,{"url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/c733e1a7c733e1a7e705c557","title":"60年ぶりに再発見された「卵を産む哺乳類」、アッテンボローハリモグラの正体(Forbes JAPAN)","locale":"ja","take":null}],["$","$L20",null,{"title":"60年ぶりに再発見された「卵を産む哺乳類」、アッテンボローハリモグラの正体(Forbes JAPAN)","excerpt":"$21","url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/c733e1a7c733e1a7e705c557","locale":"ja"}],"$L22"]}]
+f:["$","$L23",null,{"placement":"article","className":"mt-8"}]
+10:["$","div",null,{"className":"mt-8","children":["$","aside",null,{"className":"affiliate-block","children":[["$","p",null,{"className":"affiliate-kicker","children":"関連"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","kindle",{"children":["$","$L2",null,{"href":"/go/kindle?utm_source=site&utm_medium=affiliate","className":"affiliate-link","children":"著者のKindle本"}]}]]}],["$","p",null,{"className":"mt-4 text-[12px] leading-5 text-muted","children":"※リンクにアフィリエイト（広告）が含まれる場合があります。"}]]}]}]
+11:["$","section",null,{"className":"mt-10 border-t border-line pt-8","children":[["$","h2",null,{"className":"font-display text-[1.35rem] tracking-[-0.02em]","children":"同じ日の他の見出し"}],["$","ul",null,{"className":"mt-4 flex flex-col gap-3","children":[["$","li","itmedia:https://www.itmedia.co.jp/news/article/2612/02/2000003654/",{"children":["$","$L2",null,{"href":"/ja/n/48f2375d48f2375dc0b243c5","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"ITmedia"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"メルカリ、AI使った新サービスをいち早く公開する「mercari0」始動 第1弾はトレカの価値を調べるツールなど"}]]}]}],["$","li","euronews:https://euronews.com/2026/12/02/from-enoch-powell-to-vox-the-rise-of-the-far-rights-remigration-agenda-in-europe",{"children":["$","$L2",null,{"href":"/ja/n/42a3c64842a3c64883a3ba3c","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Euronews"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"From Enoch Powell to Vox: the rise of the far right's 'remigration' agenda in Europe"}]]}]}],["$","li","bbc-world:https://bbc.co.uk/news/articles/ck7v2mqd93mgo",{"children":["$","$L2",null,{"href":"/ja/n/01f12eec01f12eec60c23ffc","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"BBC"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"South Africa police investigate funeral parlour fraud after 122 bodies found in Cape Town"}]]}]}]]}]]}]
+12:["$","script","script-0",{"src":"/kasawa-news/_next/static/chunks/03jeyzkp81phc.js","async":true}]
+13:["$","$L24",null,{"children":["$","$25",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+16:["$","$1","h",{"children":[null,["$","$L27",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbf6df"}]]}],["$","div",null,{"hidden":true,"children":["$","$L28",null,{"children":["$","$25",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"60年ぶりに再発見された「卵を産む哺乳類」、アッテンボローハリモグラの正体(Forbes JAPAN)"}],["$","meta","1",{"name":"description","content":"60年以上にわたり、アッテンボローミユビハリモグラ（学名：Zaglossus attenboroughi）は、1件の標本しか知られていなかった。この標本は、1960年代はじめにオランダ人の植物学者が、ニューギニア島のインドネシア側にあるサイクロプス山脈で採集したもので、現在はオランダの博物館に収蔵されているが、以後、この種の個体が再び確認されることはなかった。それから10年、また10年と過ぎるごとに、生物学者たちは、この種は絶滅したのだろうという確信を深めていった。"}],["$","meta","2",{"name":"google-adsense-account","content":"ca-pub-9222859203841922"}],["$","meta","3",{"property":"og:title","content":"60年ぶりに再発見された「卵を産む哺乳類」、アッテンボローハリモグラの正体(Forbes JAPAN)"}],["$","meta","4",{"property":"og:description","content":"60年以上にわたり、アッテンボローミユビハリモグラ（学名：Zaglossus attenboroughi）は、1件の標本しか知られていなかった。この標本は、1960年代はじめにオランダ人の植物学者が、ニューギニア島のインドネシア側にあるサイクロプス山脈で採集したもので、現在はオランダの博物館に収蔵されているが、以後、この種の個体が再び確認されることはなかった。それから10年、また10年と過ぎるごとに、生物学者たちは、この種は絶滅したのだろうという確信を深めていった。"}],["$","meta","5",{"property":"og:url","content":"https://ghantarou-gif.github.io/kasawa-news/ja/n/c733e1a7c733e1a7e705c557/"}],["$","meta","6",{"property":"og:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fnewsatcl-pctr.c.yimg.jp%2Ft%2Famd-img%2F20261202-00108938-forbes-000-1-view.jpg%3Fpri%3Dl%26w%3D1200%26h%3D630%26exp%3D10800&w=1200&h=630&fit=cover&output=jpg"}],["$","meta","7",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"60年ぶりに再発見された「卵を産む哺乳類」、アッテンボローハリモグラの正体(Forbes JAPAN)"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"60年ぶりに再発見された「卵を産む哺乳類」、アッテンボローハリモグラの正体(Forbes JAPAN)"}],["$","meta","14",{"name":"twitter:description","content":"60年以上にわたり、アッテンボローミユビハリモグラ（学名：Zaglossus attenboroughi）は、1件の標本しか知られていなかった。この標本は、1960年代はじめにオランダ人の植物学者が、ニューギニア島のインドネシア側にあるサイクロプス山脈で採集したもので、現在はオランダの博物館に収蔵されているが、以後、この種の個体が再び確認されることはなかった。それから10年、また10年と過ぎるごとに、生物学者たちは、この種は絶滅したのだろうという確信を深めていった。"}],["$","meta","15",{"name":"twitter:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fnewsatcl-pctr.c.yimg.jp%2Ft%2Famd-img%2F20261202-00108938-forbes-000-1-view.jpg%3Fpri%3Dl%26w%3D1200%26h%3D630%26exp%3D10800&w=1200&h=630&fit=cover&output=jpg"}],["$","link","16",{"rel":"icon","href":"/kasawa-news/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","17",{"rel":"icon","href":"/kasawa-news/icon.png?icon.18tm6fouqa1dj.png","sizes":"32x32","type":"image/png"}],["$","$L29","18",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+18:["$","$1","c",{"children":[null,["$","$L2a",null,{"parallelRouterKey":"children","template":["$","$L2b",null,{}]}]]}]
+1b:["$","$1","c",{"children":[null,["$","$L2a",null,{"parallelRouterKey":"children","template":["$","$L2b",null,{}]}]]}]
+1e:true
+22:["$","div",null,{"className":"action-row mt-3","children":["$","a",null,{"href":"/kasawa-news/search.html?kw=60%E5%B9%B4%E3%81%B6%E3%82%8A%E3%81%AB%E5%86%8D%E7%99%BA%E8%A6%8B%E3%81%95%E3%82%8C%E3%81%9F%E3%80%81%E3%82%A2%E3%83%83%E3%83%86%E3%83%B3%E3%83%9C%E3%83%AD%E3%83%BC%E3%83%8F%E3%83%AA%E3%83%A2%E3%82%B0%E3%83%A9%E3%81%AE%E6%AD%A3%E4%BD%93&mode=phrase&url=news.yahoo.co.jp&wt=24&wtUnit=h&lang=ja&via=nyanchu","target":"_blank","rel":"noopener noreferrer","className":"ghost-btn inline-flex","children":"NyanChu検索する"}]}]
+26:null
+15:300
+15:C
+1d:0
+17:"$undefined"
+19:"$undefined"
+1c:"$undefined"
+14:"$undefined"

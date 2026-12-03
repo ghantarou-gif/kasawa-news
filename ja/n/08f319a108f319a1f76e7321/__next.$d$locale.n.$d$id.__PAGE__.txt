@@ -1,0 +1,75 @@
+1:"$Sreact.fragment"
+2:I[22016,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],""]
+3:I[36936,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ShareBar"]
+4:I[98337,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ArticleBuzz"]
+:HL["https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261203-01150825-kurumans-000-1-view.jpg?pri=l&w=450&h=300&exp=10800","image"]
+5:Tecd,2026年12月2日、ホンダが北米で展開するプレミアムブランド「アキュラ」は、3列シートを備えた高級SUV「MDX」に改良を施した“2027年モデル”を発表しました。
+
+4世代目にあたるMDXは、米国の3列シート高級SUV市場で歴代最多の販売実績を誇るアキュラの主力モデルで、2026年12月8日より現地の販売店へ順次導入されます。
+
+2026年12月2日、ホンダが北米で展開するプレミアムブランド「アキュラ」は、3列シートを備えた高級SUV「MDX」に改良を施した“2027年モデル”を発表しました。
+
+4世代目にあたるMDXは、米国の3列シート高級SUV市場で歴代最多の販売実績を誇るアキュラの主力モデルで、2026年12月8日より現地の販売店へ順次導入されます。
+
+今回発表された2027年モデルでは内外装の質感を高めるとともに、従来は高性能モデル「Type S」専用だった豪華装備を他グレードへ拡大採用しました。
+
+グレードは標準の「MDX」、新設定の「Urban Spec」、そして「Technology」「A-Spec」「Advance」「A-Spec Advance」の合計6グレードを展開。
+
+中でも最大の注目点は、新たに加わったUrban Specです。
+
+ボディカラー「アーバングレー」に、グロスブラック仕上げの20インチアルミホイールやバンパー・ドアまわりの各種トリム、ブラックエンブレムなどを組み合わせた精悍な仕立てが特徴。
+
+内装はエボニー基調で統一され、エントリーグレードよりわずか1500ドル高いという戦略的な価格に設定されました（1500ドル＝約24万円／2026年12月前半の為替レート換算、以下同）。
+
+さらに既存グレードも装備とデザインを強化しています。
+
+A-SpecとA-Spec Advanceにはグロスブラック塗装のロアトリムを新採用し、スポーティな印象を強調。
+
+最上位のA-Spec Advanceではブラックバッジやブラッククロームのエキゾーストフィニッシャーに加え、ウルトラスエード素材のシートボルスターやブラックメタリックのオープンポアウッドパネルを取り入れました。
+
+さらにAdvanceとA-Spec Advanceでは、新色の「アズライトブルー」レザー内装も選択可能です。
+
+機能面では、TechnologyとA-Specにサラウンドビューカメラを標準化。
+
+また、31スピーカー・出力1760Wを誇る「Bang＆Olufsen（バング＆オルフセン）」製オーディオシステムが、AdvanceとA-Spec Advanceにも標準装備となりました。
+
+天井部にも12個のスピーカーを配した24チャンネル仕様で、車内の音響性能を大きく高めています。
+
+最新モデルのボディサイズは全長5039mm×全幅1999mm×全高1704mm、ホイールベースは2891mm（北米仕様のミリ換算値）と、3列シートを備えた7人乗りの大型SUVらしい堂々たる体躯を備えます。
+
+パワートレインには3.5リッターV型6気筒エンジンを搭載し、駆動方式はFF（前輪駆動）と高性能4WDシステム「SH-AWD」を設定。
+
+生産拠点は、車両が米国オハイオ州のイースト・リバティ工場、エンジンが同州のアンナ工場となります。
+
+現地での車両価格は、FF車が5万1800ドルから5万7950ドル（約832万円から約931万円）、SH-AWD車が5万4000ドルから7万950ドル（約868万円から約1141万円）。
+
+価格を抑えた限定グレードの投入と上位装備の充実により、商品力を一段と高めた2027年モデルに期待が寄せられています。d:X
+12:X
+12:C
+0:{"buildId":"96DLS3np9aema8QtQhHSR","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"break-words py-6 sm:py-8","children":[["$","$L2",null,{"href":"/ja/d/2026-12-03","className":"font-sans text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent","children":"この日の一覧へ"}],["$","div",null,{"className":"mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-muted","children":[["$","span",null,{"children":"Yahoo!ニュース"}],["$","span",null,{"children":["💹"," ","経済"]}]]}],["$","h1",null,{"className":"font-display mt-4 text-[clamp(1.45rem,6.5vw,2.75rem)] leading-tight tracking-[-0.03em]","children":"ホンダの高級ブランド「アキュラ」最上級SUV「MDX」“2027年モデル”米国で発表！(くるまのニュース)"}],["$","p",null,{"className":"mt-3 text-[13px] text-muted","children":"6 分前"}],["$","div",null,{"className":"story-image mt-6","children":["$","img",null,{"src":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261203-01150825-kurumans-000-1-view.jpg?pri=l&w=450&h=300&exp=10800","alt":""}]}],["$","div",null,{"className":"article-copy","children":[[["$","p","0",{"children":"2026年12月2日、ホンダが北米で展開するプレミアムブランド「アキュラ」は、3列シートを備えた高級SUV「MDX」に改良を施した“2027年モデル”を発表しました。"}],["$","p","1",{"children":"4世代目にあたるMDXは、米国の3列シート高級SUV市場で歴代最多の販売実績を誇るアキュラの主力モデルで、2026年12月8日より現地の販売店へ順次導入されます。"}],["$","p","2",{"children":"2026年12月2日、ホンダが北米で展開するプレミアムブランド「アキュラ」は、3列シートを備えた高級SUV「MDX」に改良を施した“2027年モデル”を発表しました。"}],["$","p","3",{"children":"4世代目にあたるMDXは、米国の3列シート高級SUV市場で歴代最多の販売実績を誇るアキュラの主力モデルで、2026年12月8日より現地の販売店へ順次導入されます。"}],["$","p","4",{"children":"今回発表された2027年モデルでは内外装の質感を高めるとともに、従来は高性能モデル「Type S」専用だった豪華装備を他グレードへ拡大採用しました。"}],["$","p","5",{"children":"グレードは標準の「MDX」、新設定の「Urban Spec」、そして「Technology」「A-Spec」「Advance」「A-Spec Advance」の合計6グレードを展開。"}],["$","p","6",{"children":"中でも最大の注目点は、新たに加わったUrban Specです。"}],["$","p","7",{"children":"ボディカラー「アーバングレー」に、グロスブラック仕上げの20インチアルミホイールやバンパー・ドアまわりの各種トリム、ブラックエンブレムなどを組み合わせた精悍な仕立てが特徴。"}],["$","p","8",{"children":"内装はエボニー基調で統一され、エントリーグレードよりわずか1500ドル高いという戦略的な価格に設定されました（1500ドル＝約24万円／2026年12月前半の為替レート換算、以下同）。"}],["$","p","9",{"children":"さらに既存グレードも装備とデザインを強化しています。"}],["$","p","10",{"children":"A-SpecとA-Spec Advanceにはグロスブラック塗装のロアトリムを新採用し、スポーティな印象を強調。"}],["$","p","11",{"children":"最上位のA-Spec Advanceではブラックバッジやブラッククロームのエキゾーストフィニッシャーに加え、ウルトラスエード素材のシートボルスターやブラックメタリックのオープンポアウッドパネルを取り入れました。"}],["$","p","12",{"children":"さらにAdvanceとA-Spec Advanceでは、新色の「アズライトブルー」レザー内装も選択可能です。"}],["$","p","13",{"children":"機能面では、TechnologyとA-Specにサラウンドビューカメラを標準化。"}],["$","p","14",{"children":"また、31スピーカー・出力1760Wを誇る「Bang＆Olufsen（バング＆オルフセン）」製オーディオシステムが、AdvanceとA-Spec Advanceにも標準装備となりました。"}],["$","p","15",{"children":"天井部にも12個のスピーカーを配した24チャンネル仕様で、車内の音響性能を大きく高めています。"}],["$","p","16",{"children":"最新モデルのボディサイズは全長5039mm×全幅1999mm×全高1704mm、ホイールベースは2891mm（北米仕様のミリ換算値）と、3列シートを備えた7人乗りの大型SUVらしい堂々たる体躯を備えます。"}],["$","p","17",{"children":"パワートレインには3.5リッターV型6気筒エンジンを搭載し、駆動方式はFF（前輪駆動）と高性能4WDシステム「SH-AWD」を設定。"}],["$","p","18",{"children":"生産拠点は、車両が米国オハイオ州のイースト・リバティ工場、エンジンが同州のアンナ工場となります。"}],["$","p","19",{"children":"現地での車両価格は、FF車が5万1800ドルから5万7950ドル（約832万円から約931万円）、SH-AWD車が5万4000ドルから7万950ドル（約868万円から約1141万円）。"}],["$","p","20",{"children":"価格を抑えた限定グレードの投入と上位装備の充実により、商品力を一段と高めた2027年モデルに期待が寄せられています。"}]],["$","p",null,{"className":"article-credit","children":"本文の著作権はYahoo!ニュースにあります。"}]]}],["$","div",null,{"className":"action-row mt-6","children":["$","a",null,{"href":"https://news.yahoo.co.jp/articles/bf6ac875e8ac4c666d28acacf3bc0f8aeaab542a?source=rss","target":"_blank","rel":"noopener noreferrer","className":"open-btn text-[13px]","children":"原文はYahoo!ニュースで読む"}]}],["$","section",null,{"className":"article-actions","children":[["$","$L3",null,{"url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/08f319a108f319a1f76e7321","title":"ホンダの高級ブランド「アキュラ」最上級SUV「MDX」“2027年モデル”米国で発表！(くるまのニュース)","locale":"ja","take":null}],["$","$L4",null,{"title":"ホンダの高級ブランド「アキュラ」最上級SUV「MDX」“2027年モデル”米国で発表！(くるまのニュース)","excerpt":"$5","url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/08f319a108f319a1f76e7321","locale":"ja"}],"$L6"]}],"$L7",null,"$L8","$L9"]}],["$La"],"$Lb"]}],"isPartial":"$@c","staleTime":"$d","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$d","varyParams":null},{"rsc":"$L10","isPartial":"$@11","staleTime":"$d","varyParams":"$12"},{"rsc":"$L13","isPartial":"$@14","staleTime":"$d","varyParams":"$12"}],"isUpgradeableISRFallback":false,"a":"$@15","rootVaryParams":null,"needsRuntimeRequest":"$@16"}
+17:I[9441,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"AdSlot"]
+18:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+19:"$Sreact.suspense"
+1b:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+1c:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+1d:I[27201,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"IconMark"]
+1e:I[39756,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+1f:I[37457,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+6:["$","div",null,{"className":"action-row mt-3","children":["$","a",null,{"href":"/kasawa-news/search.html?kw=%E3%83%9B%E3%83%B3%E3%83%80%E3%81%AE%E9%AB%98%E7%B4%9A%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E2%80%9C2027%E5%B9%B4%E3%83%A2%E3%83%87%E3%83%AB%E2%80%9D%E7%B1%B3%E5%9B%BD%E3%81%A7%E7%99%BA%E8%A1%A8%EF%BC%81&mode=phrase&url=news.yahoo.co.jp&wt=24&wtUnit=h&lang=ja&via=nyanchu","target":"_blank","rel":"noopener noreferrer","className":"ghost-btn inline-flex","children":"NyanChu検索する"}]}]
+7:["$","$L17",null,{"placement":"article","className":"mt-8"}]
+8:["$","div",null,{"className":"mt-8","children":["$","aside",null,{"className":"affiliate-block","children":[["$","p",null,{"className":"affiliate-kicker","children":"関連"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","kindle",{"children":["$","$L2",null,{"href":"/go/kindle?utm_source=site&utm_medium=affiliate","className":"affiliate-link","children":"著者のKindle本"}]}]]}],["$","p",null,{"className":"mt-4 text-[12px] leading-5 text-muted","children":"※リンクにアフィリエイト（広告）が含まれる場合があります。"}]]}]}]
+9:["$","section",null,{"className":"mt-10 border-t border-line pt-8","children":[["$","h2",null,{"className":"font-display text-[1.35rem] tracking-[-0.02em]","children":"同じ日の他の見出し"}],["$","ul",null,{"className":"mt-4 flex flex-col gap-3","children":[["$","li","yahoo-sports:https://news.yahoo.co.jp/articles/d9df018c4c0090e09d0e0769ce8971aef6a68d5d?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/fa29f3e8fa29f3e88183202e","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"【チャンピオンズＣ】ミッキーファイトは６枠１１番 連覇狙うダブルハートボンドは７枠１３番 武豊騎手のペリエールは４枠８番 枠順決定(馬トク報知)"}]]}]}],["$","li","yahoo-world:https://news.yahoo.co.jp/articles/62b1a01f7059d7407cd449649e637764da9d00ba?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/f5aa4dccf5aa4dcc1cdc6a80","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"「犯行の記録を残した間抜けな泥棒」…スマートグラスを盗もうとして自分の顔を「パシャリ」(中央日報日本語版)"}]]}]}],["$","li","yahoo-world:https://news.yahoo.co.jp/articles/00293503d51d906d5c6baf9f006665786b7c52aa?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/7e24dd0a7e24dd0a3a48975e","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"韓国大統領府 中国は北朝鮮の核保有認めず＝「沈黙が同意ではない」(聯合ニュース)"}]]}]}]]}]]}]
+a:["$","script","script-0",{"src":"/kasawa-news/_next/static/chunks/03jeyzkp81phc.js","async":true}]
+b:["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]
+e:["$","$1","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbf6df"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1c",null,{"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ホンダの高級ブランド「アキュラ」最上級SUV「MDX」“2027年モデル”米国で発表！(くるまのニュース)"}],["$","meta","1",{"name":"description","content":"2026年12月2日、ホンダが北米で展開するプレミアムブランド「アキュラ」は、3列シートを備えた高級SUV「MDX」に改良を施した“2027年モデル”を発表しました。"}],["$","meta","2",{"name":"google-adsense-account","content":"ca-pub-9222859203841922"}],["$","meta","3",{"property":"og:title","content":"ホンダの高級ブランド「アキュラ」最上級SUV「MDX」“2027年モデル”米国で発表！(くるまのニュース)"}],["$","meta","4",{"property":"og:description","content":"2026年12月2日、ホンダが北米で展開するプレミアムブランド「アキュラ」は、3列シートを備えた高級SUV「MDX」に改良を施した“2027年モデル”を発表しました。"}],["$","meta","5",{"property":"og:url","content":"https://ghantarou-gif.github.io/kasawa-news/ja/n/08f319a108f319a1f76e7321/"}],["$","meta","6",{"property":"og:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fnewsatcl-pctr.c.yimg.jp%2Ft%2Famd-img%2F20261203-01150825-kurumans-000-1-view.jpg%3Fpri%3Dl%26w%3D1200%26h%3D630%26exp%3D10800&w=1200&h=630&fit=cover&output=jpg"}],["$","meta","7",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"ホンダの高級ブランド「アキュラ」最上級SUV「MDX」“2027年モデル”米国で発表！(くるまのニュース)"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"ホンダの高級ブランド「アキュラ」最上級SUV「MDX」“2027年モデル”米国で発表！(くるまのニュース)"}],["$","meta","14",{"name":"twitter:description","content":"2026年12月2日、ホンダが北米で展開するプレミアムブランド「アキュラ」は、3列シートを備えた高級SUV「MDX」に改良を施した“2027年モデル”を発表しました。"}],["$","meta","15",{"name":"twitter:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fnewsatcl-pctr.c.yimg.jp%2Ft%2Famd-img%2F20261203-01150825-kurumans-000-1-view.jpg%3Fpri%3Dl%26w%3D1200%26h%3D630%26exp%3D10800&w=1200&h=630&fit=cover&output=jpg"}],["$","link","16",{"rel":"icon","href":"/kasawa-news/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","17",{"rel":"icon","href":"/kasawa-news/icon.png?icon.18tm6fouqa1dj.png","sizes":"32x32","type":"image/png"}],["$","$L1d","18",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+10:["$","$1","c",{"children":[null,["$","$L1e",null,{"parallelRouterKey":"children","template":["$","$L1f",null,{}]}]]}]
+13:["$","$1","c",{"children":[null,["$","$L1e",null,{"parallelRouterKey":"children","template":["$","$L1f",null,{}]}]]}]
+16:true
+1a:null
+d:300
+d:C
+15:0
+f:"$undefined"
+11:"$undefined"
+14:"$undefined"
+c:"$undefined"

@@ -1,0 +1,172 @@
+1:"$Sreact.fragment"
+2:I[22016,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],""]
+:HL["https://i.guim.co.uk/img/media/e553f5302dec46cb19d974c1dcb1eb9e4a99a2da/0_315_4274_3417/master/4274.jpg?width=140&quality=85&auto=format&fit=max&s=41ad03bf836c0aa9a300ff250149e6ea","image"]
+32:X
+37:X
+37:C
+0:{"buildId":"96DLS3np9aema8QtQhHSR","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"break-words py-6 sm:py-8","children":[["$","$L2",null,{"href":"/ja/d/2026-11-30","className":"font-sans text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent","children":"この日の一覧へ"}],["$","div",null,{"className":"mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-muted","children":[["$","span",null,{"children":"The Guardian"}],["$","span",null,{"children":["💹"," ","経済"]}]]}],["$","h1",null,{"className":"font-display mt-4 text-[clamp(1.45rem,6.5vw,2.75rem)] leading-tight tracking-[-0.03em]","children":"‘Almost impossible to escape’: how Amazon won millions of customers – then ensnared them"}],["$","p",null,{"className":"mt-3 text-[13px] text-muted","children":"3 日前"}],["$","div",null,{"className":"story-image mt-6","children":["$","img",null,{"src":"https://i.guim.co.uk/img/media/e553f5302dec46cb19d974c1dcb1eb9e4a99a2da/0_315_4274_3417/master/4274.jpg?width=140&quality=85&auto=format&fit=max&s=41ad03bf836c0aa9a300ff250149e6ea","alt":""}]}],["$","div",null,{"className":"article-copy","children":[[["$","p","0",{"children":"Paul Saunders believed in Amazon ."}],["$","p","1",{"children":"Thanks to the online shopping giant, his home goods business had transformed from a garage experiment into a multimillion-dollar venture selling mattress toppers and pads out of a warehouse in his home town of Evansville, Indiana ."}],["$","p","2",{"children":"So when he was asked to be of service to Amazon , Saunders, a marine veteran, was always loyal. In 2017, he flew to Capitol Hill to convince lawmakers that Amazon was good for businesses like his. Soon after, the company’s PR team sat him down with Indiana’s governor."}],["$","p","3",{"children":"By 2022, things had changed. The numbers, he believed, were no longer adding up for him – or his customers."}],["$","p","4",{"children":"That February, Saunders sent Dharmesh Mehta, an Amazon vice-president, a breakdown of his costs, according to an email released in court earlier this year. Because of all of the fees he was forking over – shipping, advertising, selling charges – it was $63 more expensive for him to sell a wooden bed frame on Amazon than it was on Target."}],["$","p","5",{"children":"But he could not sell his merchandise for less on Target or other sites that charged him lower fees, he wrote, because Amazon would punish him if he did."}],["$","p","6",{"children":"If he undercut Amazon with a cheaper price elsewhere, the company’s custom-built algorithm could detect it and tank his sales by cutting his products off from Amazon.com’s “buy box”, the familiar rectangle on the shopping platform where users can click a warm, orange “buy now” button."}],["$","p","7",{"children":"Saunders was one of a small but growing faction of Americans starting to question the power of the high-flying tech company, which had transformed from a fledgling online bookseller to “the everything store”, where everyday consumers could find almost any product imaginable and smaller merchants like Saunders could flourish."}],["$","p","8",{"children":"As its market share and power has surged – helping it to become the largest company in the world – some consumers and entrepreneurs have accused Amazon of betraying its original vision."}],["$","p","9",{"children":"An Amazon fulfillment center in Indiana. Photograph: Evan Cobb/The Washington Post/Getty Images"}],["$","p","10",{"children":"The company now faces multiple legal claims in state court in San Francisco and in federal court in Seattle. Taken together, they tell a story of a corporation that won the battle for online shopping with the promise of low prices, fast delivery and win-win business partnerships – then leveraged its market dominance through a variety of coercive and unfair methods that have harmed customers and small sellers."}],"$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28"],"$L29"]}],"$L2a","$L2b","$L2c",null,"$L2d","$L2e"]}],["$L2f"],"$L30"]}],"isPartial":"$@31","staleTime":"$32","varyParams":null},{"rsc":"$L33","isPartial":"$@34","staleTime":"$32","varyParams":null},{"rsc":"$L35","isPartial":"$@36","staleTime":"$32","varyParams":"$37"},{"rsc":"$L38","isPartial":"$@39","staleTime":"$32","varyParams":"$37"}],"isUpgradeableISRFallback":false,"a":"$@3a","rootVaryParams":null,"needsRuntimeRequest":"$@3b"}
+3c:I[36936,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ShareBar"]
+3d:I[98337,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ArticleBuzz"]
+40:I[9441,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"AdSlot"]
+41:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+42:"$Sreact.suspense"
+44:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+45:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+46:I[27201,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"IconMark"]
+47:I[39756,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+48:I[37457,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+3:["$","p","11",{"children":"The company disputes claims that it has lost its way: “From the beginning, Amazon has obsessed over offering customers low prices across our wide selection of products, with fast, reliable delivery. Decades later, this hasn’t changed.”"}]
+4:["$","p","12",{"children":"Federal and state authorities and class-action attorneys have accused Amazon of using its power over sellers to drive up online prices at Walmart, Home Depot and other competitors."}]
+5:["$","p","13",{"children":"Consumers and government officials, meanwhile, have also accused Amazon of using deceptive tactics to confuse and trap customers into memberships and other deals that they do not want or do not understand – in some cases by employing misleading webpage designs known as “dark patterns”."}]
+6:["$","p","14",{"children":"Legal claims allege that Amazon’s tactics have taken money out the pockets of tens of millions of loyal customers – shortchanging them on refunds, piling on “unwanted” charges and selling them cost-saving plans in which the savings turn out to be illusory."}]
+7:["$","p","15",{"children":"The lawsuit claims that these plans offer initial low prices but then drive up prices once consumers are settled into the delivery routine."}]
+8:["$","p","16",{"children":"On the day of the last purchase, according to the lawsuit, the Hermans found an independent seller on Amazon.com offering the same item for $25.90."}]
+9:["$","p","17",{"children":"An Amazon fulfillment center in Robbinsville, New Jersey. Photograph: Bloomberg/Getty Images"}]
+a:["$","p","18",{"children":"Amazon has also denied that it has hit customers with unwanted charges, withheld refunds from them or engaged in practices that raised prices for them with other retailers."}]
+b:["$","p","19",{"children":"Far from raising prices, the company said, Amazon negotiates economic terms that “allow us to offer products at the competitive prices that our customers expect”."}]
+c:["$","p","20",{"children":"Chaunda Lewis, a retired mortgage underwriter from Denton, Texas, is another Amazon shopper who is frustrated with the company."}]
+d:["$","p","21",{"children":"She has always worked to compare prices online between Amazon, Walmart and other retailers when she buys bottles of perfume or snack packs for her grandkids and great-grandkids. She became upset, she said, when she heard about Amazon’s alleged maneuvers to keep its competitors’ prices high."}]
+e:["$","p","22",{"children":"“You can govern your own home. You can govern your own third-party sellers,” Lewis said. “But why would I want to go to the neighbor’s house and take over what they’re doing in their home? That’s pretty much what it is.”"}]
+f:["$","p","23",{"children":"Lewis is a plaintiff in a case against Amazon that a federal judge in Seattle granted class-action status earlier this month. It claims that Amazon has created an “artificial” price floor in online commerce, blocked would-be competitors and extracted escalating fees from the thousands of businesses whose sales helped the company grow into a $2.7tn behemoth."}]
+10:["$","p","24",{"children":"Chaunda Lewis is a plaintiff in a lawsuit filed against Amazon by a national class-action law firm, Hagens Berman. Photograph: George Joseph/The Guardian"}]
+11:["$","p","25",{"children":"Amazon denies those claims. It tells a different story about itself. The company’s boosters say it continues to grow through the “ flywheel ” model that the inner circle of Jeff Bezos, now the world’s second richest man, conceived more than two decades ago to illustrate their plan for Amazon’s future."}]
+12:["$","p","26",{"children":"A flywheel is corporate lingo for a self-reinforcing loop . Amazon would start its cycle of growth by offering lower prices which would lead to more customers. More customers would mean more sellers, and more sellers would mean a lower cost structure, allowing the company to keep offering better terms."}]
+13:["$","p","27",{"children":"This relentlessly efficient circuit, the company’s admirers say , enabled Amazon to expand and accelerate delivery and selection – installing itself into the daily routines of millions of shoppers, all the while beating its competitors on prices."}]
+14:["$","p","28",{"children":"The company’s rise can be seen in this Thanksgiving’s weekend shopping frenzy, which caps off today with Cyber Monday – a phenomenon dominated by the tech giant’s widely touted holiday discounts."}]
+15:["$","p","29",{"children":"Early this year, Amazon’s financial reports revealed that it had surpassed Walmart, the king of brick-and mortar retail, to become the world’s largest company by revenue. It is projected to bring in more than $800bn in revenue for 2026."}]
+16:["$","p","30",{"children":"As a new year begins, the company will be tested by a Democratic Congress that will take power with a mandate to protect consumers from high prices and unfair practices."}]
+17:["$","p","31",{"children":"The company is also slated to face major trials over its pricing tactics in early 2027. These civil suits are being pushed by the Federal Trade Commission and California’s attorney general ."}]
+18:["$","p","32",{"children":"The company has strongly denied the claims in court. It calls the FTC’s lawsuit “misguided”. And a spokesperson says the California case “alleges a far-reaching conspiracy” based “almost entirely on distorting a handful of emails” involving “a microscopic portion of Amazon’s catalog”."}]
+19:["$","p","33",{"children":"“Having a reputation for competitive prices – and in fact offering competitive prices – are fundamental business objectives for Amazon, which prides itself on being Earth’s most customer-centric company,” Amazon has said."}]
+1a:["$","p","34",{"children":"Twenty-five years ago, when the Target executive Gerald Storch flew to Seattle to hammer out a digital partnership with Amazon, the rapidly growing internet store still appeared to be more David than Goliath."}]
+1b:["$","p","35",{"children":"He walked into the company’s headquarters, a former hospital building, and saw offices full of cheap desks slapped together with doors and metal brackets. “I was like, ‘Where am I?’” Storch recalls thinking."}]
+1c:["$","p","36",{"children":"Storch wanted his products to sell online with the benefit of Amazon’s cutting-edge technology. But he was skeptical of Bezos, who at the time presented himself as a zany “nerd” with a vision for pushing the bounds of what was possible."}]
+1d:["$","p","37",{"children":"Jeff Bezos in 1999 in Seattle. Photograph: David Robbins/Corbis/Getty Images"}]
+1e:["$","p","38",{"children":"“I was a believer in the internet,” Storch said. But “I didn’t see what he saw. When he told me he was going to sell everything, I didn’t see that. I didn’t think the market was going to fund that.”"}]
+1f:["$","p","39",{"children":"Bezos proved Storch and many others wrong. From his first shareholder letter, Bezos insisted his company would prioritize “long-term market leadership considerations” over “short-term Wall Street reactions”."}]
+20:["$","p","40",{"children":"In other words, Amazon would in effect forgo profits for investors for years, reinvesting in itself and consolidating power in the market."}]
+21:["$","p","41",{"children":"This model enabled Amazon to move from books to electronics and apparel – categories skeptics once doubted could be sold online – and to get goods to consumers faster, thanks to its investment in a massive web of warehouses, vans, airplanes and workers."}]
+22:["$","p","42",{"children":"Other businesses benefited from its growth too."}]
+23:["$","p","43",{"children":"In 2000, the company invited smaller merchants, known as “third party sellers”, to stock its online marketplace in exchange for a slice of their revenues."}]
+24:["$","p","44",{"children":"In the early days, Amazon’s fees were “nominal”, and products flew off the digital shelves, recalled Aaron Moore, an Amazon seller turned consultant, who sold laser accessories on the platform back then."}]
+25:["$","p","45",{"children":"“Everything was easy,” Moore said. “You just send in a bunch of inventory, you put up a picture, a couple words, and it would sell.”"}]
+26:["$","p","46",{"children":"The generous terms encouraged sellers to shift sales from their own websites or eBay to Amazon, recalled Chris McCabe, a former investigator for Amazon’s seller performance team."}]
+27:["$","p","47",{"children":"“Many of them became addicted to Amazon, and they were leveraged to the hilt with their Amazon sales,” he said. “They couldn’t unring the bell. They were already committed.”"}]
+28:["$","p","48",{"children":"Amazon also expanded into cloud computing and started allowing businesses to pay for ads to boost their products on its by then acclaimed retail platform – experiments that turned into multibillion-dollar successes."}]
+29:["$","p",null,{"className":"article-credit","children":"本文の著作権はThe Guardianにあります。"}]
+2a:["$","div",null,{"className":"action-row mt-6","children":["$","a",null,{"href":"https://theguardian.com/us-news/ng-interactive/2026/nov/30/amazon-dark-patterns-price-fixing-lawsuits","target":"_blank","rel":"noopener noreferrer","className":"open-btn text-[13px]","children":"原文はThe Guardianで読む"}]}]
+3e:T285c,Paul Saunders believed in Amazon .
+
+Thanks to the online shopping giant, his home goods business had transformed from a garage experiment into a multimillion-dollar venture selling mattress toppers and pads out of a warehouse in his home town of Evansville, Indiana .
+
+So when he was asked to be of service to Amazon , Saunders, a marine veteran, was always loyal. In 2017, he flew to Capitol Hill to convince lawmakers that Amazon was good for businesses like his. Soon after, the company’s PR team sat him down with Indiana’s governor.
+
+By 2022, things had changed. The numbers, he believed, were no longer adding up for him – or his customers.
+
+That February, Saunders sent Dharmesh Mehta, an Amazon vice-president, a breakdown of his costs, according to an email released in court earlier this year. Because of all of the fees he was forking over – shipping, advertising, selling charges – it was $63 more expensive for him to sell a wooden bed frame on Amazon than it was on Target.
+
+But he could not sell his merchandise for less on Target or other sites that charged him lower fees, he wrote, because Amazon would punish him if he did.
+
+If he undercut Amazon with a cheaper price elsewhere, the company’s custom-built algorithm could detect it and tank his sales by cutting his products off from Amazon.com’s “buy box”, the familiar rectangle on the shopping platform where users can click a warm, orange “buy now” button.
+
+Saunders was one of a small but growing faction of Americans starting to question the power of the high-flying tech company, which had transformed from a fledgling online bookseller to “the everything store”, where everyday consumers could find almost any product imaginable and smaller merchants like Saunders could flourish.
+
+As its market share and power has surged – helping it to become the largest company in the world – some consumers and entrepreneurs have accused Amazon of betraying its original vision.
+
+An Amazon fulfillment center in Indiana. Photograph: Evan Cobb/The Washington Post/Getty Images
+
+The company now faces multiple legal claims in state court in San Francisco and in federal court in Seattle. Taken together, they tell a story of a corporation that won the battle for online shopping with the promise of low prices, fast delivery and win-win business partnerships – then leveraged its market dominance through a variety of coercive and unfair methods that have harmed customers and small sellers.
+
+The company disputes claims that it has lost its way: “From the beginning, Amazon has obsessed over offering customers low prices across our wide selection of products, with fast, reliable delivery. Decades later, this hasn’t changed.”
+
+Federal and state authorities and class-action attorneys have accused Amazon of using its power over sellers to drive up online prices at Walmart, Home Depot and other competitors.
+
+Consumers and government officials, meanwhile, have also accused Amazon of using deceptive tactics to confuse and trap customers into memberships and other deals that they do not want or do not understand – in some cases by employing misleading webpage designs known as “dark patterns”.
+
+Legal claims allege that Amazon’s tactics have taken money out the pockets of tens of millions of loyal customers – shortchanging them on refunds, piling on “unwanted” charges and selling them cost-saving plans in which the savings turn out to be illusory.
+
+The lawsuit claims that these plans offer initial low prices but then drive up prices once consumers are settled into the delivery routine.
+
+On the day of the last purchase, according to the lawsuit, the Hermans found an independent seller on Amazon.com offering the same item for $25.90.
+
+An Amazon fulfillment center in Robbinsville, New Jersey. Photograph: Bloomberg/Getty Images
+
+Amazon has also denied that it has hit customers with unwanted charges, withheld refunds from them or engaged in practices that raised prices for them with other retailers.
+
+Far from raising prices, the company said, Amazon negotiates economic terms that “allow us to offer products at the competitive prices that our customers expect”.
+
+Chaunda Lewis, a retired mortgage underwriter from Denton, Texas, is another Amazon shopper who is frustrated with the company.
+
+She has always worked to compare prices online between Amazon, Walmart and other retailers when she buys bottles of perfume or snack packs for her grandkids and great-grandkids. She became upset, she said, when she heard about Amazon’s alleged maneuvers to keep its competitors’ prices high.
+
+“You can govern your own home. You can govern your own third-party sellers,” Lewis said. “But why would I want to go to the neighbor’s house and take over what they’re doing in their home? That’s pretty much what it is.”
+
+Lewis is a plaintiff in a case against Amazon that a federal judge in Seattle granted class-action status earlier this month. It claims that Amazon has created an “artificial” price floor in online commerce, blocked would-be competitors and extracted escalating fees from the thousands of businesses whose sales helped the company grow into a $2.7tn behemoth.
+
+Chaunda Lewis is a plaintiff in a lawsuit filed against Amazon by a national class-action law firm, Hagens Berman. Photograph: George Joseph/The Guardian
+
+Amazon denies those claims. It tells a different story about itself. The company’s boosters say it continues to grow through the “ flywheel ” model that the inner circle of Jeff Bezos, now the world’s second richest man, conceived more than two decades ago to illustrate their plan for Amazon’s future.
+
+A flywheel is corporate lingo for a self-reinforcing loop . Amazon would start its cycle of growth by offering lower prices which would lead to more customers. More customers would mean more sellers, and more sellers would mean a lower cost structure, allowing the company to keep offering better terms.
+
+This relentlessly efficient circuit, the company’s admirers say , enabled Amazon to expand and accelerate delivery and selection – installing itself into the daily routines of millions of shoppers, all the while beating its competitors on prices.
+
+The company’s rise can be seen in this Thanksgiving’s weekend shopping frenzy, which caps off today with Cyber Monday – a phenomenon dominated by the tech giant’s widely touted holiday discounts.
+
+Early this year, Amazon’s financial reports revealed that it had surpassed Walmart, the king of brick-and mortar retail, to become the world’s largest company by revenue. It is projected to bring in more than $800bn in revenue for 2026.
+
+As a new year begins, the company will be tested by a Democratic Congress that will take power with a mandate to protect consumers from high prices and unfair practices.
+
+The company is also slated to face major trials over its pricing tactics in early 2027. These civil suits are being pushed by the Federal Trade Commission and California’s attorney general .
+
+The company has strongly denied the claims in court. It calls the FTC’s lawsuit “misguided”. And a spokesperson says the California case “alleges a far-reaching conspiracy” based “almost entirely on distorting a handful of emails” involving “a microscopic portion of Amazon’s catalog”.
+
+“Having a reputation for competitive prices – and in fact offering competitive prices – are fundamental business objectives for Amazon, which prides itself on being Earth’s most customer-centric company,” Amazon has said.
+
+Twenty-five years ago, when the Target executive Gerald Storch flew to Seattle to hammer out a digital partnership with Amazon, the rapidly growing internet store still appeared to be more David than Goliath.
+
+He walked into the company’s headquarters, a former hospital building, and saw offices full of cheap desks slapped together with doors and metal brackets. “I was like, ‘Where am I?’” Storch recalls thinking.
+
+Storch wanted his products to sell online with the benefit of Amazon’s cutting-edge technology. But he was skeptical of Bezos, who at the time presented himself as a zany “nerd” with a vision for pushing the bounds of what was possible.
+
+Jeff Bezos in 1999 in Seattle. Photograph: David Robbins/Corbis/Getty Images
+
+“I was a believer in the internet,” Storch said. But “I didn’t see what he saw. When he told me he was going to sell everything, I didn’t see that. I didn’t think the market was going to fund that.”
+
+Bezos proved Storch and many others wrong. From his first shareholder letter, Bezos insisted his company would prioritize “long-term market leadership considerations” over “short-term Wall Street reactions”.
+
+In other words, Amazon would in effect forgo profits for investors for years, reinvesting in itself and consolidating power in the market.
+
+This model enabled Amazon to move from books to electronics and apparel – categories skeptics once doubted could be sold online – and to get goods to consumers faster, thanks to its investment in a massive web of warehouses, vans, airplanes and workers.
+
+Other businesses benefited from its growth too.
+
+In 2000, the company invited smaller merchants, known as “third party sellers”, to stock its online marketplace in exchange for a slice of their revenues.
+
+In the early days, Amazon’s fees were “nominal”, and products flew off the digital shelves, recalled Aaron Moore, an Amazon seller turned consultant, who sold laser accessories on the platform back then.
+
+“Everything was easy,” Moore said. “You just send in a bunch of inventory, you put up a picture, a couple words, and it would sell.”
+
+The generous terms encouraged sellers to shift sales from their own websites or eBay to Amazon, recalled Chris McCabe, a former investigator for Amazon’s seller performance team.
+
+“Many of them became addicted to Amazon, and they were leveraged to the hilt with their Amazon sales,” he said. “They couldn’t unring the bell. They were already committed.”
+
+Amazon also expanded into cloud computing and started allowing businesses to pay for ads to boost their products on its by then acclaimed retail platform – experiments that turned into multibillion-dollar successes.2b:["$","section",null,{"className":"article-actions","children":[["$","$L3c",null,{"url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/293ae1f6293ae1f6e16c1994","title":"‘Almost impossible to escape’: how Amazon won millions of customers – then ensnared them","locale":"ja","take":null}],["$","$L3d",null,{"title":"‘Almost impossible to escape’: how Amazon won millions of customers – then ensnared them","excerpt":"$3e","url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/293ae1f6293ae1f6e16c1994","locale":"ja"}],"$L3f"]}]
+2c:["$","$L40",null,{"placement":"article","className":"mt-8"}]
+2d:["$","div",null,{"className":"mt-8","children":["$","aside",null,{"className":"affiliate-block","children":[["$","p",null,{"className":"affiliate-kicker","children":"関連"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","kindle",{"children":["$","$L2",null,{"href":"/go/kindle?utm_source=site&utm_medium=affiliate","className":"affiliate-link","children":"著者のKindle本"}]}]]}],["$","p",null,{"className":"mt-4 text-[12px] leading-5 text-muted","children":"※リンクにアフィリエイト（広告）が含まれる場合があります。"}]]}]}]
+2e:["$","section",null,{"className":"mt-10 border-t border-line pt-8","children":[["$","h2",null,{"className":"font-display text-[1.35rem] tracking-[-0.02em]","children":"同じ日の他の見出し"}],["$","ul",null,{"className":"mt-4 flex flex-col gap-3","children":[["$","li","nhk-politics:https://news.web.nhk/newsweb/na/nd-20261130de83979",{"children":["$","$L2",null,{"href":"/ja/n/b95e2409b95e2409a3649211","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"NHKニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"参院自民 児童手当の総額 第3子は特区で最大1千万円を提言"}]]}]}],["$","li","bbc-latam:https://bbc.co.uk/news/articles/cq4gnp537yrjo",{"children":["$","$L2",null,{"href":"/ja/n/3e4443cb3e4443cb83fe5da3","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"BBC"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"Guatemala sacks 144 police officers over security concerns"}]]}]}],["$","li","nhk-society:https://news.web.nhk/newsweb/na/nd-20261130de83969",{"children":["$","$L2",null,{"href":"/ja/n/a8750fb9a8750fb9dc9ee9e5","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"NHKニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"JR馬喰町駅で突き落とされたか 女性死亡 中国籍留学生逮捕"}]]}]}]]}]]}]
+2f:["$","script","script-0",{"src":"/kasawa-news/_next/static/chunks/03jeyzkp81phc.js","async":true}]
+30:["$","$L41",null,{"children":["$","$42",null,{"name":"Next.MetadataOutlet","children":"$@43"}]}]
+33:["$","$1","h",{"children":[null,["$","$L44",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbf6df"}]]}],["$","div",null,{"hidden":true,"children":["$","$L45",null,{"children":["$","$42",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"‘Almost impossible to escape’: how Amazon won millions of customers – then ensnared them"}],["$","meta","1",{"name":"description","content":"Paul Saunders believed in Amazon ."}],["$","meta","2",{"name":"google-adsense-account","content":"ca-pub-9222859203841922"}],["$","meta","3",{"property":"og:title","content":"‘Almost impossible to escape’: how Amazon won millions of customers – then ensnared them"}],["$","meta","4",{"property":"og:description","content":"Paul Saunders believed in Amazon ."}],["$","meta","5",{"property":"og:url","content":"https://ghantarou-gif.github.io/kasawa-news/ja/n/293ae1f6293ae1f6e16c1994/"}],["$","meta","6",{"property":"og:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fi.guim.co.uk%2Fimg%2Fmedia%2Fe553f5302dec46cb19d974c1dcb1eb9e4a99a2da%2F0_315_4274_3417%2Fmaster%2F4274.jpg%3Fwidth%3D140%26quality%3D85%26auto%3Dformat%26fit%3Dmax%26s%3D41ad03bf836c0aa9a300ff250149e6ea&w=1200&h=630&fit=cover&output=jpg"}],["$","meta","7",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"‘Almost impossible to escape’: how Amazon won millions of customers – then ensnared them"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"‘Almost impossible to escape’: how Amazon won millions of customers – then ensnared them"}],["$","meta","14",{"name":"twitter:description","content":"Paul Saunders believed in Amazon ."}],["$","meta","15",{"name":"twitter:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fi.guim.co.uk%2Fimg%2Fmedia%2Fe553f5302dec46cb19d974c1dcb1eb9e4a99a2da%2F0_315_4274_3417%2Fmaster%2F4274.jpg%3Fwidth%3D140%26quality%3D85%26auto%3Dformat%26fit%3Dmax%26s%3D41ad03bf836c0aa9a300ff250149e6ea&w=1200&h=630&fit=cover&output=jpg"}],["$","link","16",{"rel":"icon","href":"/kasawa-news/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","17",{"rel":"icon","href":"/kasawa-news/icon.png?icon.18tm6fouqa1dj.png","sizes":"32x32","type":"image/png"}],["$","$L46","18",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+35:["$","$1","c",{"children":[null,["$","$L47",null,{"parallelRouterKey":"children","template":["$","$L48",null,{}]}]]}]
+38:["$","$1","c",{"children":[null,["$","$L47",null,{"parallelRouterKey":"children","template":["$","$L48",null,{}]}]]}]
+3b:true
+3f:["$","div",null,{"className":"action-row mt-3","children":["$","a",null,{"href":"/kasawa-news/search.html?kw=%E2%80%98Almost+impossible+to+escape%E2%80%99%3A+how+Amazon+won+mi&mode=phrase&url=theguardian.com&wt=24&wtUnit=h&lang=ja&via=nyanchu","target":"_blank","rel":"noopener noreferrer","className":"ghost-btn inline-flex","children":"NyanChu検索する"}]}]
+43:null
+32:300
+32:C
+3a:0
+34:"$undefined"
+36:"$undefined"
+39:"$undefined"
+31:"$undefined"

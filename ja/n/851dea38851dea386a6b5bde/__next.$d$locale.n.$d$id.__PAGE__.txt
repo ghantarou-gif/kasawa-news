@@ -1,0 +1,138 @@
+1:"$Sreact.fragment"
+2:I[22016,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],""]
+1b:X
+20:X
+20:C
+0:{"buildId":"96DLS3np9aema8QtQhHSR","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"break-words py-6 sm:py-8","children":[["$","$L2",null,{"href":"/ja/d/2026-12-02","className":"font-sans text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent","children":"この日の一覧へ"}],["$","div",null,{"className":"mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-muted","children":[["$","span",null,{"children":"Gigazine"}],["$","span",null,{"children":["🇯🇵"," ","国内"]}]]}],["$","h1",null,{"className":"font-display mt-4 text-[clamp(1.45rem,6.5vw,2.75rem)] leading-tight tracking-[-0.03em]","children":"アカウント登録不要＆無料で使える二要素認証アプリ「Ente Auth」iOS版を使ってみた、Face IDによるロックや自動暗号化バックアップにも対応"}],["$","p",null,{"className":"mt-3 text-[13px] text-muted","children":"17 時間前"}],null,["$","div",null,{"className":"article-copy","children":[[["$","p","0",{"children":"二要素認証に必要なワンタイムパスワードを生成するアプリにはさまざまなものがありますが、無料かつアカウント登録不要で利用できるiOS対応アプリは限られています。オープンソースの二要素認証アプリ「Ente Auth」はアカウントを作成せずに利用できるほか、Face IDやパスワードによるアプリのロック、認証データの暗号化バックアップ、他の認証アプリからのデータ移行にも対応しているとのことなので、実際にiPhoneで使ってみました。"}],["$","p","1",{"children":"Ente AuthはiOS・Android・Windows・macOS・Linux向けのアプリが無料で提供されているほか、ウェブブラウザからも利用可能です。今回はiOS版を使用します。"}],["$","p","2",{"children":"App Storeのページから「入手」をタップして、Ente Authをインストールします。"}],["$","p","3",{"children":"今回はクラウドへのデータ保存や複数端末間での同期を必要としないので、「バックアップなしで使用する」をタップします。"}],["$","p","4",{"children":"「QRコードを読み取り」をタップすると、QRコードを読み取るためのカメラが起動します。"}],["$","p","5",{"children":"スマートフォンをロックせずに放置した場合や紛失した場合に備え、Ente Auth自体にもロックをかけることができます。"}],["$","p","6",{"children":"メニューが表示されるので「セキュリティ」をタップします。"}],["$","p","7",{"children":"Face IDの使用許可を求められるので「許可」をタップします。"}],["$","p","8",{"children":"「アプリのロック」のスイッチをオンにして「デバイスロック」を選択。さらに「自動ロック」もかけておきます。これでアプリを起動してコードを表示するためにはFace IDが必要になるので、万が一iPhoneを落としたり盗まれたりしても安全性がぐっと高まります。"}],["$","p","9",{"children":"なお、Face IDなどの端末標準の認証機能を利用する「デバイスロック」のほか、Ente Auth専用のPINコードやパスワードを設定してアプリをロックすることも可能です。"}],["$","p","10",{"children":"アカウントを作成せずにEnte Authを利用する場合、iPhoneの故障や紛失に備えて認証データを別途バックアップしておく必要があります。メニューの「データ」をタップします。"}],["$","p","11",{"children":"エクスポート形式には暗号化ファイル、プレーンテキスト、QRコードを収録したHTMLファイルが用意されています。今回はバックアップ目的なので「暗号化済み」をタップ。"}],["$","p","12",{"children":"パスワードを入力して「エクスポート」をタップ。"}],["$","p","13",{"children":"「保存」をタップすると、ダウンロードフォルダにバックアップファイルが保存されます。"}],["$","p","14",{"children":"Ente Authは手動でのエクスポートだけでなく、自動バックアップにも対応しています。設定画面の「データ」から「ローカルバックアップ」を選択"}],["$","p","15",{"children":"「自動バックアップ」のスイッチをタップします。"}],["$","p","16",{"children":"スイッチを入れるとバックアップパスワードの入力画面が表示されます。パスワードを入力したら「保存」をタップします。"}],["$","p","17",{"children":"自動バックアップ先のフォルダを選んで「開く」をタップ。"}],["$","p","18",{"children":"これで自動バックアップの設定が完了。自動バックアップを有効にすると、Ente Authを起動した際に1日1回バックアップファイルが作成されます。保存されるバックアップファイルは直近の5個で、それより古いファイルは自動的に削除される仕組みです。また、「Create backup now」をタップして任意のタイミングでバックアップを作成することもできます。"}],["$","p","19",{"children":"なお、Ente Authは端末のセキュアストレージに保存された鍵を使って認証データを暗号化しており、OSのバックアップや端末間のデータ移行による認証データの復元は公式にサポートされていません。そのため、iCloudバックアップを有効にしている場合でも、Ente Authのエクスポート機能やローカルバックアップ機能を利用する必要があります。iPhone本体だけにバックアップを保存していると紛失時にまとめて失われてしまうため、暗号化したバックアップファイルをPCなどにも保存しておくと安心です。"}],["$","p","20",{"children":"暗号化してエクスポートした認証データを復元するには設定の「データ」から「コードをインポート」をタップします。"}],["$","p","21",{"children":"「Ente 暗号化されたエクスポート」を選択。"}],["$","p","22",{"children":"「JSONファイルを選択」をタップします。"}],["$","p","23",{"children":"バックアップフォルダが開くので、保存されたバックアップファイルをタップ。"}],["$","p","24",{"children":"パスワードを入力して「インポート」をタップします。"}],["$","p","25",{"children":"すると、バックファイルからコードがインポートされます。「OK」をタップ。"}],["$","p","26",{"children":"Ente AuthはGoogle AuthenticatorやAegis Authenticator、2FAS、Bitwarden、Proton Authenticatorなど、他の二要素認証アプリからのデータ移行にも対応しています。今回はGoogle Authenticatorから認証データを移行してみました。"}],["$","p","27",{"children":"認証データを移行する場合は、まずGoogle Authenticatorアプリのメニューから「アカウントの移行」をタップします。"}],["$","p","28",{"children":"アカウントに登録されているコードが表示されるので「次へ」をタップ。"}],"$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11"],"$L12"]}],"$L13","$L14","$L15",null,"$L16","$L17"]}],["$L18"],"$L19"]}],"isPartial":"$@1a","staleTime":"$1b","varyParams":null},{"rsc":"$L1c","isPartial":"$@1d","staleTime":"$1b","varyParams":null},{"rsc":"$L1e","isPartial":"$@1f","staleTime":"$1b","varyParams":"$20"},{"rsc":"$L21","isPartial":"$@22","staleTime":"$1b","varyParams":"$20"}],"isUpgradeableISRFallback":false,"a":"$@23","rootVaryParams":null,"needsRuntimeRequest":"$@24"}
+25:I[36936,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ShareBar"]
+26:I[98337,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ArticleBuzz"]
+29:I[9441,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"AdSlot"]
+2a:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+2e:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+2f:I[27201,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"IconMark"]
+30:I[39756,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+31:I[37457,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+3:["$","p","29",{"children":"続いて、Ente Authアプリの「コードをインポート」から「Google Authenticator」を選択します。"}]
+4:["$","p","30",{"children":"「QRコードを読み取り」をタップし、カメラを起動させます。"}]
+5:["$","p","31",{"children":"Google Authenticatorで発行したQRコードをカメラで読み取ります。「インポート」をタップ。"}]
+6:["$","p","32",{"children":"Google AuthenticatorのコードがEnte Authにも登録されました。なお、Google Authenticatorからエクスポートした認証データの一部は、形式の違いによって正常にインポートできない場合もあるとのこと。移行する場合はいったんEnte Auth側で登録件数や認証コードを比較し、問題がないことを確認してから移行元のデータを削除するようにするべき。"}]
+7:["$","p","33",{"children":"二要素認証を設定しているサービスが増えてくると、目的の認証コードを探すのも一苦労です。Ente Authにはサービス名やアカウント名から認証データを絞り込む検索機能が備わっています。"}]
+8:["$","p","34",{"children":"Ente Authでは認証データにタグを付けて分類することもできます。仕事用とプライベート用、社内サービスと外部サービスといった具合に分けて管理することが可能です。タグを設定したいコードを長押しすると下部にコードの設定画面が出るので、「編集」をタップ。"}]
+9:["$","p","35",{"children":"編集画面ではコードのシークレットキーやアカウント、ノート、タグを編集できます。「タグの追加」をタップ。"}]
+a:["$","p","36",{"children":"「仕事用」と日本語で入力し、「作成」をタップしました。"}]
+b:["$","p","37",{"children":"設定を保存すると、コードに「仕事用」のタグが付与されました。コード一覧の上に「仕事用」というタグが表示され、仕事用のコードだけがまとめて表示されるというわけです。検索表示やタグが日本語にも対応しているのもポイント。"}]
+c:["$","p","38",{"children":"また、コードの設定画面で「固定」をタップ。"}]
+d:["$","p","39",{"children":"認証コード一覧の右上にある並べ替えボタンをタップすると、認証データの表示順を変更できます。並べ替えの基準には発行者順、アカウント順、よく使う順、最近使った順、新しい順が用意されています。"}]
+e:["$","p","40",{"children":"さらに「カスタム」を選択することで、ドラッグ＆ドロップで認証データを任意の順番に並べ替えることもできます。"}]
+f:["$","p","41",{"children":"右端に表示されているアイコンを長押ししてスワイプすることで、コードの順番を自由に入れ替えることが可能です。"}]
+10:["$","p","42",{"children":"Ente Authにはこのほかにも、Steam独自の認証コードの生成、誤って削除した認証データを復元できるゴミ箱機能、認証コードを期間限定で他人と共有する機能、Enteアカウントを利用した複数端末間での同期機能などが備わっています。これらの機能については後日検証する予定です。"}]
+11:["$","p","43",{"children":"You can read the machine translated English article I tried out 'Ente Auth,' a free two-fact… ."}]
+12:["$","p",null,{"className":"article-credit","children":"本文の著作権はGigazineにあります。"}]
+13:["$","div",null,{"className":"action-row mt-6","children":["$","a",null,{"href":"https://gigazine.net/news/20261202-ente-auth-ios/","target":"_blank","rel":"noopener noreferrer","className":"open-btn text-[13px]","children":"原文はGigazineで読む"}]}]
+27:T21c8,二要素認証に必要なワンタイムパスワードを生成するアプリにはさまざまなものがありますが、無料かつアカウント登録不要で利用できるiOS対応アプリは限られています。オープンソースの二要素認証アプリ「Ente Auth」はアカウントを作成せずに利用できるほか、Face IDやパスワードによるアプリのロック、認証データの暗号化バックアップ、他の認証アプリからのデータ移行にも対応しているとのことなので、実際にiPhoneで使ってみました。
+
+Ente AuthはiOS・Android・Windows・macOS・Linux向けのアプリが無料で提供されているほか、ウェブブラウザからも利用可能です。今回はiOS版を使用します。
+
+App Storeのページから「入手」をタップして、Ente Authをインストールします。
+
+今回はクラウドへのデータ保存や複数端末間での同期を必要としないので、「バックアップなしで使用する」をタップします。
+
+「QRコードを読み取り」をタップすると、QRコードを読み取るためのカメラが起動します。
+
+スマートフォンをロックせずに放置した場合や紛失した場合に備え、Ente Auth自体にもロックをかけることができます。
+
+メニューが表示されるので「セキュリティ」をタップします。
+
+Face IDの使用許可を求められるので「許可」をタップします。
+
+「アプリのロック」のスイッチをオンにして「デバイスロック」を選択。さらに「自動ロック」もかけておきます。これでアプリを起動してコードを表示するためにはFace IDが必要になるので、万が一iPhoneを落としたり盗まれたりしても安全性がぐっと高まります。
+
+なお、Face IDなどの端末標準の認証機能を利用する「デバイスロック」のほか、Ente Auth専用のPINコードやパスワードを設定してアプリをロックすることも可能です。
+
+アカウントを作成せずにEnte Authを利用する場合、iPhoneの故障や紛失に備えて認証データを別途バックアップしておく必要があります。メニューの「データ」をタップします。
+
+エクスポート形式には暗号化ファイル、プレーンテキスト、QRコードを収録したHTMLファイルが用意されています。今回はバックアップ目的なので「暗号化済み」をタップ。
+
+パスワードを入力して「エクスポート」をタップ。
+
+「保存」をタップすると、ダウンロードフォルダにバックアップファイルが保存されます。
+
+Ente Authは手動でのエクスポートだけでなく、自動バックアップにも対応しています。設定画面の「データ」から「ローカルバックアップ」を選択
+
+「自動バックアップ」のスイッチをタップします。
+
+スイッチを入れるとバックアップパスワードの入力画面が表示されます。パスワードを入力したら「保存」をタップします。
+
+自動バックアップ先のフォルダを選んで「開く」をタップ。
+
+これで自動バックアップの設定が完了。自動バックアップを有効にすると、Ente Authを起動した際に1日1回バックアップファイルが作成されます。保存されるバックアップファイルは直近の5個で、それより古いファイルは自動的に削除される仕組みです。また、「Create backup now」をタップして任意のタイミングでバックアップを作成することもできます。
+
+なお、Ente Authは端末のセキュアストレージに保存された鍵を使って認証データを暗号化しており、OSのバックアップや端末間のデータ移行による認証データの復元は公式にサポートされていません。そのため、iCloudバックアップを有効にしている場合でも、Ente Authのエクスポート機能やローカルバックアップ機能を利用する必要があります。iPhone本体だけにバックアップを保存していると紛失時にまとめて失われてしまうため、暗号化したバックアップファイルをPCなどにも保存しておくと安心です。
+
+暗号化してエクスポートした認証データを復元するには設定の「データ」から「コードをインポート」をタップします。
+
+「Ente 暗号化されたエクスポート」を選択。
+
+「JSONファイルを選択」をタップします。
+
+バックアップフォルダが開くので、保存されたバックアップファイルをタップ。
+
+パスワードを入力して「インポート」をタップします。
+
+すると、バックファイルからコードがインポートされます。「OK」をタップ。
+
+Ente AuthはGoogle AuthenticatorやAegis Authenticator、2FAS、Bitwarden、Proton Authenticatorなど、他の二要素認証アプリからのデータ移行にも対応しています。今回はGoogle Authenticatorから認証データを移行してみました。
+
+認証データを移行する場合は、まずGoogle Authenticatorアプリのメニューから「アカウントの移行」をタップします。
+
+アカウントに登録されているコードが表示されるので「次へ」をタップ。
+
+続いて、Ente Authアプリの「コードをインポート」から「Google Authenticator」を選択します。
+
+「QRコードを読み取り」をタップし、カメラを起動させます。
+
+Google Authenticatorで発行したQRコードをカメラで読み取ります。「インポート」をタップ。
+
+Google AuthenticatorのコードがEnte Authにも登録されました。なお、Google Authenticatorからエクスポートした認証データの一部は、形式の違いによって正常にインポートできない場合もあるとのこと。移行する場合はいったんEnte Auth側で登録件数や認証コードを比較し、問題がないことを確認してから移行元のデータを削除するようにするべき。
+
+二要素認証を設定しているサービスが増えてくると、目的の認証コードを探すのも一苦労です。Ente Authにはサービス名やアカウント名から認証データを絞り込む検索機能が備わっています。
+
+Ente Authでは認証データにタグを付けて分類することもできます。仕事用とプライベート用、社内サービスと外部サービスといった具合に分けて管理することが可能です。タグを設定したいコードを長押しすると下部にコードの設定画面が出るので、「編集」をタップ。
+
+編集画面ではコードのシークレットキーやアカウント、ノート、タグを編集できます。「タグの追加」をタップ。
+
+「仕事用」と日本語で入力し、「作成」をタップしました。
+
+設定を保存すると、コードに「仕事用」のタグが付与されました。コード一覧の上に「仕事用」というタグが表示され、仕事用のコードだけがまとめて表示されるというわけです。検索表示やタグが日本語にも対応しているのもポイント。
+
+また、コードの設定画面で「固定」をタップ。
+
+認証コード一覧の右上にある並べ替えボタンをタップすると、認証データの表示順を変更できます。並べ替えの基準には発行者順、アカウント順、よく使う順、最近使った順、新しい順が用意されています。
+
+さらに「カスタム」を選択することで、ドラッグ＆ドロップで認証データを任意の順番に並べ替えることもできます。
+
+右端に表示されているアイコンを長押ししてスワイプすることで、コードの順番を自由に入れ替えることが可能です。
+
+Ente Authにはこのほかにも、Steam独自の認証コードの生成、誤って削除した認証データを復元できるゴミ箱機能、認証コードを期間限定で他人と共有する機能、Enteアカウントを利用した複数端末間での同期機能などが備わっています。これらの機能については後日検証する予定です。
+
+You can read the machine translated English article I tried out 'Ente Auth,' a free two-fact… .14:["$","section",null,{"className":"article-actions","children":[["$","$L25",null,{"url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/851dea38851dea386a6b5bde","title":"アカウント登録不要＆無料で使える二要素認証アプリ「Ente Auth」iOS版を使ってみた、Face IDによるロックや自動暗号化バックアップにも対応","locale":"ja","take":null}],["$","$L26",null,{"title":"アカウント登録不要＆無料で使える二要素認証アプリ「Ente Auth」iOS版を使ってみた、Face IDによるロックや自動暗号化バックアップにも対応","excerpt":"$27","url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/851dea38851dea386a6b5bde","locale":"ja"}],"$L28"]}]
+15:["$","$L29",null,{"placement":"article","className":"mt-8"}]
+16:["$","div",null,{"className":"mt-8","children":["$","aside",null,{"className":"affiliate-block","children":[["$","p",null,{"className":"affiliate-kicker","children":"関連"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","kindle",{"children":["$","$L2",null,{"href":"/go/kindle?utm_source=site&utm_medium=affiliate","className":"affiliate-link","children":"著者のKindle本"}]}]]}],["$","p",null,{"className":"mt-4 text-[12px] leading-5 text-muted","children":"※リンクにアフィリエイト（広告）が含まれる場合があります。"}]]}]}]
+17:["$","section",null,{"className":"mt-10 border-t border-line pt-8","children":[["$","h2",null,{"className":"font-display text-[1.35rem] tracking-[-0.02em]","children":"同じ日の他の見出し"}],["$","ul",null,{"className":"mt-4 flex flex-col gap-3","children":[["$","li","itmedia:https://www.itmedia.co.jp/news/article/2612/02/2000003654/",{"children":["$","$L2",null,{"href":"/ja/n/48f2375d48f2375dc0b243c5","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"ITmedia"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"メルカリ、AI使った新サービスをいち早く公開する「mercari0」始動 第1弾はトレカの価値を調べるツールなど"}]]}]}],["$","li","euronews:https://euronews.com/2026/12/02/from-enoch-powell-to-vox-the-rise-of-the-far-rights-remigration-agenda-in-europe",{"children":["$","$L2",null,{"href":"/ja/n/42a3c64842a3c64883a3ba3c","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Euronews"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"From Enoch Powell to Vox: the rise of the far right's 'remigration' agenda in Europe"}]]}]}],["$","li","bbc-world:https://bbc.co.uk/news/articles/ck7v2mqd93mgo",{"children":["$","$L2",null,{"href":"/ja/n/01f12eec01f12eec60c23ffc","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"BBC"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"South Africa police investigate funeral parlour fraud after 122 bodies found in Cape Town"}]]}]}]]}]]}]
+18:["$","script","script-0",{"src":"/kasawa-news/_next/static/chunks/03jeyzkp81phc.js","async":true}]
+19:["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
+1c:["$","$1","h",{"children":[null,["$","$L2d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbf6df"}]]}],["$","div",null,{"hidden":true,"children":["$","$L2e",null,{"children":["$","$2b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"アカウント登録不要＆無料で使える二要素認証アプリ「Ente Auth」iOS版を使ってみた、Face IDによるロックや自動暗号化バックアップにも対応"}],["$","meta","1",{"name":"description","content":"二要素認証に必要なワンタイムパスワードを生成するアプリにはさまざまなものがありますが、無料かつアカウント登録不要で利用できるiOS対応アプリは限られています。オープンソースの二要素認証アプリ「Ente Auth」はアカウントを作成せずに利用できるほか、Face IDやパスワードによるアプリのロック、認証データの暗号化バックアップ、他の認証アプリからのデータ移行にも対応しているとのことなので、実際にiPhoneで使ってみました。"}],["$","meta","2",{"name":"google-adsense-account","content":"ca-pub-9222859203841922"}],["$","meta","3",{"property":"og:title","content":"アカウント登録不要＆無料で使える二要素認証アプリ「Ente Auth」iOS版を使ってみた、Face IDによるロックや自動暗号化バックアップにも対応"}],["$","meta","4",{"property":"og:description","content":"二要素認証に必要なワンタイムパスワードを生成するアプリにはさまざまなものがありますが、無料かつアカウント登録不要で利用できるiOS対応アプリは限られています。オープンソースの二要素認証アプリ「Ente Auth」はアカウントを作成せずに利用できるほか、Face IDやパスワードによるアプリのロック、認証データの暗号化バックアップ、他の認証アプリからのデータ移行にも対応しているとのことなので、実際にiPhoneで使ってみました。"}],["$","meta","5",{"property":"og:url","content":"https://ghantarou-gif.github.io/kasawa-news/ja/n/851dea38851dea386a6b5bde/"}],["$","meta","6",{"property":"og:image","content":"https://ghantarou-gif.github.io/kasawa-news/og-default.png"}],["$","meta","7",{"property":"og:image:type","content":"image/png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"アカウント登録不要＆無料で使える二要素認証アプリ「Ente Auth」iOS版を使ってみた、Face IDによるロックや自動暗号化バックアップにも対応"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"アカウント登録不要＆無料で使える二要素認証アプリ「Ente Auth」iOS版を使ってみた、Face IDによるロックや自動暗号化バックアップにも対応"}],["$","meta","14",{"name":"twitter:description","content":"二要素認証に必要なワンタイムパスワードを生成するアプリにはさまざまなものがありますが、無料かつアカウント登録不要で利用できるiOS対応アプリは限られています。オープンソースの二要素認証アプリ「Ente Auth」はアカウントを作成せずに利用できるほか、Face IDやパスワードによるアプリのロック、認証データの暗号化バックアップ、他の認証アプリからのデータ移行にも対応しているとのことなので、実際にiPhoneで使ってみました。"}],["$","meta","15",{"name":"twitter:image","content":"https://ghantarou-gif.github.io/kasawa-news/og-default.png"}],["$","link","16",{"rel":"icon","href":"/kasawa-news/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","17",{"rel":"icon","href":"/kasawa-news/icon.png?icon.18tm6fouqa1dj.png","sizes":"32x32","type":"image/png"}],["$","$L2f","18",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+1e:["$","$1","c",{"children":[null,["$","$L30",null,{"parallelRouterKey":"children","template":["$","$L31",null,{}]}]]}]
+21:["$","$1","c",{"children":[null,["$","$L30",null,{"parallelRouterKey":"children","template":["$","$L31",null,{}]}]]}]
+24:true
+28:["$","div",null,{"className":"action-row mt-3","children":["$","a",null,{"href":"/kasawa-news/search.html?kw=%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2%E4%B8%8D%E8%A6%81%EF%BC%86%E7%84%A1%E6%96%99%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E4%BA%8C%E8%A6%81%E7%B4%A0%E8%AA%8D%E8%A8%BC%E3%82%A2%E3%83%97%E3%83%AAiOS%E7%89%88%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F%E3%80%81Face+ID%E3%81%AB%E3%82%88%E3%82%8B%E3%83%AD%E3%83%83%E3%82%AF&mode=phrase&url=gigazine.net&wt=24&wtUnit=h&lang=ja&via=nyanchu","target":"_blank","rel":"noopener noreferrer","className":"ghost-btn inline-flex","children":"NyanChu検索する"}]}]
+2c:null
+1b:300
+1b:C
+23:0
+1d:"$undefined"
+1f:"$undefined"
+22:"$undefined"
+1a:"$undefined"

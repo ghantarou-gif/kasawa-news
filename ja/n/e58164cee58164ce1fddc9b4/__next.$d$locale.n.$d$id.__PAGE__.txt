@@ -1,0 +1,81 @@
+1:"$Sreact.fragment"
+2:I[22016,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],""]
+f:X
+14:X
+14:C
+0:{"buildId":"96DLS3np9aema8QtQhHSR","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"break-words py-6 sm:py-8","children":[["$","$L2",null,{"href":"/ja/d/2026-12-03","className":"font-sans text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent","children":"この日の一覧へ"}],["$","div",null,{"className":"mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-muted","children":[["$","span",null,{"children":"CNET Japan"}],["$","span",null,{"children":["🇯🇵"," ","国内"]}]]}],["$","h1",null,{"className":"font-display mt-4 text-[clamp(1.45rem,6.5vw,2.75rem)] leading-tight tracking-[-0.03em]","children":"スマホ出荷、2年連続2桁減へ 14年ぶりに10億台割れも IDC予測"}],["$","p",null,{"className":"mt-3 text-[13px] text-muted","children":"6 分前"}],null,["$","div",null,{"className":"article-copy","children":[[["$","p","0",{"children":"新しいスマートフォンの購入を検討しているなら、2027年に価格がさらに上がる前の年末商戦が、最も安く買える時期かもしれない。調査会社International Data Corporation（IDC）は最新の調査に基づき、この時期の購入を勧めている。"}],["$","p","1",{"children":"Galaxy Z FoldとiPhone Duoは、RAMの不足と価格高騰により、販売台数が減少する見込みだ。"}],["$","p","2",{"children":"IDCは、世界のスマートフォン出荷台数が2026年に前年比で14％減り、2027年にはさらに12.6％減ると予測する。世界的なメモリー不足が続き、スマートフォンやノートPC、グラフィックスカードなどの価格が上がっているためだ。この品薄は、AI向けデータセンターが膨大な量のメモリーを必要とすることに端を発している。"}],["$","p","3",{"children":"2027年の世界出荷台数は9億5300万台となり、2012年以来初めて年間10億台を下回る見通しだ。わずか1年前、IDCは2026年の出荷台数を0.9％減と予測し、 悲観シナリオでは5.2％減 と見込んでいた。その後、2026年2月には、同年の出荷見通しを下方修正し、 12.9％減と2桁の落ち込みを予測した 。"}],["$","p","4",{"children":"2027年には、スマートフォンの出荷台数が2012年以来初めて10億台を下回る見込みだ。"}],["$","p","5",{"children":"部品不足の規模は、メモリーの供給能力の約半分が、確定済みのAI向けの注文や複数年の供給契約で押さえられていることからも分かる。IDCが12月2日に公表した 「Worldwide Quarterly Mobile Phone Tracker」に基づく分析 によると、供給不足を背景に、2026年第2四半期の平均販売価格はDRAMで47％、NAND型メモリーで63％上昇した。"}],["$","p","6",{"children":"部品コストの上昇にほかの経済的な逆風も重なり、市場は不安定さを増している。"}],["$","p","7",{"children":"IDCは報告書で「多くの新興市場では、インフレと通貨安が可処分所得を圧迫している。借り入れコストも上昇し、分割払いなどで値上がりの負担を以前ほど和らげられなくなった。地政学的な緊張と、中東や欧州で続く複数の戦争が、エネルギーや原油の価格を押し上げている」と指摘した。"}],["$","p","8",{"children":"IDCが最も大きな打撃を受けるとみているのは、低価格帯の「Android」端末だ。報告書によると、2027年の200ドル（約3万2000円）未満のスマートフォン出荷台数は、従来の予測では2億8500万台だったが、今回は1億8000万台と、1億台以上引き下げられた。2025年に同じ価格帯で出荷された台数は5億3300万台だった。"}],["$","p","9",{"children":"IDCのシニアリサーチディレクターを務めるNabila Popal氏は、平均価格が上昇する背景に、出荷される製品の構成の変化があると説明する。同氏は米CNETへのメールで「200ドル未満の価格帯から1億台以上が消えれば、メーカーが価格を変更しなくても、残った製品の平均価格は上がる」と述べた。"}],["$","p","10",{"children":"「iPhone」の市場は引き続きAndroid市場より底堅く、2027年の出荷台数は前年比2.8％減の2億4700万台になる見通しだ。"}],["$","p","11",{"children":"IDCの報告書によると、2026年から2027年にかけて減少する出荷台数の約9割をAndroid端末が占める。Android端末の多くが、部品コスト上昇の影響を最も受けやすい価格帯に集中しているためだ。Android端末全体の2027年の出荷台数は、前年比15.8％減の6億6000万台と予測されている。"}],["$","p","12",{"children":"「この危機の影響を最も強く受けるのは、価格に敏感な消費者だ。端末の中では、最も安いAndroid機種がその影響を受けやすい」と、IDCで世界のデバイス市場を担当するバイスプレジデントのFrancisco Jeronimo氏は述べた。"}],["$","p","13",{"children":"メモリーの価格上昇は、PCの出荷台数も押し下げている。IDCの「Worldwide Quarterly Personal Computing Device Tracker」に基づく予測では、デスクトップPC、ノートPC、ワークステーションの出荷台数は2026年に前年比13.9％減り、2027年にはさらに11.2％減る。"}],["$","p","14",{"children":"IDCの調査で唯一の明るい材料は、メモリー価格の上昇が続く中でも、そのペースが鈍っていることだ。IDCによると、2026年第4四半期のメモリー価格の上昇率は20～30％で、「業界がつい最近経験した3桁の上昇」より小さい。"}],["$","p","15",{"children":"主要メーカーの増産や中古メモリーの供給を踏まえると、品薄が和らぎ始めるのは早くても2028年後半になる見通しだ。ただし、増産分の多くは、今の品薄を招いたAI向けデータセンターの増設にすでに割り当てられている可能性もある。その場合、供給不足の緩和は2029年初めにずれ込みかねない。"}],["$","p","16",{"children":"IDCは、AIバブルが崩壊する可能性も考慮した。理屈の上では、データセンター向けの需要が縮小したり、なくなったりすれば、ほかの用途に回せるメモリーは増える。ただし、すでに結ばれている購入契約があるため、供給状況が大きく改善する可能性は低い。"}],["$","p","17",{"children":"IDCの報告書は「短期的にAIバブルが崩壊するとはみていない。例えば政治的な理由でAI開発のペースが変わったとしても、多くのクラウドサービス事業者とメモリー供給業者の間では、2030～2031年まで有効な長期契約がすでに結ばれている」としている。"}],["$","p","18",{"children":"数年前の機種でも大半の人の用途には十分な性能があるため、整備済みのスマートフォンが買い替えの選択肢になりそうだ。"}],"$L3","$L4","$L5"],"$L6"]}],"$L7","$L8","$L9",null,"$La","$Lb"]}],["$Lc"],"$Ld"]}],"isPartial":"$@e","staleTime":"$f","varyParams":null},{"rsc":"$L10","isPartial":"$@11","staleTime":"$f","varyParams":null},{"rsc":"$L12","isPartial":"$@13","staleTime":"$f","varyParams":"$14"},{"rsc":"$L15","isPartial":"$@16","staleTime":"$f","varyParams":"$14"}],"isUpgradeableISRFallback":false,"a":"$@17","rootVaryParams":null,"needsRuntimeRequest":"$@18"}
+19:I[36936,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ShareBar"]
+1a:I[98337,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ArticleBuzz"]
+1c:I[9441,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"AdSlot"]
+1d:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+1e:"$Sreact.suspense"
+20:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+21:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+22:I[27201,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"IconMark"]
+23:I[39756,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+24:I[37457,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+3:["$","p","19",{"children":"Jeronimo氏は、手元の端末がまだ使えるなら、できるだけ長く使うか、価格が落ち着くと見込まれる1～2年先まで買い替えを待つよう勧めている。"}]
+4:["$","p","20",{"children":"この記事は海外Ziff Davis発の 記事 を4Xが日本向けに編集したものです。"}]
+5:["$","p","21",{"children":"Amazonのアソシエイトとして、CNET Japanは適格販売により収入を得ています。"}]
+6:["$","p",null,{"className":"article-credit","children":"本文の著作権はCNET Japanにあります。"}]
+7:["$","div",null,{"className":"action-row mt-6","children":["$","a",null,{"href":"https://japan.cnet.com/article/35255766/","target":"_blank","rel":"noopener noreferrer","className":"open-btn text-[13px]","children":"原文はCNET Japanで読む"}]}]
+1b:T1828,新しいスマートフォンの購入を検討しているなら、2027年に価格がさらに上がる前の年末商戦が、最も安く買える時期かもしれない。調査会社International Data Corporation（IDC）は最新の調査に基づき、この時期の購入を勧めている。
+
+Galaxy Z FoldとiPhone Duoは、RAMの不足と価格高騰により、販売台数が減少する見込みだ。
+
+IDCは、世界のスマートフォン出荷台数が2026年に前年比で14％減り、2027年にはさらに12.6％減ると予測する。世界的なメモリー不足が続き、スマートフォンやノートPC、グラフィックスカードなどの価格が上がっているためだ。この品薄は、AI向けデータセンターが膨大な量のメモリーを必要とすることに端を発している。
+
+2027年の世界出荷台数は9億5300万台となり、2012年以来初めて年間10億台を下回る見通しだ。わずか1年前、IDCは2026年の出荷台数を0.9％減と予測し、 悲観シナリオでは5.2％減 と見込んでいた。その後、2026年2月には、同年の出荷見通しを下方修正し、 12.9％減と2桁の落ち込みを予測した 。
+
+2027年には、スマートフォンの出荷台数が2012年以来初めて10億台を下回る見込みだ。
+
+部品不足の規模は、メモリーの供給能力の約半分が、確定済みのAI向けの注文や複数年の供給契約で押さえられていることからも分かる。IDCが12月2日に公表した 「Worldwide Quarterly Mobile Phone Tracker」に基づく分析 によると、供給不足を背景に、2026年第2四半期の平均販売価格はDRAMで47％、NAND型メモリーで63％上昇した。
+
+部品コストの上昇にほかの経済的な逆風も重なり、市場は不安定さを増している。
+
+IDCは報告書で「多くの新興市場では、インフレと通貨安が可処分所得を圧迫している。借り入れコストも上昇し、分割払いなどで値上がりの負担を以前ほど和らげられなくなった。地政学的な緊張と、中東や欧州で続く複数の戦争が、エネルギーや原油の価格を押し上げている」と指摘した。
+
+IDCが最も大きな打撃を受けるとみているのは、低価格帯の「Android」端末だ。報告書によると、2027年の200ドル（約3万2000円）未満のスマートフォン出荷台数は、従来の予測では2億8500万台だったが、今回は1億8000万台と、1億台以上引き下げられた。2025年に同じ価格帯で出荷された台数は5億3300万台だった。
+
+IDCのシニアリサーチディレクターを務めるNabila Popal氏は、平均価格が上昇する背景に、出荷される製品の構成の変化があると説明する。同氏は米CNETへのメールで「200ドル未満の価格帯から1億台以上が消えれば、メーカーが価格を変更しなくても、残った製品の平均価格は上がる」と述べた。
+
+「iPhone」の市場は引き続きAndroid市場より底堅く、2027年の出荷台数は前年比2.8％減の2億4700万台になる見通しだ。
+
+IDCの報告書によると、2026年から2027年にかけて減少する出荷台数の約9割をAndroid端末が占める。Android端末の多くが、部品コスト上昇の影響を最も受けやすい価格帯に集中しているためだ。Android端末全体の2027年の出荷台数は、前年比15.8％減の6億6000万台と予測されている。
+
+「この危機の影響を最も強く受けるのは、価格に敏感な消費者だ。端末の中では、最も安いAndroid機種がその影響を受けやすい」と、IDCで世界のデバイス市場を担当するバイスプレジデントのFrancisco Jeronimo氏は述べた。
+
+メモリーの価格上昇は、PCの出荷台数も押し下げている。IDCの「Worldwide Quarterly Personal Computing Device Tracker」に基づく予測では、デスクトップPC、ノートPC、ワークステーションの出荷台数は2026年に前年比13.9％減り、2027年にはさらに11.2％減る。
+
+IDCの調査で唯一の明るい材料は、メモリー価格の上昇が続く中でも、そのペースが鈍っていることだ。IDCによると、2026年第4四半期のメモリー価格の上昇率は20～30％で、「業界がつい最近経験した3桁の上昇」より小さい。
+
+主要メーカーの増産や中古メモリーの供給を踏まえると、品薄が和らぎ始めるのは早くても2028年後半になる見通しだ。ただし、増産分の多くは、今の品薄を招いたAI向けデータセンターの増設にすでに割り当てられている可能性もある。その場合、供給不足の緩和は2029年初めにずれ込みかねない。
+
+IDCは、AIバブルが崩壊する可能性も考慮した。理屈の上では、データセンター向けの需要が縮小したり、なくなったりすれば、ほかの用途に回せるメモリーは増える。ただし、すでに結ばれている購入契約があるため、供給状況が大きく改善する可能性は低い。
+
+IDCの報告書は「短期的にAIバブルが崩壊するとはみていない。例えば政治的な理由でAI開発のペースが変わったとしても、多くのクラウドサービス事業者とメモリー供給業者の間では、2030～2031年まで有効な長期契約がすでに結ばれている」としている。
+
+数年前の機種でも大半の人の用途には十分な性能があるため、整備済みのスマートフォンが買い替えの選択肢になりそうだ。
+
+Jeronimo氏は、手元の端末がまだ使えるなら、できるだけ長く使うか、価格が落ち着くと見込まれる1～2年先まで買い替えを待つよう勧めている。
+
+この記事は海外Ziff Davis発の 記事 を4Xが日本向けに編集したものです。
+
+Amazonのアソシエイトとして、CNET Japanは適格販売により収入を得ています。8:["$","section",null,{"className":"article-actions","children":[["$","$L19",null,{"url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/e58164cee58164ce1fddc9b4","title":"スマホ出荷、2年連続2桁減へ 14年ぶりに10億台割れも IDC予測","locale":"ja","take":null}],["$","$L1a",null,{"title":"スマホ出荷、2年連続2桁減へ 14年ぶりに10億台割れも IDC予測","excerpt":"$1b","url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/e58164cee58164ce1fddc9b4","locale":"ja"}],["$","div",null,{"className":"action-row mt-3","children":["$","a",null,{"href":"/kasawa-news/search.html?kw=%E3%82%B9%E3%83%9E%E3%83%9B%E5%87%BA%E8%8D%B7%E3%80%812%E5%B9%B4%E9%80%A3%E7%B6%9A2%E6%A1%81%E6%B8%9B%E3%81%B8+14%E5%B9%B4%E3%81%B6%E3%82%8A%E3%81%AB10%E5%84%84%E5%8F%B0%E5%89%B2%E3%82%8C%E3%82%82+IDC%E4%BA%88%E6%B8%AC&mode=phrase&url=japan.cnet.com&wt=24&wtUnit=h&lang=ja&via=nyanchu","target":"_blank","rel":"noopener noreferrer","className":"ghost-btn inline-flex","children":"NyanChu検索する"}]}]]}]
+9:["$","$L1c",null,{"placement":"article","className":"mt-8"}]
+a:["$","div",null,{"className":"mt-8","children":["$","aside",null,{"className":"affiliate-block","children":[["$","p",null,{"className":"affiliate-kicker","children":"関連"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","kindle",{"children":["$","$L2",null,{"href":"/go/kindle?utm_source=site&utm_medium=affiliate","className":"affiliate-link","children":"著者のKindle本"}]}]]}],["$","p",null,{"className":"mt-4 text-[12px] leading-5 text-muted","children":"※リンクにアフィリエイト（広告）が含まれる場合があります。"}]]}]}]
+b:["$","section",null,{"className":"mt-10 border-t border-line pt-8","children":[["$","h2",null,{"className":"font-display text-[1.35rem] tracking-[-0.02em]","children":"同じ日の他の見出し"}],["$","ul",null,{"className":"mt-4 flex flex-col gap-3","children":[["$","li","yahoo-sports:https://news.yahoo.co.jp/articles/d9df018c4c0090e09d0e0769ce8971aef6a68d5d?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/fa29f3e8fa29f3e88183202e","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"【チャンピオンズＣ】ミッキーファイトは６枠１１番 連覇狙うダブルハートボンドは７枠１３番 武豊騎手のペリエールは４枠８番 枠順決定(馬トク報知)"}]]}]}],["$","li","yahoo-world:https://news.yahoo.co.jp/articles/62b1a01f7059d7407cd449649e637764da9d00ba?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/f5aa4dccf5aa4dcc1cdc6a80","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"「犯行の記録を残した間抜けな泥棒」…スマートグラスを盗もうとして自分の顔を「パシャリ」(中央日報日本語版)"}]]}]}],["$","li","yahoo-world:https://news.yahoo.co.jp/articles/00293503d51d906d5c6baf9f006665786b7c52aa?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/7e24dd0a7e24dd0a3a48975e","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"韓国大統領府 中国は北朝鮮の核保有認めず＝「沈黙が同意ではない」(聯合ニュース)"}]]}]}]]}]]}]
+c:["$","script","script-0",{"src":"/kasawa-news/_next/static/chunks/03jeyzkp81phc.js","async":true}]
+d:["$","$L1d",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+10:["$","$1","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbf6df"}]]}],["$","div",null,{"hidden":true,"children":["$","$L21",null,{"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"スマホ出荷、2年連続2桁減へ 14年ぶりに10億台割れも IDC予測"}],["$","meta","1",{"name":"description","content":"新しいスマートフォンの購入を検討しているなら、2027年に価格がさらに上がる前の年末商戦が、最も安く買える時期かもしれない。調査会社International Data Corporation（IDC）は最新の調査に基づき、この時期の購入を勧めている。"}],["$","meta","2",{"name":"google-adsense-account","content":"ca-pub-9222859203841922"}],["$","meta","3",{"property":"og:title","content":"スマホ出荷、2年連続2桁減へ 14年ぶりに10億台割れも IDC予測"}],["$","meta","4",{"property":"og:description","content":"新しいスマートフォンの購入を検討しているなら、2027年に価格がさらに上がる前の年末商戦が、最も安く買える時期かもしれない。調査会社International Data Corporation（IDC）は最新の調査に基づき、この時期の購入を勧めている。"}],["$","meta","5",{"property":"og:url","content":"https://ghantarou-gif.github.io/kasawa-news/ja/n/e58164cee58164ce1fddc9b4/"}],["$","meta","6",{"property":"og:image","content":"https://ghantarou-gif.github.io/kasawa-news/og-default.png"}],["$","meta","7",{"property":"og:image:type","content":"image/png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"スマホ出荷、2年連続2桁減へ 14年ぶりに10億台割れも IDC予測"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"スマホ出荷、2年連続2桁減へ 14年ぶりに10億台割れも IDC予測"}],["$","meta","14",{"name":"twitter:description","content":"新しいスマートフォンの購入を検討しているなら、2027年に価格がさらに上がる前の年末商戦が、最も安く買える時期かもしれない。調査会社International Data Corporation（IDC）は最新の調査に基づき、この時期の購入を勧めている。"}],["$","meta","15",{"name":"twitter:image","content":"https://ghantarou-gif.github.io/kasawa-news/og-default.png"}],["$","link","16",{"rel":"icon","href":"/kasawa-news/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","17",{"rel":"icon","href":"/kasawa-news/icon.png?icon.18tm6fouqa1dj.png","sizes":"32x32","type":"image/png"}],["$","$L22","18",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+12:["$","$1","c",{"children":[null,["$","$L23",null,{"parallelRouterKey":"children","template":["$","$L24",null,{}]}]]}]
+15:["$","$1","c",{"children":[null,["$","$L23",null,{"parallelRouterKey":"children","template":["$","$L24",null,{}]}]]}]
+18:true
+1f:null
+f:300
+f:C
+17:0
+11:"$undefined"
+13:"$undefined"
+16:"$undefined"
+e:"$undefined"

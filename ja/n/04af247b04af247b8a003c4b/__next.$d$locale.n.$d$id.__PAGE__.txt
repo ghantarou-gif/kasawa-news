@@ -1,0 +1,61 @@
+1:"$Sreact.fragment"
+2:I[22016,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],""]
+3:I[36936,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ShareBar"]
+4:I[98337,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ArticleBuzz"]
+:HL["https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/b31e/live/c76c66b0-ee5f-11f1-b48a-a788ca38e8ae.jpg","image"]
+5:Tc90,レティシア・オカンポス前大統領夫人は1日、頭にフードをかぶせられ、首都アスンシオンの自宅から警察署へ連行された
+
+水色のブラウスを着た女性の頭に、捜査当局の紋章と文字が書かれた黒いフードをかぶせた状態で、黒い制服姿の女性警官が女性を抱きかかえるようにして移動させている。制服姿の男性の警官が女性の肩に手を添えている。後ろにも複数の制服警官が続き、背後に白い警察車両が見える
+
+パラグアイで11月に大手デジタル銀行「ウエノバンク」が破綻し、取り付け騒ぎが起きた問題に関連し、捜査当局は2日、前ファーストレディのレティシア・オカンポス被告を資金洗浄と不正蓄財の罪で訴追した。裁判所は被告の自宅軟禁を命じた。夫のサンティアゴ・ペニャ前大統領はすでに罷免され、背任などの罪で起訴されている。夫妻は共に、不正行為を否定している。
+
+捜査当局は、夫妻の別荘の設計や内装の費用として、オカンポス被告が35万ドル相当の現金を業者に渡したとしている。
+
+その金額が夫妻の申告収入を上回っている様子のため、検察当局は資金の出所について捜査を進めている。
+
+オカンポス被告は1日、首都アスンシオンの自宅で拘束され、通常の健康診断の後、警察署に連行された。
+
+頭に黒い布をかぶせられ、両手を縛られた状態で被告が警官に連行される際、通行人の1人は「パラグアイ国民の金を盗むなんて、恥知らずだ！」と叫んだ。
+
+パラグアイの全人口650万人のうち300万人が口座を持っていたウエノ銀行の破綻は、街頭デモを引き起こし、金融危機と政治危機を招いた。
+
+今年7月にエクアドルを公式訪問した際の、当時の大統領夫妻（7月29日、キト）
+
+明るい日差しの広場で制服姿の数人が敬礼をしている前で、ダークスーツ姿の男性と、白いスーツ姿の女性が並んで立っている
+
+ウエノ銀行の破綻に関連してこれまでに、ペニャ前大統領の弟フランシスコ容疑者とその妻ロシオ・カバジェロ容疑者が、資金洗浄の疑いで逮捕されている。2人も容疑を否認している。
+
+ペニャ前大統領は、背任、私利私欲のための行政行為、影響力行使、および犯罪組織に関与した罪で起訴され、現在は軍刑務所に収監されている。最初に連行された軍基地で特別な特権を享受していたという疑惑が浮上した後、2週間前にこの軍刑務所に移送された。
+
+軍基地では前大統領のためにジム設備を備えた部屋が用意されたと、地元メディアが報じたため、これに多くの国民が強く反発した。パラグアイでは、ウエノ銀行の破綻後、多くの国民が貯蓄になかなかアクセスできずにいる。
+
+（英語記事 Paraguay's ex-first lady charged with money laundering after Ueno bank collapse）d:X
+12:X
+12:C
+0:{"buildId":"96DLS3np9aema8QtQhHSR","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"break-words py-6 sm:py-8","children":[["$","$L2",null,{"href":"/ja/d/2026-12-03","className":"font-sans text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent","children":"この日の一覧へ"}],["$","div",null,{"className":"mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-muted","children":[["$","span",null,{"children":"BBC日本語"}],["$","span",null,{"children":["🌐"," ","海外"]}]]}],["$","h1",null,{"className":"font-display mt-4 text-[clamp(1.45rem,6.5vw,2.75rem)] leading-tight tracking-[-0.03em]","children":"パラグアイの前ファーストレディ、資金洗浄罪などで訴追"}],["$","p",null,{"className":"mt-3 text-[13px] text-muted","children":"2 時間前"}],["$","div",null,{"className":"story-image mt-6","children":["$","img",null,{"src":"https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/b31e/live/c76c66b0-ee5f-11f1-b48a-a788ca38e8ae.jpg","alt":""}]}],["$","div",null,{"className":"article-copy","children":[[["$","p","0",{"children":"レティシア・オカンポス前大統領夫人は1日、頭にフードをかぶせられ、首都アスンシオンの自宅から警察署へ連行された"}],["$","p","1",{"children":"水色のブラウスを着た女性の頭に、捜査当局の紋章と文字が書かれた黒いフードをかぶせた状態で、黒い制服姿の女性警官が女性を抱きかかえるようにして移動させている。制服姿の男性の警官が女性の肩に手を添えている。後ろにも複数の制服警官が続き、背後に白い警察車両が見える"}],["$","p","2",{"children":"パラグアイで11月に大手デジタル銀行「ウエノバンク」が破綻し、取り付け騒ぎが起きた問題に関連し、捜査当局は2日、前ファーストレディのレティシア・オカンポス被告を資金洗浄と不正蓄財の罪で訴追した。裁判所は被告の自宅軟禁を命じた。夫のサンティアゴ・ペニャ前大統領はすでに罷免され、背任などの罪で起訴されている。夫妻は共に、不正行為を否定している。"}],["$","p","3",{"children":"捜査当局は、夫妻の別荘の設計や内装の費用として、オカンポス被告が35万ドル相当の現金を業者に渡したとしている。"}],["$","p","4",{"children":"その金額が夫妻の申告収入を上回っている様子のため、検察当局は資金の出所について捜査を進めている。"}],["$","p","5",{"children":"オカンポス被告は1日、首都アスンシオンの自宅で拘束され、通常の健康診断の後、警察署に連行された。"}],["$","p","6",{"children":"頭に黒い布をかぶせられ、両手を縛られた状態で被告が警官に連行される際、通行人の1人は「パラグアイ国民の金を盗むなんて、恥知らずだ！」と叫んだ。"}],["$","p","7",{"children":"パラグアイの全人口650万人のうち300万人が口座を持っていたウエノ銀行の破綻は、街頭デモを引き起こし、金融危機と政治危機を招いた。"}],["$","p","8",{"children":"今年7月にエクアドルを公式訪問した際の、当時の大統領夫妻（7月29日、キト）"}],["$","p","9",{"children":"明るい日差しの広場で制服姿の数人が敬礼をしている前で、ダークスーツ姿の男性と、白いスーツ姿の女性が並んで立っている"}],["$","p","10",{"children":"ウエノ銀行の破綻に関連してこれまでに、ペニャ前大統領の弟フランシスコ容疑者とその妻ロシオ・カバジェロ容疑者が、資金洗浄の疑いで逮捕されている。2人も容疑を否認している。"}],["$","p","11",{"children":"ペニャ前大統領は、背任、私利私欲のための行政行為、影響力行使、および犯罪組織に関与した罪で起訴され、現在は軍刑務所に収監されている。最初に連行された軍基地で特別な特権を享受していたという疑惑が浮上した後、2週間前にこの軍刑務所に移送された。"}],["$","p","12",{"children":"軍基地では前大統領のためにジム設備を備えた部屋が用意されたと、地元メディアが報じたため、これに多くの国民が強く反発した。パラグアイでは、ウエノ銀行の破綻後、多くの国民が貯蓄になかなかアクセスできずにいる。"}],["$","p","13",{"children":"（英語記事 Paraguay's ex-first lady charged with money laundering after Ueno bank collapse）"}]],["$","p",null,{"className":"article-credit","children":"本文の著作権はBBC日本語にあります。"}]]}],["$","div",null,{"className":"action-row mt-6","children":["$","a",null,{"href":"https://bbc.com/japanese/articles/cwkgmlgz60jdo","target":"_blank","rel":"noopener noreferrer","className":"open-btn text-[13px]","children":"原文はBBC日本語で読む"}]}],["$","section",null,{"className":"article-actions","children":[["$","$L3",null,{"url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/04af247b04af247b8a003c4b","title":"パラグアイの前ファーストレディ、資金洗浄罪などで訴追","locale":"ja","take":null}],["$","$L4",null,{"title":"パラグアイの前ファーストレディ、資金洗浄罪などで訴追","excerpt":"$5","url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/04af247b04af247b8a003c4b","locale":"ja"}],"$L6"]}],"$L7",null,"$L8","$L9"]}],["$La"],"$Lb"]}],"isPartial":"$@c","staleTime":"$d","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$d","varyParams":null},{"rsc":"$L10","isPartial":"$@11","staleTime":"$d","varyParams":"$12"},{"rsc":"$L13","isPartial":"$@14","staleTime":"$d","varyParams":"$12"}],"isUpgradeableISRFallback":false,"a":"$@15","rootVaryParams":null,"needsRuntimeRequest":"$@16"}
+17:I[9441,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"AdSlot"]
+18:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+19:"$Sreact.suspense"
+1b:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+1c:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+1d:I[27201,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"IconMark"]
+1e:I[39756,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+1f:I[37457,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+6:["$","div",null,{"className":"action-row mt-3","children":["$","a",null,{"href":"/kasawa-news/search.html?kw=%E3%83%91%E3%83%A9%E3%82%B0%E3%82%A2%E3%82%A4%E3%81%AE%E5%89%8D%E3%83%95%E3%82%A1%E3%83%BC%E3%82%B9%E3%83%88%E3%83%AC%E3%83%87%E3%82%A3%E3%80%81%E8%B3%87%E9%87%91%E6%B4%97%E6%B5%84%E7%BD%AA%E3%81%AA%E3%81%A9%E3%81%A7%E8%A8%B4%E8%BF%BD&mode=phrase&url=bbc.com&wt=24&wtUnit=h&lang=ja&via=nyanchu","target":"_blank","rel":"noopener noreferrer","className":"ghost-btn inline-flex","children":"NyanChu検索する"}]}]
+7:["$","$L17",null,{"placement":"article","className":"mt-8"}]
+8:["$","div",null,{"className":"mt-8","children":["$","aside",null,{"className":"affiliate-block","children":[["$","p",null,{"className":"affiliate-kicker","children":"関連"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","kindle",{"children":["$","$L2",null,{"href":"/go/kindle?utm_source=site&utm_medium=affiliate","className":"affiliate-link","children":"著者のKindle本"}]}]]}],["$","p",null,{"className":"mt-4 text-[12px] leading-5 text-muted","children":"※リンクにアフィリエイト（広告）が含まれる場合があります。"}]]}]}]
+9:["$","section",null,{"className":"mt-10 border-t border-line pt-8","children":[["$","h2",null,{"className":"font-display text-[1.35rem] tracking-[-0.02em]","children":"同じ日の他の見出し"}],["$","ul",null,{"className":"mt-4 flex flex-col gap-3","children":[["$","li","yahoo-sports:https://news.yahoo.co.jp/articles/d9df018c4c0090e09d0e0769ce8971aef6a68d5d?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/fa29f3e8fa29f3e88183202e","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"【チャンピオンズＣ】ミッキーファイトは６枠１１番 連覇狙うダブルハートボンドは７枠１３番 武豊騎手のペリエールは４枠８番 枠順決定(馬トク報知)"}]]}]}],["$","li","yahoo-world:https://news.yahoo.co.jp/articles/62b1a01f7059d7407cd449649e637764da9d00ba?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/f5aa4dccf5aa4dcc1cdc6a80","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"「犯行の記録を残した間抜けな泥棒」…スマートグラスを盗もうとして自分の顔を「パシャリ」(中央日報日本語版)"}]]}]}],["$","li","yahoo-world:https://news.yahoo.co.jp/articles/00293503d51d906d5c6baf9f006665786b7c52aa?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/7e24dd0a7e24dd0a3a48975e","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"韓国大統領府 中国は北朝鮮の核保有認めず＝「沈黙が同意ではない」(聯合ニュース)"}]]}]}]]}]]}]
+a:["$","script","script-0",{"src":"/kasawa-news/_next/static/chunks/03jeyzkp81phc.js","async":true}]
+b:["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]
+e:["$","$1","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbf6df"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1c",null,{"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"パラグアイの前ファーストレディ、資金洗浄罪などで訴追"}],["$","meta","1",{"name":"description","content":"レティシア・オカンポス前大統領夫人は1日、頭にフードをかぶせられ、首都アスンシオンの自宅から警察署へ連行された"}],["$","meta","2",{"name":"google-adsense-account","content":"ca-pub-9222859203841922"}],["$","meta","3",{"property":"og:title","content":"パラグアイの前ファーストレディ、資金洗浄罪などで訴追"}],["$","meta","4",{"property":"og:description","content":"レティシア・オカンポス前大統領夫人は1日、頭にフードをかぶせられ、首都アスンシオンの自宅から警察署へ連行された"}],["$","meta","5",{"property":"og:url","content":"https://ghantarou-gif.github.io/kasawa-news/ja/n/04af247b04af247b8a003c4b/"}],["$","meta","6",{"property":"og:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fichef.bbci.co.uk%2Face%2Fws%2F240%2Fcpsprodpb%2Fb31e%2Flive%2Fc76c66b0-ee5f-11f1-b48a-a788ca38e8ae.jpg&w=1200&h=630&fit=cover&output=jpg"}],["$","meta","7",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"パラグアイの前ファーストレディ、資金洗浄罪などで訴追"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"パラグアイの前ファーストレディ、資金洗浄罪などで訴追"}],["$","meta","14",{"name":"twitter:description","content":"レティシア・オカンポス前大統領夫人は1日、頭にフードをかぶせられ、首都アスンシオンの自宅から警察署へ連行された"}],["$","meta","15",{"name":"twitter:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fichef.bbci.co.uk%2Face%2Fws%2F240%2Fcpsprodpb%2Fb31e%2Flive%2Fc76c66b0-ee5f-11f1-b48a-a788ca38e8ae.jpg&w=1200&h=630&fit=cover&output=jpg"}],["$","link","16",{"rel":"icon","href":"/kasawa-news/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","17",{"rel":"icon","href":"/kasawa-news/icon.png?icon.18tm6fouqa1dj.png","sizes":"32x32","type":"image/png"}],["$","$L1d","18",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+10:["$","$1","c",{"children":[null,["$","$L1e",null,{"parallelRouterKey":"children","template":["$","$L1f",null,{}]}]]}]
+13:["$","$1","c",{"children":[null,["$","$L1e",null,{"parallelRouterKey":"children","template":["$","$L1f",null,{}]}]]}]
+16:true
+1a:null
+d:300
+d:C
+15:0
+f:"$undefined"
+11:"$undefined"
+14:"$undefined"
+c:"$undefined"

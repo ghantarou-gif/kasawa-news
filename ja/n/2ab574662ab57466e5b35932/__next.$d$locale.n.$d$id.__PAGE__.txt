@@ -1,0 +1,175 @@
+1:"$Sreact.fragment"
+2:I[22016,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],""]
+:HL["https://i.guim.co.uk/img/media/146b615d453688f5bfbf8f247e9a072fb4be782c/499_0_5001_4000/master/5001.jpg?width=140&quality=85&auto=format&fit=max&s=f0e2337feaa4692c1936074e58662fbc","image"]
+35:X
+3a:X
+3a:C
+0:{"buildId":"96DLS3np9aema8QtQhHSR","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"break-words py-6 sm:py-8","children":[["$","$L2",null,{"href":"/ja/d/2026-12-01","className":"font-sans text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent","children":"この日の一覧へ"}],["$","div",null,{"className":"mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-muted","children":[["$","span",null,{"children":"The Guardian"}],["$","span",null,{"children":["💹"," ","経済"]}]]}],["$","h1",null,{"className":"font-display mt-4 text-[clamp(1.45rem,6.5vw,2.75rem)] leading-tight tracking-[-0.03em]","children":"California’s consumer czar Rohit Chopra is coming for the chatbots"}],["$","p",null,{"className":"mt-3 text-[13px] text-muted","children":"一昨日"}],["$","div",null,{"className":"story-image mt-6","children":["$","img",null,{"src":"https://i.guim.co.uk/img/media/146b615d453688f5bfbf8f247e9a072fb4be782c/499_0_5001_4000/master/5001.jpg?width=140&quality=85&auto=format&fit=max&s=f0e2337feaa4692c1936074e58662fbc","alt":""}]}],["$","div",null,{"className":"article-copy","children":[[["$","p","0",{"children":"R ohit Chopra knows a thing or two about fighting for consumers. As the former head of the Consumer Financial Protection Bureau (CFPB), leading the agency before it was gutted by the Trump administration, he gained a reputation as a staunch regulator of big bankers and other lenders."}],["$","p","1",{"children":"Now, Chopra has once again become one of the most powerful consumer regulators in the country. As the head of California’s new Business and Consumer Services Agency , which was created this year, Chopra oversees enforcement of consumer laws for companies that do business in the state, from banks to medical boards to cannabis distributors."}],["$","p","2",{"children":"At the CFPB, Chopra gained a reputation for “crack[ing] down on exploitative consumer practices with a fervor not seen since Upton Sinclair stepped into a meatpacking plant” that ultimately garnered him criticism from the big banks and their lobbyists."}],["$","p","3",{"children":"His new job comes with a long to-do list, Chopra said. This week, he launched a formal investigation into private equity’s role in the rising cost of kids’ sports. He is also scrutinizing AI chatbots that make prescription drug recommendations and dole out medical advice to consumers."}],["$","p","4",{"children":"US states and cities have been beefing up enforcement and oversight as the Trump administration shreds consumer- and worker-friendly regulations and forgives corporate wrongdoers – and California is playing a leading role."}],["$","p","5",{"children":"With a population of nearly 40 million people and a GDP of $4.5tn , California would be one of the world’s largest economies if it were an independent country, ranking just behind the US, China and Germany in 2025."}],["$","p","6",{"children":"“Too many people throughout the nation are facing rising costs, hidden fees and growing uncertainty,” California’s governor, Gavin Newsom, said in July, during Chopra’s swearing-in ."}],["$","p","7",{"children":"While state agencies naturally have less clout than their federal counterparts, changes in California shape the way companies do business across the US. For many companies, it’s often more efficient to shape their product or service around California’s rules because its market is so big, even if other states don’t match its requirements. And if California partners with the state governments of other big economies, like Texas and New York, on consumer rule-making, there’s even more incentive for companies to change."}],"$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b"],"$L2c"]}],"$L2d","$L2e","$L2f",null,"$L30","$L31"]}],["$L32"],"$L33"]}],"isPartial":"$@34","staleTime":"$35","varyParams":null},{"rsc":"$L36","isPartial":"$@37","staleTime":"$35","varyParams":null},{"rsc":"$L38","isPartial":"$@39","staleTime":"$35","varyParams":"$3a"},{"rsc":"$L3b","isPartial":"$@3c","staleTime":"$35","varyParams":"$3a"}],"isUpgradeableISRFallback":false,"a":"$@3d","rootVaryParams":null,"needsRuntimeRequest":"$@3e"}
+3f:I[36936,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ShareBar"]
+40:I[98337,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ArticleBuzz"]
+43:I[9441,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"AdSlot"]
+44:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+45:"$Sreact.suspense"
+47:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+48:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+49:I[27201,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"IconMark"]
+4a:I[39756,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+4b:I[37457,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+3:["$","p","8",{"children":"Once Donald Trump was elected, his administration pushed to defund and hollow out the CFPB, and removed Chopra before his term ended. Republicans and business executives accused Chopra and the CFPB of going too far, “directly overstepping its bounds and serving as judge, jury and executioner in the consumer financial marketplace”, as Congressman Andy Barr said in 2025 ."}]
+4:["$","p","9",{"children":"But Chopra was just getting started. The new agency is already changing corporate behavior. On 10 November, remittance giant Western Union called off its $500m merger with competitor Intermex after Chopra and other California officials laid out tough conditions for the deal."}]
+5:["$","p","10",{"children":"Chopra is focused on “pursuing punitive civil penalties to really correct the business model and change the way companies are doing business”, Michael Yaghi, a partner at law firm Troutman Pepper Locke who represents corporate clients under investigation by federal agencies and state attorney generals, said in a recent podcast . “Companies in California are going to have to really focus on that reality,” he said."}]
+6:["$","p","11",{"children":"The Guardian spoke with Chopra about his new role as California’s top consumer regulator, how the state can regulate AI and why consumers often feel as if they are in a battle against giant corporations."}]
+7:["$","p","12",{"children":"This Q&A was compiled from two interviews and edited and condensed for clarity."}]
+8:["$","p","13",{"children":"What unique tools does the California state government have to fight corporate misconduct?"}]
+9:["$","p","14",{"children":"Part of the reason I took this job is because I see that there are a lot of laws on the books that we can use to really change the way consumers experience frustrations in their daily lives."}]
+a:["$","p","15",{"children":"We have a Bureau of Household Goods and Appliances . There’s all sorts of laws that protect consumers on things like warranties and electronics repair. A lot of these laws have just not been robustly enforced."}]
+b:["$","p","16",{"children":"We have a right to repair law, which actually mandates that manufacturers have to be totally open-book about manuals and repair protocols."}]
+c:["$","p","17",{"children":"We also need better protections. We should be banning more contract clauses that are stacked against consumers."}]
+d:["$","p","18",{"children":"We also have a whole new set of tools under the California Cars Act ."}]
+e:["$","p","19",{"children":"What’s first on your to-do list?"}]
+f:["$","p","20",{"children":"Banning certain types of junk fees. Banning the junk veto that gets put on your credit report to coerce you into paying something you don’t owe. Stronger protections on big purchases like appliances and cars."}]
+10:["$","p","21",{"children":"There is a ban in California and many other states on the “corporate practice” of medicine, but we are seeing that there are all sorts of investor-owned entities who are calling the shots. We are actively looking at deploying enforcement and updated regulations to fight these abuses, including predatory, private-equity-driven practices."}]
+11:["$","p","22",{"children":"We’re also launching an inquiry into the youth sports market into how companies are coercing kids into paying exorbitant prices on uniforms and gear and equipment. We’re trying to find out what kickbacks are going to companies when they’re price-gouging families."}]
+12:["$","p","23",{"children":"But at the top of the list is everything related to AI."}]
+13:["$","p","24",{"children":"California recently passed laws on AI, chatbots and social media aimed at protecting children. What’s next?"}]
+14:["$","p","25",{"children":"We are quite focused on how chatbots may be engaged in the unlicensed practice of medicine or in corporate practice of medicine."}]
+15:["$","p","26",{"children":"We are hearing from people in California and across the country that chatbots are giving them advice on their course of treatment and changing their medication. We are looking at each stage of the medical treatment process, including mental health therapy, from diagnosis to coercive treatment and including pharmaceutical prescriptions."}]
+16:["$","p","27",{"children":"California already has some prohibitions on how AI can be used in clinical settings. What has not yet been addressed is an unsupervised chatbot that is engaging with a patient and essentially substituting themselves for the judgment of a licensed medical professional. That is really high on our agenda."}]
+17:["$","p","28",{"children":"One thing California has that not every state does is a statute forbidding the corporate practice of medicine . It essentially says that it is a licensed human professional that needs to be making judgments about the course of care and it cannot be made by a corporate entity."}]
+18:["$","p","29",{"children":"There’s other places where chatbots may be engaged in a type of professional pursuit that is otherwise limited to a licensed professional – like real estate licences or mortgage brokers."}]
+19:["$","p","30",{"children":"We’re trying to determine: when does it constitute unlicensed practice, such as in medicine and mental health therapy? We’re also looking at privacy and security. What information are you giving to a chatbot and what is it being used for?"}]
+1a:["$","p","31",{"children":"And I’m really interested in conflicts of interest. When is the agent actually working on your behalf or on behalf of the company or the developer that created it?"}]
+1b:["$","p","32",{"children":"Don’t AI chatbots automatically say ‘I can’t give advice on that ’ when it comes to medicine?"}]
+1c:["$","p","33",{"children":"Here, we’re trying to develop a clear policy: what is the difference between learning about a drug, asking “what are the likely side-effects when I start”, and providing a lot of personal information about your symptoms and medication and then hearing advice?"}]
+1d:["$","p","34",{"children":"We don’t want AI to just load people up with disclaimers or hide things in the terms of service that allow them to evade accountability."}]
+1e:["$","p","35",{"children":"Why hasn’t there been a focus on enforcing California’s existing laws up until now?"}]
+1f:["$","p","36",{"children":"There have been a lot of states that really depended on federal agencies to do the big stuff. With all of that functionally dead, they are realizing we can’t just watch from the sidelines; we have to step up."}]
+20:["$","p","37",{"children":"Why does it feel like so many Americans are battling with big companies right now?"}]
+21:["$","p","38",{"children":"What you’re often seeing is frontline employees who are increasingly disempowered to do anything to fix [problems]. They are there as shock absorbers."}]
+22:["$","p","39",{"children":"Now, chatbots are being deployed by many of these companies to reduce the headcount of frontline employees they have to pay and, I think, to automate the absorption of consumer frustration."}]
+23:["$","p","40",{"children":"It really feels like it’s just about wearing down the consumer to give up."}]
+24:["$","p","41",{"children":"We’re investigating companies that are purposely making people run through a gauntlet, and we’re finding types of consumer protections we can put into contracts and law that really ends some of this nonsense."}]
+25:["$","p","42",{"children":"What can’t California or other states do on the consumer protection front? Where does this patchwork of state laws fail?"}]
+26:["$","p","43",{"children":"One thing we’re paying extremely close attention to is pre-emption (when federal actions supersede state laws). For example, the office of the comptroller of the currency has been engaging in abusive pre-emption to basically wipe out a lot of state protections when it comes to large national banks."}]
+27:["$","p","44",{"children":"The Securities and Exchange Commission (SEC) also recently proposed a rule that will seek to squelch state law enforcement on Ponzi schemes and investment opportunities."}]
+28:["$","p","45",{"children":"A top priority for some industries is to kill off any scrutiny by states."}]
+29:["$","p","46",{"children":"How do people with problems get in touch?"}]
+2a:["$","p","47",{"children":"We really need everyone to file formal complaints with our department of consumer affairs or the office of the attorney general. If the conduct is occurring in California, it is subject to our jurisdiction."}]
+2b:["$","p","48",{"children":"The Guardian is looking at how American consumers are battling big companies over quality issues, poor customer service and high prices. We’d love to hear from you: Consumed@theGuardian.com"}]
+2c:["$","p",null,{"className":"article-credit","children":"本文の著作権はThe Guardianにあります。"}]
+2d:["$","div",null,{"className":"action-row mt-6","children":["$","a",null,{"href":"https://theguardian.com/us-news/2026/dec/01/rohit-chopra-consumers-chatbots-ai","target":"_blank","rel":"noopener noreferrer","className":"open-btn text-[13px]","children":"原文はThe Guardianで読む"}]}]
+41:T268c,R ohit Chopra knows a thing or two about fighting for consumers. As the former head of the Consumer Financial Protection Bureau (CFPB), leading the agency before it was gutted by the Trump administration, he gained a reputation as a staunch regulator of big bankers and other lenders.
+
+Now, Chopra has once again become one of the most powerful consumer regulators in the country. As the head of California’s new Business and Consumer Services Agency , which was created this year, Chopra oversees enforcement of consumer laws for companies that do business in the state, from banks to medical boards to cannabis distributors.
+
+At the CFPB, Chopra gained a reputation for “crack[ing] down on exploitative consumer practices with a fervor not seen since Upton Sinclair stepped into a meatpacking plant” that ultimately garnered him criticism from the big banks and their lobbyists.
+
+His new job comes with a long to-do list, Chopra said. This week, he launched a formal investigation into private equity’s role in the rising cost of kids’ sports. He is also scrutinizing AI chatbots that make prescription drug recommendations and dole out medical advice to consumers.
+
+US states and cities have been beefing up enforcement and oversight as the Trump administration shreds consumer- and worker-friendly regulations and forgives corporate wrongdoers – and California is playing a leading role.
+
+With a population of nearly 40 million people and a GDP of $4.5tn , California would be one of the world’s largest economies if it were an independent country, ranking just behind the US, China and Germany in 2025.
+
+“Too many people throughout the nation are facing rising costs, hidden fees and growing uncertainty,” California’s governor, Gavin Newsom, said in July, during Chopra’s swearing-in .
+
+While state agencies naturally have less clout than their federal counterparts, changes in California shape the way companies do business across the US. For many companies, it’s often more efficient to shape their product or service around California’s rules because its market is so big, even if other states don’t match its requirements. And if California partners with the state governments of other big economies, like Texas and New York, on consumer rule-making, there’s even more incentive for companies to change.
+
+Once Donald Trump was elected, his administration pushed to defund and hollow out the CFPB, and removed Chopra before his term ended. Republicans and business executives accused Chopra and the CFPB of going too far, “directly overstepping its bounds and serving as judge, jury and executioner in the consumer financial marketplace”, as Congressman Andy Barr said in 2025 .
+
+But Chopra was just getting started. The new agency is already changing corporate behavior. On 10 November, remittance giant Western Union called off its $500m merger with competitor Intermex after Chopra and other California officials laid out tough conditions for the deal.
+
+Chopra is focused on “pursuing punitive civil penalties to really correct the business model and change the way companies are doing business”, Michael Yaghi, a partner at law firm Troutman Pepper Locke who represents corporate clients under investigation by federal agencies and state attorney generals, said in a recent podcast . “Companies in California are going to have to really focus on that reality,” he said.
+
+The Guardian spoke with Chopra about his new role as California’s top consumer regulator, how the state can regulate AI and why consumers often feel as if they are in a battle against giant corporations.
+
+This Q&A was compiled from two interviews and edited and condensed for clarity.
+
+What unique tools does the California state government have to fight corporate misconduct?
+
+Part of the reason I took this job is because I see that there are a lot of laws on the books that we can use to really change the way consumers experience frustrations in their daily lives.
+
+We have a Bureau of Household Goods and Appliances . There’s all sorts of laws that protect consumers on things like warranties and electronics repair. A lot of these laws have just not been robustly enforced.
+
+We have a right to repair law, which actually mandates that manufacturers have to be totally open-book about manuals and repair protocols.
+
+We also need better protections. We should be banning more contract clauses that are stacked against consumers.
+
+We also have a whole new set of tools under the California Cars Act .
+
+What’s first on your to-do list?
+
+Banning certain types of junk fees. Banning the junk veto that gets put on your credit report to coerce you into paying something you don’t owe. Stronger protections on big purchases like appliances and cars.
+
+There is a ban in California and many other states on the “corporate practice” of medicine, but we are seeing that there are all sorts of investor-owned entities who are calling the shots. We are actively looking at deploying enforcement and updated regulations to fight these abuses, including predatory, private-equity-driven practices.
+
+We’re also launching an inquiry into the youth sports market into how companies are coercing kids into paying exorbitant prices on uniforms and gear and equipment. We’re trying to find out what kickbacks are going to companies when they’re price-gouging families.
+
+But at the top of the list is everything related to AI.
+
+California recently passed laws on AI, chatbots and social media aimed at protecting children. What’s next?
+
+We are quite focused on how chatbots may be engaged in the unlicensed practice of medicine or in corporate practice of medicine.
+
+We are hearing from people in California and across the country that chatbots are giving them advice on their course of treatment and changing their medication. We are looking at each stage of the medical treatment process, including mental health therapy, from diagnosis to coercive treatment and including pharmaceutical prescriptions.
+
+California already has some prohibitions on how AI can be used in clinical settings. What has not yet been addressed is an unsupervised chatbot that is engaging with a patient and essentially substituting themselves for the judgment of a licensed medical professional. That is really high on our agenda.
+
+One thing California has that not every state does is a statute forbidding the corporate practice of medicine . It essentially says that it is a licensed human professional that needs to be making judgments about the course of care and it cannot be made by a corporate entity.
+
+There’s other places where chatbots may be engaged in a type of professional pursuit that is otherwise limited to a licensed professional – like real estate licences or mortgage brokers.
+
+We’re trying to determine: when does it constitute unlicensed practice, such as in medicine and mental health therapy? We’re also looking at privacy and security. What information are you giving to a chatbot and what is it being used for?
+
+And I’m really interested in conflicts of interest. When is the agent actually working on your behalf or on behalf of the company or the developer that created it?
+
+Don’t AI chatbots automatically say ‘I can’t give advice on that ’ when it comes to medicine?
+
+Here, we’re trying to develop a clear policy: what is the difference between learning about a drug, asking “what are the likely side-effects when I start”, and providing a lot of personal information about your symptoms and medication and then hearing advice?
+
+We don’t want AI to just load people up with disclaimers or hide things in the terms of service that allow them to evade accountability.
+
+Why hasn’t there been a focus on enforcing California’s existing laws up until now?
+
+There have been a lot of states that really depended on federal agencies to do the big stuff. With all of that functionally dead, they are realizing we can’t just watch from the sidelines; we have to step up.
+
+Why does it feel like so many Americans are battling with big companies right now?
+
+What you’re often seeing is frontline employees who are increasingly disempowered to do anything to fix [problems]. They are there as shock absorbers.
+
+Now, chatbots are being deployed by many of these companies to reduce the headcount of frontline employees they have to pay and, I think, to automate the absorption of consumer frustration.
+
+It really feels like it’s just about wearing down the consumer to give up.
+
+We’re investigating companies that are purposely making people run through a gauntlet, and we’re finding types of consumer protections we can put into contracts and law that really ends some of this nonsense.
+
+What can’t California or other states do on the consumer protection front? Where does this patchwork of state laws fail?
+
+One thing we’re paying extremely close attention to is pre-emption (when federal actions supersede state laws). For example, the office of the comptroller of the currency has been engaging in abusive pre-emption to basically wipe out a lot of state protections when it comes to large national banks.
+
+The Securities and Exchange Commission (SEC) also recently proposed a rule that will seek to squelch state law enforcement on Ponzi schemes and investment opportunities.
+
+A top priority for some industries is to kill off any scrutiny by states.
+
+How do people with problems get in touch?
+
+We really need everyone to file formal complaints with our department of consumer affairs or the office of the attorney general. If the conduct is occurring in California, it is subject to our jurisdiction.
+
+The Guardian is looking at how American consumers are battling big companies over quality issues, poor customer service and high prices. We’d love to hear from you: Consumed@theGuardian.com2e:["$","section",null,{"className":"article-actions","children":[["$","$L3f",null,{"url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/2ab574662ab57466e5b35932","title":"California’s consumer czar Rohit Chopra is coming for the chatbots","locale":"ja","take":null}],["$","$L40",null,{"title":"California’s consumer czar Rohit Chopra is coming for the chatbots","excerpt":"$41","url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/2ab574662ab57466e5b35932","locale":"ja"}],"$L42"]}]
+2f:["$","$L43",null,{"placement":"article","className":"mt-8"}]
+30:["$","div",null,{"className":"mt-8","children":["$","aside",null,{"className":"affiliate-block","children":[["$","p",null,{"className":"affiliate-kicker","children":"関連"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","kindle",{"children":["$","$L2",null,{"href":"/go/kindle?utm_source=site&utm_medium=affiliate","className":"affiliate-link","children":"著者のKindle本"}]}]]}],["$","p",null,{"className":"mt-4 text-[12px] leading-5 text-muted","children":"※リンクにアフィリエイト（広告）が含まれる場合があります。"}]]}]}]
+31:["$","section",null,{"className":"mt-10 border-t border-line pt-8","children":[["$","h2",null,{"className":"font-display text-[1.35rem] tracking-[-0.02em]","children":"同じ日の他の見出し"}],["$","ul",null,{"className":"mt-4 flex flex-col gap-3","children":[["$","li","bbc-biz:https://bbc.co.uk/sounds/play/w3ct990r",{"children":["$","$L2",null,{"href":"/ja/n/f4a947daf4a947da16cda110","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"BBC"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"What in the World"}]]}]}],["$","li","nhk-business:https://news.web.nhk/newsweb/na/nd-20261201de84722",{"children":["$","$L2",null,{"href":"/ja/n/987f6c54987f6c543caa1f2c","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"NHKニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"経済産業省 データセンター建設適地を紹介で整備加速へ"}]]}]}],["$","li","nhk-business:https://news.web.nhk/newsweb/na/nd-20261201de84712",{"children":["$","$L2",null,{"href":"/ja/n/927d244b927d244b8d46ed9b","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"NHKニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"ユーロ圏 11月の消費者物価指数3.7％上昇 利上げの見方強まる"}]]}]}]]}]]}]
+32:["$","script","script-0",{"src":"/kasawa-news/_next/static/chunks/03jeyzkp81phc.js","async":true}]
+33:["$","$L44",null,{"children":["$","$45",null,{"name":"Next.MetadataOutlet","children":"$@46"}]}]
+36:["$","$1","h",{"children":[null,["$","$L47",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbf6df"}]]}],["$","div",null,{"hidden":true,"children":["$","$L48",null,{"children":["$","$45",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"California’s consumer czar Rohit Chopra is coming for the chatbots"}],["$","meta","1",{"name":"description","content":"R ohit Chopra knows a thing or two about fighting for consumers. As the former head of the Consumer Financial Protection Bureau (CFPB), leading the agency before it was gutted by the Trump administration, he gained a reputation as a staunch regulator of big bankers and other lenders."}],["$","meta","2",{"name":"google-adsense-account","content":"ca-pub-9222859203841922"}],["$","meta","3",{"property":"og:title","content":"California’s consumer czar Rohit Chopra is coming for the chatbots"}],["$","meta","4",{"property":"og:description","content":"R ohit Chopra knows a thing or two about fighting for consumers. As the former head of the Consumer Financial Protection Bureau (CFPB), leading the agency before it was gutted by the Trump administration, he gained a reputation as a staunch regulator of big bankers and other lenders."}],["$","meta","5",{"property":"og:url","content":"https://ghantarou-gif.github.io/kasawa-news/ja/n/2ab574662ab57466e5b35932/"}],["$","meta","6",{"property":"og:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fi.guim.co.uk%2Fimg%2Fmedia%2F146b615d453688f5bfbf8f247e9a072fb4be782c%2F499_0_5001_4000%2Fmaster%2F5001.jpg%3Fwidth%3D140%26quality%3D85%26auto%3Dformat%26fit%3Dmax%26s%3Df0e2337feaa4692c1936074e58662fbc&w=1200&h=630&fit=cover&output=jpg"}],["$","meta","7",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"California’s consumer czar Rohit Chopra is coming for the chatbots"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"California’s consumer czar Rohit Chopra is coming for the chatbots"}],["$","meta","14",{"name":"twitter:description","content":"R ohit Chopra knows a thing or two about fighting for consumers. As the former head of the Consumer Financial Protection Bureau (CFPB), leading the agency before it was gutted by the Trump administration, he gained a reputation as a staunch regulator of big bankers and other lenders."}],["$","meta","15",{"name":"twitter:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fi.guim.co.uk%2Fimg%2Fmedia%2F146b615d453688f5bfbf8f247e9a072fb4be782c%2F499_0_5001_4000%2Fmaster%2F5001.jpg%3Fwidth%3D140%26quality%3D85%26auto%3Dformat%26fit%3Dmax%26s%3Df0e2337feaa4692c1936074e58662fbc&w=1200&h=630&fit=cover&output=jpg"}],["$","link","16",{"rel":"icon","href":"/kasawa-news/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","17",{"rel":"icon","href":"/kasawa-news/icon.png?icon.18tm6fouqa1dj.png","sizes":"32x32","type":"image/png"}],["$","$L49","18",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+38:["$","$1","c",{"children":[null,["$","$L4a",null,{"parallelRouterKey":"children","template":["$","$L4b",null,{}]}]]}]
+3b:["$","$1","c",{"children":[null,["$","$L4a",null,{"parallelRouterKey":"children","template":["$","$L4b",null,{}]}]]}]
+3e:true
+42:["$","div",null,{"className":"action-row mt-3","children":["$","a",null,{"href":"/kasawa-news/search.html?kw=California%E2%80%99s+consumer+czar+Rohit+Chopra+is+comin&mode=phrase&url=theguardian.com&wt=24&wtUnit=h&lang=ja&via=nyanchu","target":"_blank","rel":"noopener noreferrer","className":"ghost-btn inline-flex","children":"NyanChu検索する"}]}]
+46:null
+35:300
+35:C
+3d:0
+37:"$undefined"
+39:"$undefined"
+3c:"$undefined"
+34:"$undefined"

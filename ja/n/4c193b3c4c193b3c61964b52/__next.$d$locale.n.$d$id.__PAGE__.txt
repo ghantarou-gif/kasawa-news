@@ -1,0 +1,77 @@
+1:"$Sreact.fragment"
+2:I[22016,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],""]
+:HL["https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/c2c6/live/c9d73630-ece0-11f1-bea7-dbdff43ac2cf.jpg","image"]
+c:X
+11:X
+11:C
+0:{"buildId":"96DLS3np9aema8QtQhHSR","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"break-words py-6 sm:py-8","children":[["$","$L2",null,{"href":"/ja/d/2026-12-01","className":"font-sans text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent","children":"この日の一覧へ"}],["$","div",null,{"className":"mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-muted","children":[["$","span",null,{"children":"BBC日本語"}],["$","span",null,{"children":["🌐"," ","海外"]}]]}],["$","h1",null,{"className":"font-display mt-4 text-[clamp(1.45rem,6.5vw,2.75rem)] leading-tight tracking-[-0.03em]","children":"ロシア代表選手の入国を制限するカナダ、国際大会が次々と別の国へ 「残念」と関係者"}],["$","p",null,{"className":"mt-3 text-[13px] text-muted","children":"一昨日"}],["$","div",null,{"className":"story-image mt-6","children":["$","img",null,{"src":"https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/c2c6/live/c9d73630-ece0-11f1-bea7-dbdff43ac2cf.jpg","alt":""}]}],["$","div",null,{"className":"article-copy","children":[[["$","p","0",{"children":"国際フェンシング連盟は10年以上にわたりカナダ・ヴァンクーヴァーで開催してきたワールドカップ（W杯）の開催地を、ウズベキスタンの首都に変更した。画像は、ヴァンクーヴァーでの試合の様子"}],["$","p","1",{"children":"屋内施設でフェンシングの選手2人が向かい合っている。一方の選手が、赤いマスクの選手の上半身を剣でついている"}],["$","p","2",{"children":"「中立」の立場ではなくロシア代表としてスポーツ大会に参加するロシア人選手の入国をカナダが制限していることを理由に、複数の競技団体が、国際大会の開催地をカナダからほかの国へ変更している。これについてカナダ側は11月30日、「極めて残念」と表明した。"}],["$","p","3",{"children":"ワールド・アクアティクス（世界水泳連盟）は27日、来年2月にカナダ・モントリオールで予定していたダイビング・ワールドカップの開催地をメキシコに変更すると発表した。来年4月にオンタリオ州で開幕予定だったアーティスティックスイミング・ワールドカップについては、新たな開催地が決まるまで大会日程から外すとした。"}],["$","p","4",{"children":"ワールド・アクアティクスは、「政治的な介入のない、包摂的な国際大会の促進に、引き続き取り組んでいく」としている。"}],["$","p","5",{"children":"カナダは、ロシアによるウクライナでの戦争をめぐり、ロシアとその同盟国ベラルーシのアスリートが自国の国旗や国歌を使用するかたちで競技に参加することを現在も禁止している国の一つ。"}],["$","p","6",{"children":"カナダのアダム・ヴァン・クーヴァーデン・スポーツ担当国務相は30日に声明で、「カナダの立場は明確だ。ロシアがウクライナに対する侵略戦争を終わらせるまで、ロシアとベラルーシを代表するかたちで国際スポーツに参加することは認められるべきではない」と述べた。"}],["$","p","7",{"children":"同相は「カナダの立場は、ロシアやベラルーシの国民に向けられたものではない」と続け、「これはむしろ、ロシアとベラルーシの両政府が、国の代表性や政治的正当性を示し、プロパガンダを展開する場として、国際スポーツ大会を利用するのを防ぐことを目的としている」と説明した。"}],["$","p","8",{"children":"国際フェンシング連盟も30日までに、12月3日開幕のワールドカップの開催地をヴァンクーヴァーからウズベキスタンの首都タシケントへ移すことを決めた。"}],["$","p","9",{"children":"各競技団体の決定は、ロシアやベラルーシの国旗を使用するかたちで競技に参加する選手のカナダへの入国を認めない措置を変更するつもりはないと、カナダが表明したことを受けたもの。"}],["$","p","10",{"children":"カナダ・フェンシング連盟は、過去13年間にわたりヴァンクーヴァーで開催してきた大会の開催地が変更されたことは「非常に残念」だとした。"}],["$","p","11",{"children":"「今後、カナダで国際大会を開催できることを願っている」と、同連盟は声明で述べた。"}],["$","p","12",{"children":"また、カナダでの開催中止によって生じた損失を補うため、カナダ政府から財政支援を受けたことも明らかにした。"}],["$","p","13",{"children":"ウクライナでの戦争が始まって以降、ロシア代表のスポーツ選手やチームは、オリンピックや国際サッカー連盟（FIFA）主催の大会をはじめ、多くの国際スポーツ大会から排除されてきた。ベラルーシも同様の制限を受けてきた。"}],["$","p","14",{"children":"しかし、国際オリンピック委員会（IOC）は7月、2023年から続いていたロシア・オリンピック委員会の資格停止処分を解除すると発表。これにより、ロシア選手は2028年の米ロサンゼルス五輪に自国を代表して出場できる可能性が出てきた。"}],["$","p","15",{"children":"9月には、国際スキー・スノーボード連盟（FIS）も、ロシアとベラルーシの選手について、中立を表明する宣誓書に署名することを条件に大会への参加を認めると発表した。"}],["$","p","16",{"children":"先月には、国際アイスホッケー連盟（IIHF）がロシア代表選手に科していた禁止措置をめぐり、スポーツ仲裁裁判所（CAS）は、ロシア人選手が自国の国旗を使用するかたちで競技に参加することを認めるよう命じる裁定を下した。"}],["$","p","17",{"children":"IIHFはCASの裁定を不服として、スイス連邦裁判所に異議を申し立てるとしている。"}],["$","p","18",{"children":"IIHFは、CASの裁定が出されてもなお、来月のアイスホッケー世界ジュニア選手権を予定通りカナダで開催することを認めるとしている。"}],["$","p","19",{"children":"陸上競技の国際団体「ワールドアスレティックス（世界陸連）」など複数の国際競技団体は、ロシアとベラルーシの選手に対する全面的な出場禁止措置を維持している。"}],["$","p","20",{"children":"（英語記事 Canada 'disappointed' after losing global sports events over Russian athlete restrictions）"}]],["$","p",null,{"className":"article-credit","children":"本文の著作権はBBC日本語にあります。"}]]}],["$","div",null,{"className":"action-row mt-6","children":["$","a",null,{"href":"https://bbc.com/japanese/articles/cmpw4vg0g5xwo","target":"_blank","rel":"noopener noreferrer","className":"open-btn text-[13px]","children":"原文はBBC日本語で読む"}]}],["$","section",null,{"className":"article-actions","children":["$L3","$L4","$L5"]}],"$L6",null,"$L7","$L8"]}],["$L9"],"$La"]}],"isPartial":"$@b","staleTime":"$c","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$c","varyParams":null},{"rsc":"$Lf","isPartial":"$@10","staleTime":"$c","varyParams":"$11"},{"rsc":"$L12","isPartial":"$@13","staleTime":"$c","varyParams":"$11"}],"isUpgradeableISRFallback":false,"a":"$@14","rootVaryParams":null,"needsRuntimeRequest":"$@15"}
+16:I[36936,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ShareBar"]
+17:I[98337,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ArticleBuzz"]
+19:I[9441,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"AdSlot"]
+1a:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+1b:"$Sreact.suspense"
+1d:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+1e:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+1f:I[27201,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"IconMark"]
+20:I[39756,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+21:I[37457,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+3:["$","$L16",null,{"url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/4c193b3c4c193b3c61964b52","title":"ロシア代表選手の入国を制限するカナダ、国際大会が次々と別の国へ 「残念」と関係者","locale":"ja","take":null}]
+18:T1443,国際フェンシング連盟は10年以上にわたりカナダ・ヴァンクーヴァーで開催してきたワールドカップ（W杯）の開催地を、ウズベキスタンの首都に変更した。画像は、ヴァンクーヴァーでの試合の様子
+
+屋内施設でフェンシングの選手2人が向かい合っている。一方の選手が、赤いマスクの選手の上半身を剣でついている
+
+「中立」の立場ではなくロシア代表としてスポーツ大会に参加するロシア人選手の入国をカナダが制限していることを理由に、複数の競技団体が、国際大会の開催地をカナダからほかの国へ変更している。これについてカナダ側は11月30日、「極めて残念」と表明した。
+
+ワールド・アクアティクス（世界水泳連盟）は27日、来年2月にカナダ・モントリオールで予定していたダイビング・ワールドカップの開催地をメキシコに変更すると発表した。来年4月にオンタリオ州で開幕予定だったアーティスティックスイミング・ワールドカップについては、新たな開催地が決まるまで大会日程から外すとした。
+
+ワールド・アクアティクスは、「政治的な介入のない、包摂的な国際大会の促進に、引き続き取り組んでいく」としている。
+
+カナダは、ロシアによるウクライナでの戦争をめぐり、ロシアとその同盟国ベラルーシのアスリートが自国の国旗や国歌を使用するかたちで競技に参加することを現在も禁止している国の一つ。
+
+カナダのアダム・ヴァン・クーヴァーデン・スポーツ担当国務相は30日に声明で、「カナダの立場は明確だ。ロシアがウクライナに対する侵略戦争を終わらせるまで、ロシアとベラルーシを代表するかたちで国際スポーツに参加することは認められるべきではない」と述べた。
+
+同相は「カナダの立場は、ロシアやベラルーシの国民に向けられたものではない」と続け、「これはむしろ、ロシアとベラルーシの両政府が、国の代表性や政治的正当性を示し、プロパガンダを展開する場として、国際スポーツ大会を利用するのを防ぐことを目的としている」と説明した。
+
+国際フェンシング連盟も30日までに、12月3日開幕のワールドカップの開催地をヴァンクーヴァーからウズベキスタンの首都タシケントへ移すことを決めた。
+
+各競技団体の決定は、ロシアやベラルーシの国旗を使用するかたちで競技に参加する選手のカナダへの入国を認めない措置を変更するつもりはないと、カナダが表明したことを受けたもの。
+
+カナダ・フェンシング連盟は、過去13年間にわたりヴァンクーヴァーで開催してきた大会の開催地が変更されたことは「非常に残念」だとした。
+
+「今後、カナダで国際大会を開催できることを願っている」と、同連盟は声明で述べた。
+
+また、カナダでの開催中止によって生じた損失を補うため、カナダ政府から財政支援を受けたことも明らかにした。
+
+ウクライナでの戦争が始まって以降、ロシア代表のスポーツ選手やチームは、オリンピックや国際サッカー連盟（FIFA）主催の大会をはじめ、多くの国際スポーツ大会から排除されてきた。ベラルーシも同様の制限を受けてきた。
+
+しかし、国際オリンピック委員会（IOC）は7月、2023年から続いていたロシア・オリンピック委員会の資格停止処分を解除すると発表。これにより、ロシア選手は2028年の米ロサンゼルス五輪に自国を代表して出場できる可能性が出てきた。
+
+9月には、国際スキー・スノーボード連盟（FIS）も、ロシアとベラルーシの選手について、中立を表明する宣誓書に署名することを条件に大会への参加を認めると発表した。
+
+先月には、国際アイスホッケー連盟（IIHF）がロシア代表選手に科していた禁止措置をめぐり、スポーツ仲裁裁判所（CAS）は、ロシア人選手が自国の国旗を使用するかたちで競技に参加することを認めるよう命じる裁定を下した。
+
+IIHFはCASの裁定を不服として、スイス連邦裁判所に異議を申し立てるとしている。
+
+IIHFは、CASの裁定が出されてもなお、来月のアイスホッケー世界ジュニア選手権を予定通りカナダで開催することを認めるとしている。
+
+陸上競技の国際団体「ワールドアスレティックス（世界陸連）」など複数の国際競技団体は、ロシアとベラルーシの選手に対する全面的な出場禁止措置を維持している。
+
+（英語記事 Canada 'disappointed' after losing global sports events over Russian athlete restrictions）4:["$","$L17",null,{"title":"ロシア代表選手の入国を制限するカナダ、国際大会が次々と別の国へ 「残念」と関係者","excerpt":"$18","url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/4c193b3c4c193b3c61964b52","locale":"ja"}]
+5:["$","div",null,{"className":"action-row mt-3","children":["$","a",null,{"href":"/kasawa-news/search.html?kw=%E3%83%AD%E3%82%B7%E3%82%A2%E4%BB%A3%E8%A1%A8%E9%81%B8%E6%89%8B%E3%81%AE%E5%85%A5%E5%9B%BD%E3%82%92%E5%88%B6%E9%99%90%E3%81%99%E3%82%8B%E3%82%AB%E3%83%8A%E3%83%80%E3%80%81%E5%9B%BD%E9%9A%9B%E5%A4%A7%E4%BC%9A%E3%81%8C%E6%AC%A1%E3%80%85%E3%81%A8%E5%88%A5%E3%81%AE%E5%9B%BD%E3%81%B8+%E3%81%A8%E9%96%A2%E4%BF%82%E8%80%85&mode=phrase&url=bbc.com&wt=24&wtUnit=h&lang=ja&via=nyanchu","target":"_blank","rel":"noopener noreferrer","className":"ghost-btn inline-flex","children":"NyanChu検索する"}]}]
+6:["$","$L19",null,{"placement":"article","className":"mt-8"}]
+7:["$","div",null,{"className":"mt-8","children":["$","aside",null,{"className":"affiliate-block","children":[["$","p",null,{"className":"affiliate-kicker","children":"関連"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","kindle",{"children":["$","$L2",null,{"href":"/go/kindle?utm_source=site&utm_medium=affiliate","className":"affiliate-link","children":"著者のKindle本"}]}]]}],["$","p",null,{"className":"mt-4 text-[12px] leading-5 text-muted","children":"※リンクにアフィリエイト（広告）が含まれる場合があります。"}]]}]}]
+8:["$","section",null,{"className":"mt-10 border-t border-line pt-8","children":[["$","h2",null,{"className":"font-display text-[1.35rem] tracking-[-0.02em]","children":"同じ日の他の見出し"}],["$","ul",null,{"className":"mt-4 flex flex-col gap-3","children":[["$","li","bbc-biz:https://bbc.co.uk/sounds/play/w3ct990r",{"children":["$","$L2",null,{"href":"/ja/n/f4a947daf4a947da16cda110","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"BBC"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"What in the World"}]]}]}],["$","li","nhk-business:https://news.web.nhk/newsweb/na/nd-20261201de84722",{"children":["$","$L2",null,{"href":"/ja/n/987f6c54987f6c543caa1f2c","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"NHKニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"経済産業省 データセンター建設適地を紹介で整備加速へ"}]]}]}],["$","li","nhk-business:https://news.web.nhk/newsweb/na/nd-20261201de84712",{"children":["$","$L2",null,{"href":"/ja/n/927d244b927d244b8d46ed9b","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"NHKニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"ユーロ圏 11月の消費者物価指数3.7％上昇 利上げの見方強まる"}]]}]}]]}]]}]
+9:["$","script","script-0",{"src":"/kasawa-news/_next/static/chunks/03jeyzkp81phc.js","async":true}]
+a:["$","$L1a",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+d:["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbf6df"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ロシア代表選手の入国を制限するカナダ、国際大会が次々と別の国へ 「残念」と関係者"}],["$","meta","1",{"name":"description","content":"国際フェンシング連盟は10年以上にわたりカナダ・ヴァンクーヴァーで開催してきたワールドカップ（W杯）の開催地を、ウズベキスタンの首都に変更した。画像は、ヴァンクーヴァーでの試合の様子"}],["$","meta","2",{"name":"google-adsense-account","content":"ca-pub-9222859203841922"}],["$","meta","3",{"property":"og:title","content":"ロシア代表選手の入国を制限するカナダ、国際大会が次々と別の国へ 「残念」と関係者"}],["$","meta","4",{"property":"og:description","content":"国際フェンシング連盟は10年以上にわたりカナダ・ヴァンクーヴァーで開催してきたワールドカップ（W杯）の開催地を、ウズベキスタンの首都に変更した。画像は、ヴァンクーヴァーでの試合の様子"}],["$","meta","5",{"property":"og:url","content":"https://ghantarou-gif.github.io/kasawa-news/ja/n/4c193b3c4c193b3c61964b52/"}],["$","meta","6",{"property":"og:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fichef.bbci.co.uk%2Face%2Fws%2F240%2Fcpsprodpb%2Fc2c6%2Flive%2Fc9d73630-ece0-11f1-bea7-dbdff43ac2cf.jpg&w=1200&h=630&fit=cover&output=jpg"}],["$","meta","7",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"ロシア代表選手の入国を制限するカナダ、国際大会が次々と別の国へ 「残念」と関係者"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"ロシア代表選手の入国を制限するカナダ、国際大会が次々と別の国へ 「残念」と関係者"}],["$","meta","14",{"name":"twitter:description","content":"国際フェンシング連盟は10年以上にわたりカナダ・ヴァンクーヴァーで開催してきたワールドカップ（W杯）の開催地を、ウズベキスタンの首都に変更した。画像は、ヴァンクーヴァーでの試合の様子"}],["$","meta","15",{"name":"twitter:image","content":"https://wsrv.nl/?url=https%3A%2F%2Fichef.bbci.co.uk%2Face%2Fws%2F240%2Fcpsprodpb%2Fc2c6%2Flive%2Fc9d73630-ece0-11f1-bea7-dbdff43ac2cf.jpg&w=1200&h=630&fit=cover&output=jpg"}],["$","link","16",{"rel":"icon","href":"/kasawa-news/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","17",{"rel":"icon","href":"/kasawa-news/icon.png?icon.18tm6fouqa1dj.png","sizes":"32x32","type":"image/png"}],["$","$L1f","18",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+f:["$","$1","c",{"children":[null,["$","$L20",null,{"parallelRouterKey":"children","template":["$","$L21",null,{}]}]]}]
+12:["$","$1","c",{"children":[null,["$","$L20",null,{"parallelRouterKey":"children","template":["$","$L21",null,{}]}]]}]
+15:true
+1c:null
+c:300
+c:C
+14:0
+e:"$undefined"
+10:"$undefined"
+13:"$undefined"
+b:"$undefined"

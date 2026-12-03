@@ -1,0 +1,88 @@
+1:"$Sreact.fragment"
+2:I[22016,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],""]
+c:X
+11:X
+11:C
+0:{"buildId":"96DLS3np9aema8QtQhHSR","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"break-words py-6 sm:py-8","children":[["$","$L2",null,{"href":"/ja/d/2026-12-03","className":"font-sans text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent","children":"この日の一覧へ"}],["$","div",null,{"className":"mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.12em] uppercase text-muted","children":[["$","span",null,{"children":"Gigazine"}],["$","span",null,{"children":["🇯🇵"," ","国内"]}]]}],["$","h1",null,{"className":"font-display mt-4 text-[clamp(1.45rem,6.5vw,2.75rem)] leading-tight tracking-[-0.03em]","children":"ルフィの海賊王への道を改めて新作アニメ化する『THE ONE PIECE』予告映像公開、WIT STUDIO制作で2027年2月からNetflixで配信開始"}],["$","p",null,{"className":"mt-3 text-[13px] text-muted","children":"38 分前"}],null,["$","div",null,{"className":"article-copy","children":[[["$","p","0",{"children":"1997年から週刊少年ジャンプで連載され、1999年からTVアニメが放送されている『ONE PIECE(ワンピース)』を、改めてルフィが冒険に出る第1話からアニメ化するプロジェクト『 THE ONE PIECE 』の本予告映像が公開されました。"}],["$","p","1",{"children":"キーアートは単行本1巻表紙イラストをオマージュしたものとなっています。"}],["$","p","2",{"children":"Amazon.co.jp: ONE PIECE 1 : 尾田 栄一郎: 本"}],["$","p","3",{"children":"アニメ『ONE PIECE』は1999年にスタートして、2026年9月時点で1180話かけてエルバフ編までを映像化しています。Blu-rayではエルバフ編は「22NDシーズン」にあたります。"}],["$","p","4",{"children":"Amazon.co.jp: ONE PIECE ワンピース 22NDシーズン エルバフ編 piece.1 BD [Blu-ray] : 田中真弓: DVD"}],["$","p","5",{"children":"『THE ONE PIECE』は、改めて『ONE PIECE』を東の海(イースト・ブルー)編第1話からアニメ化する新シリーズとして始動した企画。アニメーション制作は『SPY×FAMILY』『進撃の巨人』『甲鉄城のカバネリ』『魔法使いの嫁』などを手がけてきた WIT STUDIO が担当します。"}],["$","p","6",{"children":"すでに主人公・ルフィ役はこれまでのアニメと同じく田中真弓さんが担当することが発表されていますが、新たにゾロ、ナミ、ウソップ、サンジもオリジナルキャストが担当することが明かされました。"}],["$","p","7",{"children":"ロロノア・ゾロ役、中井和哉です。THE ONE PIECEのキャストに関しては私⾃⾝、「新しくなるのもアリかも」といういちファンとしての気持ちと、「そこにゾロがいる限り演じたい」という演じ⼿としての想い、両⽅がありました。"}],["$","p","8",{"children":"今は、再びゾロを任せていただけたことを本当に幸せに感じています。昔の焼き直しではない、今だからできることを詰め込んだ新しいONE PIECE。楽しみにお待ちください。"}],["$","p","9",{"children":"『THE ONE PIECE』でナミ役を担当させていただきます、岡村明美です。"}],["$","p","10",{"children":"私たちの前には、キラキラした果てしない海が広がっています。"}],["$","p","11",{"children":"どんな冒険や出会いが待っているのか楽しみだった初⼼に戻っています！"}],["$","p","12",{"children":"作品の持つ⼒が素晴らしいので、アニメでも実写でもショーでもゲームでもTHEが付いても⾯⽩いです!!!"}],["$","p","13",{"children":"僕らの冒険は、まだまだ旅の途中ですが、新たな船出を迎えることになりました！"}],["$","p","14",{"children":"これまで歩んできた道のりを⼤切に、まるで新しい冒険の始まりのような気持ちで、もう⼀度この作品と向き合えることをとても嬉しく思っています。"}],["$","p","15",{"children":"ウソップや⼤切な仲間たちと共に、新たな航海の⼀歩⼀歩を楽しみながら、ワクワクする気持ちを忘れずに、精いっぱい挑んでいきたいと思います。"}],["$","p","16",{"children":"30年前の古い友⼈に新鮮な気持ちで再会した気分です。"}],["$","p","17",{"children":"若い故に出来た事、未熟さ故に稚拙な芝居に⽢んじた事…。古いアルバムの写真を⼀つ⼀つ確認する様に、改めてバラティエの若きコックと歩調を合わせてみると、あの頃には⾒えなかった物が⾒えたり、掴んだと思っていた物を失っていたり…。"}],["$","p","18",{"children":"役者として滅多に経験出来ない貴重な機会に恵まれました。"}],["$","p","19",{"children":"皆さんもあの頃を振り返りつつ、新たな発⾒を思い出に上書きして頂ければクソ幸いです。"}],["$","p","20",{"children":"『THE ONE PIECE』は2027年2月4日(木)からNetflixで世界配信スタートです。"}],["$","p","21",{"children":"『機動戦士ガンダムSEED FREEDOM ZERO』本予告映像公開、主題歌は西川貴教 with t.komuro＆EDはSee-Saw - GIGAZINE"}],["$","p","22",{"children":"アニメ『死亡遊戯で飯を食う。』続編制作決定、「この世界で、生きてみようと思った」 - GIGAZINE"}],["$","p","23",{"children":"TVアニメ放送から2年を経て劇場版新作『ガールズバンドクライ THE MOVIE』特報映像公開、「怒りも喜びも哀しさも全部ぶちこめ。」 - GIGAZINE"}],["$","p","24",{"children":"アニメ『ぼっち・ざ・ろっく！』前日譚を描く『映画ぼっち・ざ・ろっく！ 星のあしあと』2027年公開決定で特報映像登場 - GIGAZINE"}],["$","p","25",{"children":"アニメ『魔入りました！入間くん』劇場版プロジェクト始動の特別映像公開 - GIGAZINE"}],["$","p","26",{"children":"You can read the machine translated English article A trailer has been released for the new … ."}]],["$","p",null,{"className":"article-credit","children":"本文の著作権はGigazineにあります。"}]]}],["$","div",null,{"className":"action-row mt-6","children":["$","a",null,{"href":"https://gigazine.net/news/20261203-the-one-piece-trailer/","target":"_blank","rel":"noopener noreferrer","className":"open-btn text-[13px]","children":"原文はGigazineで読む"}]}],["$","section",null,{"className":"article-actions","children":["$L3","$L4","$L5"]}],"$L6",null,"$L7","$L8"]}],["$L9"],"$La"]}],"isPartial":"$@b","staleTime":"$c","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$c","varyParams":null},{"rsc":"$Lf","isPartial":"$@10","staleTime":"$c","varyParams":"$11"},{"rsc":"$L12","isPartial":"$@13","staleTime":"$c","varyParams":"$11"}],"isUpgradeableISRFallback":false,"a":"$@14","rootVaryParams":null,"needsRuntimeRequest":"$@15"}
+16:I[36936,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ShareBar"]
+17:I[98337,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"ArticleBuzz"]
+19:I[9441,["/kasawa-news/_next/static/chunks/3hpft9-s4dm9t.js","/kasawa-news/_next/static/chunks/03jeyzkp81phc.js"],"AdSlot"]
+1a:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+1b:"$Sreact.suspense"
+1d:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+1e:I[97367,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+1f:I[27201,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"IconMark"]
+20:I[39756,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+21:I[37457,["/kasawa-news/_next/static/chunks/3fntmmi971322.js"],"default"]
+3:["$","$L16",null,{"url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/6678b9576678b957385ebf1f","title":"ルフィの海賊王への道を改めて新作アニメ化する『THE ONE PIECE』予告映像公開、WIT STUDIO制作で2027年2月からNetflixで配信開始","locale":"ja","take":null}]
+18:T1169,1997年から週刊少年ジャンプで連載され、1999年からTVアニメが放送されている『ONE PIECE(ワンピース)』を、改めてルフィが冒険に出る第1話からアニメ化するプロジェクト『 THE ONE PIECE 』の本予告映像が公開されました。
+
+キーアートは単行本1巻表紙イラストをオマージュしたものとなっています。
+
+Amazon.co.jp: ONE PIECE 1 : 尾田 栄一郎: 本
+
+アニメ『ONE PIECE』は1999年にスタートして、2026年9月時点で1180話かけてエルバフ編までを映像化しています。Blu-rayではエルバフ編は「22NDシーズン」にあたります。
+
+Amazon.co.jp: ONE PIECE ワンピース 22NDシーズン エルバフ編 piece.1 BD [Blu-ray] : 田中真弓: DVD
+
+『THE ONE PIECE』は、改めて『ONE PIECE』を東の海(イースト・ブルー)編第1話からアニメ化する新シリーズとして始動した企画。アニメーション制作は『SPY×FAMILY』『進撃の巨人』『甲鉄城のカバネリ』『魔法使いの嫁』などを手がけてきた WIT STUDIO が担当します。
+
+すでに主人公・ルフィ役はこれまでのアニメと同じく田中真弓さんが担当することが発表されていますが、新たにゾロ、ナミ、ウソップ、サンジもオリジナルキャストが担当することが明かされました。
+
+ロロノア・ゾロ役、中井和哉です。THE ONE PIECEのキャストに関しては私⾃⾝、「新しくなるのもアリかも」といういちファンとしての気持ちと、「そこにゾロがいる限り演じたい」という演じ⼿としての想い、両⽅がありました。
+
+今は、再びゾロを任せていただけたことを本当に幸せに感じています。昔の焼き直しではない、今だからできることを詰め込んだ新しいONE PIECE。楽しみにお待ちください。
+
+『THE ONE PIECE』でナミ役を担当させていただきます、岡村明美です。
+
+私たちの前には、キラキラした果てしない海が広がっています。
+
+どんな冒険や出会いが待っているのか楽しみだった初⼼に戻っています！
+
+作品の持つ⼒が素晴らしいので、アニメでも実写でもショーでもゲームでもTHEが付いても⾯⽩いです!!!
+
+僕らの冒険は、まだまだ旅の途中ですが、新たな船出を迎えることになりました！
+
+これまで歩んできた道のりを⼤切に、まるで新しい冒険の始まりのような気持ちで、もう⼀度この作品と向き合えることをとても嬉しく思っています。
+
+ウソップや⼤切な仲間たちと共に、新たな航海の⼀歩⼀歩を楽しみながら、ワクワクする気持ちを忘れずに、精いっぱい挑んでいきたいと思います。
+
+30年前の古い友⼈に新鮮な気持ちで再会した気分です。
+
+若い故に出来た事、未熟さ故に稚拙な芝居に⽢んじた事…。古いアルバムの写真を⼀つ⼀つ確認する様に、改めてバラティエの若きコックと歩調を合わせてみると、あの頃には⾒えなかった物が⾒えたり、掴んだと思っていた物を失っていたり…。
+
+役者として滅多に経験出来ない貴重な機会に恵まれました。
+
+皆さんもあの頃を振り返りつつ、新たな発⾒を思い出に上書きして頂ければクソ幸いです。
+
+『THE ONE PIECE』は2027年2月4日(木)からNetflixで世界配信スタートです。
+
+『機動戦士ガンダムSEED FREEDOM ZERO』本予告映像公開、主題歌は西川貴教 with t.komuro＆EDはSee-Saw - GIGAZINE
+
+アニメ『死亡遊戯で飯を食う。』続編制作決定、「この世界で、生きてみようと思った」 - GIGAZINE
+
+TVアニメ放送から2年を経て劇場版新作『ガールズバンドクライ THE MOVIE』特報映像公開、「怒りも喜びも哀しさも全部ぶちこめ。」 - GIGAZINE
+
+アニメ『ぼっち・ざ・ろっく！』前日譚を描く『映画ぼっち・ざ・ろっく！ 星のあしあと』2027年公開決定で特報映像登場 - GIGAZINE
+
+アニメ『魔入りました！入間くん』劇場版プロジェクト始動の特別映像公開 - GIGAZINE
+
+You can read the machine translated English article A trailer has been released for the new … .4:["$","$L17",null,{"title":"ルフィの海賊王への道を改めて新作アニメ化する『THE ONE PIECE』予告映像公開、WIT STUDIO制作で2027年2月からNetflixで配信開始","excerpt":"$18","url":"https://ghantarou-gif.github.io/kasawa-news/ja/n/6678b9576678b957385ebf1f","locale":"ja"}]
+5:["$","div",null,{"className":"action-row mt-3","children":["$","a",null,{"href":"/kasawa-news/search.html?kw=%E3%83%AB%E3%83%95%E3%82%A3%E3%81%AE%E6%B5%B7%E8%B3%8A%E7%8E%8B%E3%81%B8%E3%81%AE%E9%81%93%E3%82%92%E6%94%B9%E3%82%81%E3%81%A6%E6%96%B0%E4%BD%9C%E3%82%A2%E3%83%8B%E3%83%A1%E5%8C%96%E3%81%99%E3%82%8B%E4%BA%88%E5%91%8A%E6%98%A0%E5%83%8F%E5%85%AC%E9%96%8B%E3%80%81WIT+STUDIO%E5%88%B6%E4%BD%9C%E3%81%A72027%E5%B9%B42&mode=phrase&url=gigazine.net&wt=24&wtUnit=h&lang=ja&via=nyanchu","target":"_blank","rel":"noopener noreferrer","className":"ghost-btn inline-flex","children":"NyanChu検索する"}]}]
+6:["$","$L19",null,{"placement":"article","className":"mt-8"}]
+7:["$","div",null,{"className":"mt-8","children":["$","aside",null,{"className":"affiliate-block","children":[["$","p",null,{"className":"affiliate-kicker","children":"関連"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","kindle",{"children":["$","$L2",null,{"href":"/go/kindle?utm_source=site&utm_medium=affiliate","className":"affiliate-link","children":"著者のKindle本"}]}]]}],["$","p",null,{"className":"mt-4 text-[12px] leading-5 text-muted","children":"※リンクにアフィリエイト（広告）が含まれる場合があります。"}]]}]}]
+8:["$","section",null,{"className":"mt-10 border-t border-line pt-8","children":[["$","h2",null,{"className":"font-display text-[1.35rem] tracking-[-0.02em]","children":"同じ日の他の見出し"}],["$","ul",null,{"className":"mt-4 flex flex-col gap-3","children":[["$","li","yahoo-sports:https://news.yahoo.co.jp/articles/d9df018c4c0090e09d0e0769ce8971aef6a68d5d?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/fa29f3e8fa29f3e88183202e","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"【チャンピオンズＣ】ミッキーファイトは６枠１１番 連覇狙うダブルハートボンドは７枠１３番 武豊騎手のペリエールは４枠８番 枠順決定(馬トク報知)"}]]}]}],["$","li","yahoo-world:https://news.yahoo.co.jp/articles/62b1a01f7059d7407cd449649e637764da9d00ba?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/f5aa4dccf5aa4dcc1cdc6a80","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"「犯行の記録を残した間抜けな泥棒」…スマートグラスを盗もうとして自分の顔を「パシャリ」(中央日報日本語版)"}]]}]}],["$","li","yahoo-world:https://news.yahoo.co.jp/articles/00293503d51d906d5c6baf9f006665786b7c52aa?source=rss",{"children":["$","$L2",null,{"href":"/ja/n/7e24dd0a7e24dd0a3a48975e","className":"related-link block rounded-xl border border-line bg-card px-4 py-3 hover:border-accent/35","children":[["$","p",null,{"className":"text-[11px] uppercase tracking-[0.12em] text-muted","children":"Yahoo!ニュース"}],["$","p",null,{"className":"mt-1 font-display text-[1.05rem] leading-snug","children":"韓国大統領府 中国は北朝鮮の核保有認めず＝「沈黙が同意ではない」(聯合ニュース)"}]]}]}]]}]]}]
+9:["$","script","script-0",{"src":"/kasawa-news/_next/static/chunks/03jeyzkp81phc.js","async":true}]
+a:["$","$L1a",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+d:["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbf6df"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ルフィの海賊王への道を改めて新作アニメ化する『THE ONE PIECE』予告映像公開、WIT STUDIO制作で2027年2月からNetflixで配信開始"}],["$","meta","1",{"name":"description","content":"1997年から週刊少年ジャンプで連載され、1999年からTVアニメが放送されている『ONE PIECE(ワンピース)』を、改めてルフィが冒険に出る第1話からアニメ化するプロジェクト『 THE ONE PIECE 』の本予告映像が公開されました。"}],["$","meta","2",{"name":"google-adsense-account","content":"ca-pub-9222859203841922"}],["$","meta","3",{"property":"og:title","content":"ルフィの海賊王への道を改めて新作アニメ化する『THE ONE PIECE』予告映像公開、WIT STUDIO制作で2027年2月からNetflixで配信開始"}],["$","meta","4",{"property":"og:description","content":"1997年から週刊少年ジャンプで連載され、1999年からTVアニメが放送されている『ONE PIECE(ワンピース)』を、改めてルフィが冒険に出る第1話からアニメ化するプロジェクト『 THE ONE PIECE 』の本予告映像が公開されました。"}],["$","meta","5",{"property":"og:url","content":"https://ghantarou-gif.github.io/kasawa-news/ja/n/6678b9576678b957385ebf1f/"}],["$","meta","6",{"property":"og:image","content":"https://ghantarou-gif.github.io/kasawa-news/og-default.png"}],["$","meta","7",{"property":"og:image:type","content":"image/png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"ルフィの海賊王への道を改めて新作アニメ化する『THE ONE PIECE』予告映像公開、WIT STUDIO制作で2027年2月からNetflixで配信開始"}],["$","meta","11",{"property":"og:type","content":"article"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"ルフィの海賊王への道を改めて新作アニメ化する『THE ONE PIECE』予告映像公開、WIT STUDIO制作で2027年2月からNetflixで配信開始"}],["$","meta","14",{"name":"twitter:description","content":"1997年から週刊少年ジャンプで連載され、1999年からTVアニメが放送されている『ONE PIECE(ワンピース)』を、改めてルフィが冒険に出る第1話からアニメ化するプロジェクト『 THE ONE PIECE 』の本予告映像が公開されました。"}],["$","meta","15",{"name":"twitter:image","content":"https://ghantarou-gif.github.io/kasawa-news/og-default.png"}],["$","link","16",{"rel":"icon","href":"/kasawa-news/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","17",{"rel":"icon","href":"/kasawa-news/icon.png?icon.18tm6fouqa1dj.png","sizes":"32x32","type":"image/png"}],["$","$L1f","18",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+f:["$","$1","c",{"children":[null,["$","$L20",null,{"parallelRouterKey":"children","template":["$","$L21",null,{}]}]]}]
+12:["$","$1","c",{"children":[null,["$","$L20",null,{"parallelRouterKey":"children","template":["$","$L21",null,{}]}]]}]
+15:true
+1c:null
+c:300
+c:C
+14:0
+e:"$undefined"
+10:"$undefined"
+13:"$undefined"
+b:"$undefined"
