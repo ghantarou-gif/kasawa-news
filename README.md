@@ -25,7 +25,7 @@ Vercel 本番（https://kasawa-news.vercel.app）が `402 DEPLOYMENT_DISABLED` �
 - 画面の文言: `src/lib/i18n.ts`
 - 会員ページの「イスラム・ムスリム関連ニュース」（自動収集）: `/ja/members/x/news`。拾う語と日本に限る条件は `src/lib/islam-watch.ts`。RSSの配信元（`src/lib/feeds.ts`）から集める。`watchFeed(...)` で足した配信元（Arab News、Geo News、日本ファクトチェックセンターなど）は会員ページだけに出て、ニュース面とフッターには出ない
 - 会員ページの「イスラム・ムスリム情報 元ネタ帳」: `/ja/members/x/sources`。`src/lib/source-watch.ts`（配列の先頭に追加。元動画へのリンクが無いものは `confirmed` にしない）
-- 会員ページの「海外バズ」（日本語投稿で返信が英語中心のもの）: `/ja/members/x/overseas`。しきい値とトークンは下の「海外で伸びた日本語投稿」
+- 会員ページの投稿在庫（日本語投稿で返信が英語中心のもの）: `/ja/members/x/stock`。しきい値とトークンは下の「海外で伸びた日本語投稿」
 - 会員限定ページ（`/ja/members/x` ほか）: `.env` の `MEMBER_ACCESS_CODES`（カンマ区切り）と、任意で `MEMBER_SECRET`
   - `/ja/members/x` … 会員トップ（目次）
   - `/ja/members/x/guide` … 編集者思考
@@ -55,7 +55,7 @@ Vercel の環境変数に入れて再デプロイします。`MEMBER_SECRET` を
 
 日本語の投稿のうち、いいねが多く、返信を見たときに英語の割合が高いものを集めます。個人のアカウントを優先します。企業・政府の認証、大手メディアのアカウント、プロフィールに「公式アカウント」「新聞社」などとありフォロワーが2万以上のものは外します。各カードにフォロワー数と「いいね ÷ フォロワー」を出します。
 
-- ページ: `/ja/members/x/overseas` と `/en/members/x/overseas`（会員コードのあと）
+- ページ: 会員の投稿在庫。`/ja/members/x/stock` と `/en/members/x/stock`（会員コードのあと）。開くとこの一覧です。英語の下書き在庫は同じページの「英語の下書き」から開けます
 - 並び替え: いいね、英語の返信の割合、日付
 - 自動実行: Netlify の `netlify/functions/overseas-buzz.mjs`。毎日 9:15 と 21:15（日本時間）
 - 手動: 会員ページの「今すぐ集める」。GitHub の Actions から `overseas-buzz` を Run workflow しても同じです

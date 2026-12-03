@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MemberChrome } from "@/components/MemberChrome";
-import { StockBoard } from "@/components/StockBoard";
+import { MemberStock } from "@/components/MemberStock";
 import { t } from "@/lib/i18n";
 import { isLocale } from "@/lib/locale";
 
@@ -31,7 +31,7 @@ export default async function MemberStockPage({
 
   return (
     <MemberChrome locale={locale} current="stock" title={copy.memberNavStock} lead={copy.memberBlurbStock}>
-      <StockBoard />
+      <MemberStock locale={locale} />
     </MemberChrome>
   );
 }
