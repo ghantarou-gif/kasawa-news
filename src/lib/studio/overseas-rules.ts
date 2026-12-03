@@ -259,6 +259,17 @@ export function clampLimit(requested: number | undefined, maxCandidates: number)
   return Math.min(maxCandidates, Math.max(1, Math.trunc(requested)));
 }
 
+/** One member click checks at most this many reply threads, then the per-run cap. */
+export const MEMBER_COLLECT_LIMIT = 3;
+
+export function memberCollectLimit(requested: unknown, maxCandidates: number): number {
+  const raw =
+    typeof requested === "number" && Number.isFinite(requested)
+      ? Math.trunc(requested)
+      : MEMBER_COLLECT_LIMIT;
+  return clampLimit(Math.min(raw, MEMBER_COLLECT_LIMIT), maxCandidates);
+}
+
 export function recentPostQuery(minLikes: number): string {
   return `lang:ja -is:retweet -is:reply min_faves:${Math.max(1, Math.trunc(minLikes))}`;
 }
