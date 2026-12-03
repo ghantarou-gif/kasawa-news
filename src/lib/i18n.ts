@@ -51,8 +51,7 @@ const dictionary = {
     memberBlurbChecklist: "出す前に確認する毎日のリスト。",
     memberBlurbFrequency: "1日何本が伸びるかの集計。",
     memberBlurbTool: "構文を選んで下書きするメーカー。",
-    memberBlurbStock: "日本語の投稿で、返信が英語中心のものを自動で集めます。",
-    stockTabDrafts: "英語の下書き",
+    memberBlurbStock: "棚に下書きを置く。愛国保守は22時と18時に2本。",
     watchTitle: "イスラム・ムスリム情報 元ネタ帳",
     watchLead:
       "日本で拡散しているイスラム・ムスリム関連の投稿を、元の動画や発言までたどった記録です。新しいものが上です。",
@@ -187,8 +186,7 @@ const dictionary = {
     memberBlurbChecklist: "The daily list before you hit post.",
     memberBlurbFrequency: "How many posts a day actually grew.",
     memberBlurbTool: "Pick a template and draft in the browser.",
-    memberBlurbStock: "Japanese posts whose replies are mostly in English.",
-    stockTabDrafts: "English drafts",
+    memberBlurbStock: "Drafts live on shelves. Patriot gets two at 22:00 and 18:00.",
     watchTitle: "Islam and Muslims: source log",
     watchLead:
       "Viral posts in Japan about Islam and Muslims, traced back to the original video or statement. Newest first.",

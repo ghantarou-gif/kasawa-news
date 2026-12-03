@@ -124,7 +124,7 @@ type Payload = {
   code?: string;
 };
 
-export function OverseasBoard({ locale }: { locale: Locale }) {
+export function OverseasBoard({ locale, minLikes = 0 }: { locale: Locale; minLikes?: number }) {
   const text = copy[locale];
   const [posts, setPosts] = useState<OverseasPost[]>([]);
   const [config, setConfig] = useState<PublicBuzzConfig | null>(null);
@@ -165,7 +165,10 @@ export function OverseasBoard({ locale }: { locale: Locale }) {
     };
   }, [text.locked, text.network]);
 
-  const visible = useMemo(() => sortPosts(posts, sort), [posts, sort]);
+  const visible = useMemo(
+    () => sortPosts(posts.filter((post) => post.likes >= minLikes), sort),
+    [posts, sort, minLikes],
+  );
 
   function errorText(payload: Payload): string {
     if (payload.code === "no_token") return text.noToken;

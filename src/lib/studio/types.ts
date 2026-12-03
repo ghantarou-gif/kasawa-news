@@ -59,4 +59,8 @@ export type StockPost = {
   templateName: string;
   createdAt: string;
   copiedAt: string | null;
+  /** Story-stock lane, such as `story` or `nfl`. Missing posts sit in the story archive. */
+  lane?: string | null;
+  /** Shelf inside the lane, such as `patriot`. `archive` is the past shelf. */
+  shelf?: string | null;
 };
