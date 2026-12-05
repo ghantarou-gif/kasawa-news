@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { memberRequestOpen } from "@/lib/studio/access";
 import { listStock, placeStock } from "@/lib/studio/stock";
-import { isLaneId, placementFor } from "@/lib/studio/story-stock";
+import { isAgentLane, isLaneId, isSourceLane, placementFor } from "@/lib/studio/story-stock";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   } | null;
   const lane = typeof body?.lane === "string" ? body.lane : "";
   const shelf = typeof body?.shelf === "string" ? body.shelf : "all";
-  if (!isLaneId(lane) || lane === "reply" || lane === "viral") {
+  if (!isLaneId(lane) || isSourceLane(lane) || isAgentLane(lane)) {
     return NextResponse.json({ error: "この棚には置けません。" }, { status: 400 });
   }
   try {

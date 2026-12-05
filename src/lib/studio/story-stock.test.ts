@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   filterByUse,
+  isAgentLane,
   laneCount,
   placementFor,
   postsOnShelf,
   resolveGenre,
+  shelfNote,
   type StoryLaneId,
 } from "./story-stock.ts";
 import type { StockPost } from "./types.ts";
@@ -50,4 +52,16 @@ test("shelf counts keep archive out of the themed total", () => {
   assert.equal(filterByUse(postsOnShelf(posts, "story", "patriot"), "unused").length, 1);
   assert.deepEqual(placementFor("nfl", "all"), { lane: "nfl", shelf: "nfl" });
   assert.deepEqual(placementFor("story", "patriot"), { lane: "story", shelf: "patriot" });
+});
+
+test("bookmark and video are their own shelves", () => {
+  assert.deepEqual(resolveGenre("bookmark"), { lane: "bookmark", shelf: "all" });
+  assert.deepEqual(resolveGenre("video"), { lane: "video", shelf: "all" });
+  assert.equal(isAgentLane("bookmark"), true);
+  assert.equal(isAgentLane("video"), true);
+  assert.equal(isAgentLane("story"), false);
+  assert.equal(shelfNote("bookmark", "all"), "書き直した英語を新しい順に置きます。コピーすると済が付きます。");
+  assert.equal(shelfNote("video", "all"), "縦動画と英語の投稿を新しい順に置きます。コピーすると済が付きます。");
+  assert.equal(shelfNote("story", "patriot"), "22時と18時に2本。1本につき2回書く。");
+  assert.equal(postsOnShelf(posts, "bookmark", "all").length, 0);
 });

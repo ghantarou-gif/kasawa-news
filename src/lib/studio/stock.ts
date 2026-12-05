@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getStore } from "@netlify/blobs";
-import type { StockPost } from "./types";
+import type { StockPost, StockRegion } from "./types";
 
 const STORE = "studio-stock";
 const KEY = "posts";
@@ -11,10 +11,33 @@ function onNetlify(): boolean {
   return process.env.NETLIFY === "true";
 }
 
+function stockFileOverride(): string {
+  if (onNetlify()) return "";
+  return process.env.STUDIO_STOCK_FILE?.trim() ?? "";
+}
+
 function isStockPost(value: unknown): value is StockPost {
   if (!value || typeof value !== "object") return false;
   const row = value as StockPost;
   return typeof row.id === "string" && typeof row.text === "string";
+}
+
+function optString(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value : null;
+}
+
+function optNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function optRegion(value: unknown): StockRegion | null {
+  return value === "海外" || value === "日本" ? value : null;
+}
+
+function optHooks(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const hooks = value.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
+  return hooks.length > 0 ? hooks : undefined;
 }
 
 function asPosts(value: unknown): StockPost[] {
@@ -28,6 +51,18 @@ function asPosts(value: unknown): StockPost[] {
     copiedAt: post.copiedAt ?? null,
     lane: typeof post.lane === "string" ? post.lane : null,
     shelf: typeof post.shelf === "string" ? post.shelf : null,
+    hooks: optHooks(post.hooks),
+    sourceUrl: optString(post.sourceUrl),
+    sourceHandle: optString(post.sourceHandle),
+    sourceId: optString(post.sourceId),
+    imageUrl: optString(post.imageUrl),
+    videoUrl: optString(post.videoUrl),
+    videoPoster: optString(post.videoPoster),
+    durationSec: optNumber(post.durationSec),
+    credit: optString(post.credit),
+    likes: optNumber(post.likes),
+    likesPerHour: optNumber(post.likesPerHour),
+    region: optRegion(post.region),
   }));
 }
 
@@ -42,15 +77,26 @@ export function sortStock(posts: StockPost[]): StockPost[] {
 
 async function readLocal(): Promise<StockPost[]> {
   try {
-    return asPosts(JSON.parse(await readFile(LOCAL_FILE, "utf8")));
+    const override = stockFileOverride();
+    const raw = override
+      ? await readFile(/*turbopackIgnore: true*/ override, "utf8")
+      : await readFile(LOCAL_FILE, "utf8");
+    return asPosts(JSON.parse(raw));
   } catch {
     return [];
   }
 }
 
 async function writeLocal(posts: StockPost[]): Promise<void> {
+  const override = stockFileOverride();
+  const body = JSON.stringify(posts);
+  if (override) {
+    await mkdir(/*turbopackIgnore: true*/ path.dirname(override), { recursive: true });
+    await writeFile(/*turbopackIgnore: true*/ override, body);
+    return;
+  }
   await mkdir(path.dirname(LOCAL_FILE), { recursive: true });
-  await writeFile(LOCAL_FILE, JSON.stringify(posts));
+  await writeFile(LOCAL_FILE, body);
 }
 
 async function readAll(): Promise<StockPost[]> {
@@ -70,6 +116,15 @@ async function writeAll(posts: StockPost[]): Promise<void> {
 
 export async function listStock(): Promise<StockPost[]> {
   return sortStock(await readAll());
+}
+
+export async function readStock(): Promise<StockPost[]> {
+  return readAll();
+}
+
+export async function saveStock(posts: StockPost[]): Promise<StockPost[]> {
+  await writeAll(posts);
+  return sortStock(posts);
 }
 
 export async function appendStock(items: StockPost[]): Promise<StockPost[]> {

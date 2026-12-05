@@ -16,6 +16,8 @@ export const storyLanes = [
   { id: "nyanchu", label: "NyanChu" },
   { id: "knowledge", label: "知識" },
   { id: "viral", label: "5万いいね" },
+  { id: "bookmark", label: "ブックマーク" },
+  { id: "video", label: "動画" },
 ] as const;
 
 export type StoryLaneId = (typeof storyLanes)[number]["id"];
@@ -35,6 +37,12 @@ export const storyShelves = [
 export type StoryShelfId = (typeof storyShelves)[number]["id"];
 
 const SOURCE_LANES = new Set<StoryLaneId>(["reply", "viral"]);
+const AGENT_LANES = new Set<StoryLaneId>(["bookmark", "video"]);
+
+const AGENT_NOTES: Partial<Record<StoryLaneId, string>> = {
+  bookmark: "書き直した英語を新しい順に置きます。コピーすると済が付きます。",
+  video: "縦動画と英語の投稿を新しい順に置きます。コピーすると済が付きます。",
+};
 
 export function isLaneId(value: string): value is StoryLaneId {
   return storyLanes.some((lane) => lane.id === value);
@@ -113,9 +121,15 @@ export function shelfNote(laneId: StoryLaneId, shelfId: string): string {
     return storyShelves.find((shelf) => shelf.id === shelfId)?.note ?? "";
   }
   if (SOURCE_LANES.has(laneId)) return "日本語の投稿で、返信が英語中心のものを集めます。";
+  if (AGENT_NOTES[laneId]) return AGENT_NOTES[laneId] ?? "";
   return "この棚に下書きを置きます。コピーすると済が付きます。";
 }
 
 export function isSourceLane(laneId: StoryLaneId): boolean {
   return SOURCE_LANES.has(laneId);
+}
+
+/** Shelves filled by the external ingest endpoint, not the on-page draft box. */
+export function isAgentLane(laneId: StoryLaneId): boolean {
+  return AGENT_LANES.has(laneId);
 }
