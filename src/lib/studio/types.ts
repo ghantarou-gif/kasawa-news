@@ -51,6 +51,8 @@ export type HeadlineOption = {
   source: string;
 };
 
+export type StockRegion = "海外" | "日本";
+
 export type StockPost = {
   id: string;
   text: string;
@@ -63,4 +65,25 @@ export type StockPost = {
   lane?: string | null;
   /** Shelf inside the lane, such as `patriot`. `archive` is the past shelf. */
   shelf?: string | null;
+  /** Alternate English openings for a bookmark rewrite. At most three. */
+  hooks?: string[];
+  /** Original post URL, kept as the agent sent it. */
+  sourceUrl?: string | null;
+  /** Author handle without `@`. */
+  sourceHandle?: string | null;
+  /** Dedupe key: a status id, or `url:` plus a normalized URL. */
+  sourceId?: string | null;
+  /** Still image. Bookmark shelf only. */
+  imageUrl?: string | null;
+  /** Hosted mp4 the browser can play. Not stored on this site. */
+  videoUrl?: string | null;
+  videoPoster?: string | null;
+  durationSec?: number | null;
+  /** Credit line, such as `Credit: @handle`. */
+  credit?: string | null;
+  /** Likes at the moment a video was picked. */
+  likes?: number | null;
+  /** Likes per hour at the moment a video was picked. */
+  likesPerHour?: number | null;
+  region?: StockRegion | null;
 };

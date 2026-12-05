@@ -25,7 +25,7 @@ Vercel 本番（https://kasawa-news.vercel.app）が `402 DEPLOYMENT_DISABLED` �
 - 画面の文言: `src/lib/i18n.ts`
 - 会員ページの「イスラム・ムスリム関連ニュース」（自動収集）: `/ja/members/x/news`。拾う語と日本に限る条件は `src/lib/islam-watch.ts`。RSSの配信元（`src/lib/feeds.ts`）から集める。`watchFeed(...)` で足した配信元（Arab News、Geo News、日本ファクトチェックセンターなど）は会員ページだけに出て、ニュース面とフッターには出ない
 - 会員ページの「イスラム・ムスリム情報 元ネタ帳」: `/ja/members/x/sources`。`src/lib/source-watch.ts`（配列の先頭に追加。元動画へのリンクが無いものは `confirmed` にしない）
-- 会員ページの投稿在庫（日本語投稿で返信が英語中心のもの）: `/ja/members/x/stock`。しきい値とトークンは下の「海外で伸びた日本語投稿」
+- 会員ページの投稿在庫: `/ja/members/x/stock`。返信が英語中心の日本語投稿のしきい値とトークンは下の「海外で伸びた日本語投稿」。ブックマークと動画の入れ方は「ブックマークと動画の在庫」
 - 会員限定ページ（`/ja/members/x` ほか）: `.env` の `MEMBER_ACCESS_CODES`（カンマ区切り）と、任意で `MEMBER_SECRET`
   - `/ja/members/x` … 会員トップ（目次）
   - `/ja/members/x/guide` … 編集者思考
@@ -55,7 +55,7 @@ Vercel の環境変数に入れて再デプロイします。`MEMBER_SECRET` を
 
 日本語の投稿のうち、いいねが多く、返信を見たときに英語の割合が高いものを集めます。個人のアカウントを優先します。企業・政府の認証、大手メディアのアカウント、プロフィールに「公式アカウント」「新聞社」などとありフォロワーが2万以上のものは外します。各カードにフォロワー数と「いいね ÷ フォロワー」を出します。
 
-- ページ: 会員の投稿在庫。`/ja/members/x/stock?genre=patriot` と英語版。棚は物語（愛国保守、日米の感動、アメリカの戦争、海を越えた物、一般市民の銃）、現代、NFL、経営者、俳優、短い実話、返信、文化、スポット、NyanChu、知識、5万いいね。下書きは「在庫に置く」。コピーすると済。返信と5万いいねには、英語返信が多い日本語投稿が入ります
+- ページ: 会員の投稿在庫。`/ja/members/x/stock?genre=patriot` と英語版。棚は物語（愛国保守、日米の感動、アメリカの戦争、海を越えた物、一般市民の銃）、現代、NFL、経営者、俳優、短い実話、返信、文化、スポット、NyanChu、知識、5万いいね、ブックマーク、動画。下書きは「在庫に置く」。コピーすると済。返信と5万いいねには、英語返信が多い日本語投稿が入ります。ブックマークと動画は外部から追加します（下の「ブックマークと動画の在庫」）
 - 並び替え: いいね、英語の返信の割合、日付
 - 自動実行: Netlify の `netlify/functions/overseas-buzz.mjs`。毎日 9:15 と 21:15（日本時間）
 - 手動: 会員ページの「今すぐ集める」。GitHub の Actions から `overseas-buzz` を Run workflow しても同じです
@@ -102,6 +102,117 @@ X_BUZZ_EXCLUDE_HANDLES=""        # 追加で外すハンドル。カンマ区切
 ```
 
 時刻を変えるときは `netlify/functions/overseas-buzz.mjs` の `schedule` を編集します。これはUTCです。
+
+## ブックマークと動画の在庫
+
+`ブックマーク` は、X のブックマークを原文のまま写さず英語の投稿に書き直したものを置きます。`動画` は、毎日の縦動画（1080×1920、字幕とクレジット入り）と、それに添える英語の投稿を置きます。どちらも未使用が上、その中は新しい順です。本文をコピーすると済が付きます。
+
+開くページは Netlify です。GitHub Pages の静的版にはこの API がありません。
+
+- ブックマーク: `https://candid-cassata-bceae7.netlify.app/ja/members/x/stock?genre=bookmark`
+- 動画: `https://candid-cassata-bceae7.netlify.app/ja/members/x/stock?genre=video`
+
+mp4 自体はこのサイトに置きません。Netlify の関数はリクエストが約 4.5MB、応答のストリームが約 20MB までで、1080×1920 の動画は収まりません。Vercel 本番は止まっているので Vercel Blob も使いません。動画とサムネイルは、作った機械か別の HTTPS の置き場に置き、その URL を JSON の `videoUrl` と `videoPoster` に書きます。オーナーのブラウザがその URL を再生・保存できる必要があります。ファイルは git に入れません。
+
+### 環境変数
+
+Netlify（サイト `candid-cassata-bceae7`）の Site configuration → Environment variables に入れて、再デプロイします。値はコードに書かないでください。`CRON_SECRET` とは別にします。未設定のときは追加できません。
+
+```bash
+STOCK_INGEST_SECRET="長いランダム文字列"
+```
+
+外部の機械が付けるヘッダーは `Authorization: Bearer <STOCK_INGEST_SECRET>` です。
+
+### 追加する
+
+`POST /api/studio/stock/ingest`
+
+本文は `{ "items": [ ... ] }` です。1件だけなら、そのオブジェクトをそのまま送れます。同じ棚の同じ投稿 ID は足しません（`x.com` と `twitter.com` は同じ ID です）。ブックマークと動画は別の棚なので、同じ投稿を両方に置けます。送り直しても本文は上書きしません。
+
+共通:
+
+- `shelf`: `bookmark` または `video`
+- `text`: 書き直した英語。コピーされる本文。4000字まで
+- `gloss`: 日本語訳。動画棚では要旨。2000字まで
+- `sourceUrl`: 元の投稿の URL（http または https）
+- `sourceHandle`: 元の投稿者。`@` は付けても外しても同じ
+- `sourceId`: 省略可。投稿 ID の数字。URL から取れるときは不要。URL と違う数字は拒否します
+- `videoUrl`: 再生する mp4 の URL。ブックマークでは省略可。動画では必須
+- `videoPoster`: 省略可。サムネイルの URL
+- `durationSec`: 省略可。1〜600 の秒
+- `credit`: 省略可。例 `Credit: @handle`。無いときはハンドルから出します
+- `createdAt`: 省略可。ISO 8601。無いときは受信時刻
+
+ブックマークだけ:
+
+- `hooks`: 省略可。別の書き出し。文字列の配列。4件目以降は捨てて3件にします
+- `imageUrl`: 省略可。静止画の URL。`videoUrl` があるときは動画を出します
+
+動画だけ:
+
+- `likes`: 選んだ時点のいいね。0 以上の整数
+- `likesPerHour`: 選んだ時点の、1時間あたりのいいね。0 以上
+- `region`: `海外` または `日本`
+
+一度に 30 件までです。
+
+```bash
+SITE="https://candid-cassata-bceae7.netlify.app"
+
+# 1. mp4 を、ブラウザから開ける URL にする。バイトはこのサイトに送らない。
+#    CLIP_HOST_TOKEN は置き場側の合言葉で、STOCK_INGEST_SECRET ではない。
+#    置き場が PUT を受けないときは、公開ディレクトリへ scp する。
+curl -fsS -T clip.mp4 \
+  -H "Authorization: Bearer $CLIP_HOST_TOKEN" \
+  "https://clips.example.com/9876543210987654321.mp4"
+# videoUrl は https://clips.example.com/9876543210987654321.mp4
+
+# 2. ブックマークを足す。動画が無ければ videoUrl を省く。
+curl -fsS -X POST "$SITE/api/studio/stock/ingest" \
+  -H "Authorization: Bearer $STOCK_INGEST_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "items": [{
+      "shelf": "bookmark",
+      "text": "The quiet part of a city is not the skyline.\nIt is the hour when the train is half empty and nobody is performing.",
+      "hooks": [
+        "Nobody films the good hour.",
+        "The city gets honest at 6 a.m."
+      ],
+      "gloss": "景色より、人が演じていない時間の話。",
+      "sourceUrl": "https://x.com/example/status/1234567890123456789",
+      "sourceHandle": "example",
+      "videoUrl": "https://clips.example.com/1234567890123456789.mp4",
+      "videoPoster": "https://clips.example.com/1234567890123456789.jpg",
+      "durationSec": 18,
+      "credit": "Credit: @example"
+    }]
+  }'
+
+# 3. 動画棚を足す。videoUrl は手順 1 の公開 URL。
+curl -fsS -X POST "$SITE/api/studio/stock/ingest" \
+  -H "Authorization: Bearer $STOCK_INGEST_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "items": [{
+      "shelf": "video",
+      "text": "A stranger held the door, then went back to his phone like it was nothing.",
+      "gloss": "見知らぬ人がドアを押さえて、何事もなかったように戻る話。",
+      "sourceUrl": "https://x.com/example/status/9876543210987654321",
+      "sourceHandle": "example",
+      "videoUrl": "https://clips.example.com/9876543210987654321.mp4",
+      "videoPoster": "https://clips.example.com/9876543210987654321.jpg",
+      "durationSec": 21,
+      "credit": "Credit: @example",
+      "likes": 48000,
+      "likesPerHour": 1600,
+      "region": "海外"
+    }]
+  }'
+```
+
+成功すると `{ "added": 1, "skipped": 0, "skippedItems": [], "errors": [], "posts": [ ... ] }` です。`posts` は今回足したものだけです。全部が重複なら `added` は 0 で HTTP 200 です。直すべき項目があると、足せた分は入り、`errors` に `{ "index", "message" }` が付きます。1件も足せずエラーだけなら HTTP 400 です。合言葉が違う、または `STOCK_INGEST_SECRET` が未設定なら HTTP 401 です。
 
 ## 旅ガイド（X → サイト → 旅行アフィリ）
 

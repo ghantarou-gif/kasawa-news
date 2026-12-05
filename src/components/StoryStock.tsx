@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { AgentStockCard } from "@/components/AgentStockCard";
 import { OverseasBoard } from "@/components/OverseasBoard";
 import { publicHref } from "@/lib/hosting";
 import type { Locale } from "@/lib/locale";
 import {
   ALL_SHELF,
   filterByUse,
+  isAgentLane,
   isSourceLane,
   laneCount,
   postsOnShelf,
@@ -220,26 +222,36 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
           ) : null}
           {visible.length === 0 ? <p className="text-sm text-muted">この棚にはまだありません。</p> : null}
           <div className="mt-3 flex flex-col gap-3">
-            {visible.map((post) => (
-              <article
-                key={post.id}
-                className={`rounded-2xl border border-line bg-card p-5 ${post.copiedAt ? "opacity-70" : ""}`}
-              >
-                <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-accent">
-                  {title}
-                  {post.copiedAt ? (
-                    <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[11px] text-paper">済</span>
-                  ) : null}
-                </p>
-                <pre className="mt-3 whitespace-pre-wrap font-sans text-[16px] leading-7">{post.text}</pre>
-                {post.gloss ? <p className="mt-3 text-sm leading-6 text-muted">{post.gloss}</p> : null}
-                <button className="open-btn mt-4 px-5" type="button" onClick={() => copyPost(post)}>
-                  {copied === post.id ? "コピーしました" : "本文をコピー"}
-                </button>
-              </article>
-            ))}
+            {visible.map((post) =>
+              isAgentLane(lane) ? (
+                <AgentStockCard
+                  key={post.id}
+                  post={post}
+                  title={title}
+                  copied={copied === post.id}
+                  onCopy={() => copyPost(post)}
+                />
+              ) : (
+                <article
+                  key={post.id}
+                  className={`rounded-2xl border border-line bg-card p-5 ${post.copiedAt ? "opacity-70" : ""}`}
+                >
+                  <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-accent">
+                    {title}
+                    {post.copiedAt ? (
+                      <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[11px] text-paper">済</span>
+                    ) : null}
+                  </p>
+                  <pre className="mt-3 whitespace-pre-wrap font-sans text-[16px] leading-7">{post.text}</pre>
+                  {post.gloss ? <p className="mt-3 text-sm leading-6 text-muted">{post.gloss}</p> : null}
+                  <button className="open-btn mt-4 px-5" type="button" onClick={() => copyPost(post)}>
+                    {copied === post.id ? "コピーしました" : "本文をコピー"}
+                  </button>
+                </article>
+              ),
+            )}
           </div>
-          {shelf === ALL_SHELF ? null : (
+          {shelf === ALL_SHELF || isAgentLane(lane) ? null : (
             <form
               className="mt-6"
               onSubmit={(event) => {
