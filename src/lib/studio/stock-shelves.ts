@@ -23,10 +23,10 @@ export const stockShelves = [
     id: "story",
     name: "物語",
     blurb:
-      "愛国保守は22時・18時で1日4本、日米の感動は2時・4時で1日4本、アメリカの戦争は6時・8時で1日4本、海を越えた物は10時に1日2本、一般市民の銃は0時・20時で1日4本、短い実話は12時に1日2本。中身は別の話で、潜水士や沈没のように仕事と日付があるもの。勲章の型は同じ日に重ねない。1本につき2回書く。行を開くと英語、和訳、画像、ポイント。コピーすると済が付く。",
+      "愛国保守は22時・18時で1日4本、日米の感動は2時・4時で1日4本、アメリカの戦争は6時・8時で1日4本、海を越えた物は10時に1日2本、一般市民の銃は0時・20時で1日4本、短い実話は12時に1本を2回出す。未使用は5本まで。5本ある日は足さない。足りない日は1本だけ入る。行を開くと英語、和訳、画像、ポイント。コピーすると済が付く。",
     description: {
-      ja: "愛国保守は22時・18時で1日4本、日米の感動は2時・4時で1日4本、アメリカの戦争は6時・8時で1日4本、海を越えた物は10時に1日2本、一般市民の銃は0時・20時で1日4本。NFLは14時と16時で1日4本。短い実話は12時に1日2本。中身は別の話で、潜水士や沈没のように仕事と日付があるもの。勲章の型は同じ日に重ねない。1本につき2回書く。ほかの棚は自動の時刻に入っていない。",
-      en: "Patriotic conservative stories at 22:00 and 18:00, four a day. Japan–US stories at 02:00 and 04:00, four a day. American wars at 06:00 and 08:00, four a day. Things that crossed the sea at 10:00, two a day. Armed citizens at 00:00 and 20:00, four a day. NFL at 14:00 and 16:00, four a day. Short true stories at 12:00, two different ones a day, a job and a date, like a diver or a sinking. Do not stack medal stories the same day. Write each one twice. Other shelves are off the automatic clock.",
+      ja: "愛国保守は22時・18時で1日4本、日米の感動は2時・4時で1日4本、アメリカの戦争は6時・8時で1日4本、海を越えた物は10時に1日2本、一般市民の銃は0時・20時で1日4本。NFLは14時と16時で1日4本。短い実話は12時に1本を2回出す。未使用は5本まで。5本ある日は足さない。ほかの棚は自動の時刻に入っていない。",
+      en: "Patriotic conservative stories at 22:00 and 18:00, four a day. Japan–US stories at 02:00 and 04:00, four a day. American wars at 06:00 and 08:00, four a day. Things that crossed the sea at 10:00, two a day. Armed citizens at 00:00 and 20:00, four a day. NFL at 14:00 and 16:00, four a day. Short true stories: one story at 12:00, posted twice. Unused stops at five. Other shelves are off the automatic clock.",
     },
   },
   {
@@ -68,10 +68,10 @@ export const stockShelves = [
   {
     id: "short",
     name: "短い実話",
-    blurb: "12時に2本。中身は別の話。潜水士や沈没のように、仕事と日付がある実話。勲章の型は同じ日に重ねない。1本につき2回書く。行を開くと英語、和訳、画像。コピーすると済が付く。",
+    blurb: "12時に1本を2回出す。未使用は5本まで。5本ある日は足さない。足りない日は1本だけ入る。仕事と日付のある実話。同じ話は二度入れない。行を開くと英語、和訳、画像。コピーすると済が付く。",
     description: {
-      ja: "12時に2本。中身は別の話。潜水士や沈没のように、仕事と日付がある実話。勲章の型は同じ日に重ねない。1本につき2回書く。",
-      en: "Two different stories at 12:00. A job and a date, like a diver or a sinking. Do not stack medal stories the same day. Write each one twice.",
+      ja: "12時に1本を2回出す。未使用は5本まで。5本ある日は足さない。足りない日は1本だけ入る。",
+      en: "One story at 12:00, posted twice. Unused stops at five. A full day adds nothing. A short day adds one.",
     },
   },
   {

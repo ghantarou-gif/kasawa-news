@@ -41,10 +41,9 @@ test("production shelf ids stay in the live order", () => {
   assert.equal(isStockPathShelf("hits"), false);
   assert.equal(storyGenres.find((genre) => genre.id === "citizen")?.blurb.includes("Carbon 高"), true);
   const short = stockShelves.find((shelf) => shelf.id === "short");
-  assert.match(short?.blurb ?? "", /12時に2本/);
-  assert.match(short?.blurb ?? "", /中身は別の話/);
-  assert.match(short?.blurb ?? "", /勲章の型は同じ日に重ねない/);
-  assert.match(short?.blurb ?? "", /1本につき2回書く/);
+  assert.match(short?.blurb ?? "", /12時に1本を2回出す/);
+  assert.match(short?.blurb ?? "", /未使用は5本まで/);
+  assert.match(short?.blurb ?? "", /5本ある日は足さない/);
   assert.equal(short?.description.ja.includes("入っていません"), false);
 });
 
