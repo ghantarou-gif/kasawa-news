@@ -40,6 +40,10 @@ test("production shelf ids stay in the live order", () => {
   assert.equal(isStockPathShelf("patriot"), false);
   assert.equal(isStockPathShelf("hits"), false);
   assert.equal(storyGenres.find((genre) => genre.id === "citizen")?.blurb.includes("Carbon 高"), true);
+  const short = stockShelves.find((shelf) => shelf.id === "short");
+  assert.match(short?.blurb ?? "", /12時に2本/);
+  assert.match(short?.blurb ?? "", /1本につき2回書く/);
+  assert.equal(short?.description.ja.includes("入っていません"), false);
 });
 
 test("shelf query keeps ask drafts off the story page", () => {
