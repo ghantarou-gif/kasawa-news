@@ -18,8 +18,8 @@ test("the first short card is the only one added on an empty day", () => {
 });
 
 test("the queue holds at least eight stories and a full shelf stops", () => {
-  assert.ok(SHORT_QUEUE.length >= 8);
-  assert.equal(SHORT_BUFFER, 8);
+  assert.ok(SHORT_QUEUE.length >= 16);
+  assert.equal(SHORT_BUFFER, 16);
   for (const card of SHORT_QUEUE) {
     const post = cardToPost(card, noon);
     assert.match(post.text, /Different eyes/);
