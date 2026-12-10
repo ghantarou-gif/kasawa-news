@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SHORT_BUFFER, SHORT_QUEUE, jstDay, nextShortCard, shortTopUpCount } from "./short-stock.ts";
+import { SHORT_BUFFER, SHORT_QUEUE, cardToPost, jstDay, nextShortCard, shortTopUpCount } from "./short-stock.ts";
 
 const noon = new Date("2026-12-09T03:00:00.000Z");
 
@@ -17,7 +17,14 @@ test("the first short card is the only one added on an empty day", () => {
   assert.equal(jstDay(noon), "2026-12-09");
 });
 
-test("five unused short stories stop the top-up", () => {
+test("the queue holds at least eight stories and a full shelf stops", () => {
+  assert.ok(SHORT_QUEUE.length >= 8);
+  assert.equal(SHORT_BUFFER, 8);
+  for (const card of SHORT_QUEUE) {
+    const post = cardToPost(card, noon);
+    assert.match(post.text, /Different eyes/);
+    assert.match(post.text, new RegExp(card.second.split("\n")[0].slice(0, 24).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
   const posts = SHORT_QUEUE.map((card, index) => ({
     id: card.id,
     shelf: "short",
