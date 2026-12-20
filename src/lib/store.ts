@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { ARCHIVE_KEEP_MS, isPaywalledUrl } from "./config";
+import { isYahooTopPick } from "./day-cap";
 import { feeds } from "./feeds";
 import { articleAgeMs } from "./time";
 import type { Article } from "./types";
@@ -64,6 +65,18 @@ function union<T>(left: T[], right: T[]): T[] {
   return [...new Set([...left, ...right])];
 }
 
+function keepYahooPicksSource(previous: Article, incoming: Article): string {
+  if (
+    previous.sourceId === "yahoo-picks" ||
+    incoming.sourceId === "yahoo-picks" ||
+    previous.id.startsWith("yahoo-picks:") ||
+    incoming.id.startsWith("yahoo-picks:")
+  ) {
+    return "yahoo-picks";
+  }
+  return incoming.sourceId;
+}
+
 function longerText(next?: string, previous?: string): string {
   const incoming = next?.trim() ?? "";
   const stored = previous?.trim() ?? "";
@@ -93,10 +106,11 @@ export async function mergeArticles(incoming: Article[]): Promise<Article[]> {
         bodyComplete: Boolean(previous.bodyComplete || article.bodyComplete),
         publishedAt: article.publishedAt ?? previous.publishedAt,
         source: article.source,
-        sourceId: article.sourceId,
+        sourceId: keepYahooPicksSource(previous, article),
         image: article.image || previous.image,
         desks: union(previous.desks, article.desks),
         locales: union(previous.locales, article.locales),
+        rank: article.sourceId === "yahoo-picks" ? article.rank : (previous.rank ?? article.rank),
       });
     }
 
@@ -107,6 +121,16 @@ export async function mergeArticles(incoming: Article[]): Promise<Article[]> {
         !isPaywalledUrl(article.url) &&
         articleAgeMs(article) <= ARCHIVE_KEEP_MS,
     );
+    const currentPickUrls = new Set(
+      incoming.filter((article) => article.sourceId === "yahoo-picks").map((article) => article.url),
+    );
+    if (currentPickUrls.size > 0) {
+      for (const article of kept) {
+        if (isYahooTopPick(article) && !currentPickUrls.has(article.url)) {
+          delete article.rank;
+        }
+      }
+    }
     await writeAll(kept);
     return kept;
   });
