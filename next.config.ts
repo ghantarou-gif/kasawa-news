@@ -24,11 +24,6 @@ const nextConfig: NextConfig = {
           return [
             { source: "/search", destination: "/search.html", permanent: false },
             {
-              source: "/:locale(ja|en)/search",
-              destination: "/search.html",
-              permanent: false,
-            },
-            {
               source: "/:locale(ja|en)/search.html",
               destination: "/search.html",
               permanent: false,
