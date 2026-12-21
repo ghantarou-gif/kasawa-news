@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { normalizeStockPost } from "./stock-post.ts";
+import { normalizeStockPost, postTrendReason } from "./stock-post.ts";
 import {
   groupTrendPosts,
   isTrendPost,
@@ -32,6 +32,23 @@ test("normalize keeps schedule fields from bot payloads", () => {
   assert.equal(row.postOrder, 1);
   assert.equal(row.isTrend, true);
   assert.equal(row.isTrendSchedule, true);
+});
+
+test("trend reason prefers trendReason and falls back to older aliases", () => {
+  assert.equal(
+    postTrendReason(
+      post({
+        id: "reason",
+        trendReason: "RT批評41% vs 観客83%の評価割れ＋課金ポストクレジット炎上で米国月曜朝に議論が最も回るため",
+        selectionReason: "old",
+        whySelected: "older",
+      }),
+    ),
+    "RT批評41% vs 観客83%の評価割れ＋課金ポストクレジット炎上で米国月曜朝に議論が最も回るため",
+  );
+  assert.equal(postTrendReason(post({ id: "alias", selectionReason: "選定の互換" })), "選定の互換");
+  assert.equal(postTrendReason(post({ id: "why", whySelected: "why alias" })), "why alias");
+  assert.equal(postTrendReason(post({ id: "none" })), "");
 });
 
 test("trend shelf prefers isTrend and still falls back to schedule fields", () => {

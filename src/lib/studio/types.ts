@@ -86,6 +86,12 @@ export type StockPost = {
   scheduledTime?: string | null;
   /** Posting order inside the schedule, such as `1` for `#01`. */
   postOrder?: number | null;
+  /** Why this trend was selected for the schedule. */
+  trendReason?: string | null;
+  /** Older alias for `trendReason`. */
+  selectionReason?: string | null;
+  /** Older alias for `trendReason`. */
+  whySelected?: string | null;
   quoteUrl?: string | null;
   geminiUrl?: string | null;
   bot?: string | null;

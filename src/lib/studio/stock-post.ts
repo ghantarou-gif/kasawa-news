@@ -151,7 +151,19 @@ export function normalizeStockPost(value: unknown): StockPost | null {
     scheduledDate: optString(row.scheduledDate),
     scheduledTime: optString(row.scheduledTime),
     postOrder: asPostOrder(row.postOrder),
+    trendReason: optString(row.trendReason),
+    selectionReason: optString(row.selectionReason),
+    whySelected: optString(row.whySelected),
   };
+}
+
+export function postTrendReason(
+  post: Pick<StockPost, "trendReason" | "selectionReason" | "whySelected">,
+): string {
+  for (const value of [post.trendReason, post.selectionReason, post.whySelected]) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return "";
 }
 
 function asPostOrder(value: unknown): number | null {

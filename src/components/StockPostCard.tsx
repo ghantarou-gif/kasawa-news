@@ -1,7 +1,16 @@
 "use client";
 
 import { UNCATEGORIZED } from "@/lib/studio/stock-categories";
-import { imageSrc, postCategory, postCopied, postImages, postPoints, postText, quoteHref } from "@/lib/studio/stock-post";
+import {
+  imageSrc,
+  postCategory,
+  postCopied,
+  postImages,
+  postPoints,
+  postText,
+  postTrendReason,
+  quoteHref,
+} from "@/lib/studio/stock-post";
 import { isTrendPost, parseTrendSchedule, TREND_MOVE_VALUE } from "@/lib/studio/stock-trend";
 import type { StockPost } from "@/lib/studio/types";
 
@@ -33,6 +42,7 @@ export function StockPostCard({
   const done = postCopied(post);
   const onTrend = trendShelf || isTrendPost(post);
   const schedule = onTrend ? parseTrendSchedule(post) : null;
+  const trendReason = onTrend ? postTrendReason(post) : "";
 
   return (
     <article className={`rounded-2xl border border-line bg-card p-5 ${done ? "opacity-70" : ""}`}>
@@ -49,6 +59,12 @@ export function StockPostCard({
               {schedule.timeLabel}
             </span>
           ) : null}
+        </div>
+      ) : null}
+      {trendReason ? (
+        <div className="mb-3 rounded-2xl border border-[#f0c36a] bg-[#fff6dc] px-4 py-3">
+          <p className="font-sans text-[12px] font-bold tracking-[0.14em] text-[#8a5a00]">選定理由</p>
+          <p className="mt-1 text-[15px] leading-7 text-ink">{trendReason}</p>
         </div>
       ) : null}
       <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-accent">
