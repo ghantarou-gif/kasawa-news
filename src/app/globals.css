@@ -848,6 +848,17 @@ button.chip {
   color: #fff;
 }
 
+.story-chip-trend {
+  background: #f15a24;
+  color: #fff;
+  font-weight: 700;
+}
+
+.story-chip-trend.story-chip-on {
+  background: #fff;
+  color: #1c1612;
+}
+
 .story-count {
   font-variant-numeric: tabular-nums;
   opacity: 0.8;
@@ -864,6 +875,28 @@ button.chip {
 
 .story-title span {
   color: #f15a24;
+}
+
+.story-folders {
+  margin-top: 1.1rem;
+}
+
+.story-group {
+  margin-top: 0.95rem;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #d9c7b6;
+}
+
+.story-legacy {
+  margin-top: 1.1rem;
+  text-align: center;
+}
+
+.story-legacy summary {
+  cursor: pointer;
+  color: #d9c7b6;
+  font-size: 13px;
 }
 
 .story-note {

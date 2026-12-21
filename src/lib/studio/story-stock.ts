@@ -1,3 +1,4 @@
+import { postCopied } from "./stock-post";
 import type { StockPost } from "./types";
 
 export const ARCHIVE_SHELF = "archive";
@@ -79,8 +80,8 @@ export function laneCount(posts: StockPost[], laneId: StoryLaneId): number {
 export type StockUse = "unused" | "done" | "all";
 
 export function filterByUse(posts: StockPost[], use: StockUse): StockPost[] {
-  if (use === "unused") return posts.filter((post) => !post.copiedAt);
-  if (use === "done") return posts.filter((post) => Boolean(post.copiedAt));
+  if (use === "unused") return posts.filter((post) => !postCopied(post));
+  if (use === "done") return posts.filter((post) => postCopied(post));
   return posts;
 }
 

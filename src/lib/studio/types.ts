@@ -53,14 +53,53 @@ export type HeadlineOption = {
 
 export type StockRegion = "海外" | "日本";
 
+export type StockImage = {
+  url?: string;
+  src?: string;
+  alt?: string;
+  credit?: string;
+  sourceUrl?: string;
+};
+
 export type StockPost = {
   id: string;
   text: string;
+  /** Older posts-v2 rows may store the English copy only here. */
+  body?: string;
   gloss: string;
   templateId: string;
   templateName: string;
+  title?: string;
+  category?: string;
   createdAt: string;
   copiedAt: string | null;
+  status?: string;
+  /** Standard trend-shelf flag from the production controller. */
+  isTrend?: boolean;
+  /** Older alias kept so previously saved trend moves still load. */
+  isTrendSchedule?: boolean;
+  /** ISO 8601 schedule instant, such as `2026-12-21T20:00:00+09:00`. */
+  scheduledAt?: string | null;
+  /** Calendar day, such as `2026-12-21` or `12/21`. */
+  scheduledDate?: string | null;
+  /** Clock time, such as `20:00 JST`. */
+  scheduledTime?: string | null;
+  /** Posting order inside the schedule, such as `1` for `#01`. */
+  postOrder?: number | null;
+  /** Why this trend was selected for the schedule. */
+  trendReason?: string | null;
+  /** Older alias for `trendReason`. */
+  selectionReason?: string | null;
+  /** Older alias for `trendReason`. */
+  whySelected?: string | null;
+  /** US keyword this trend post is aiming at. */
+  trendKeyword?: string | null;
+  quoteUrl?: string | null;
+  geminiUrl?: string | null;
+  bot?: string | null;
+  source?: string | null;
+  points?: string[] | string;
+  images?: StockImage[];
   /** Story-stock lane, such as `story` or `nfl`. Missing posts sit in the story archive. */
   lane?: string | null;
   /** Shelf inside the lane, such as `patriot`. `archive` is the past shelf. */
