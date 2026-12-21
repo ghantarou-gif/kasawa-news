@@ -154,11 +154,11 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
     const leavingTrend = isTrendPost(post) && nextCategory !== TREND_MOVE_VALUE;
     const body =
       nextCategory === TREND_MOVE_VALUE
-        ? { shelf: "trend", isTrendSchedule: true }
+        ? { shelf: "trend", isTrend: true }
         : {
             category: nextCategory,
             ...(leavingTrend
-              ? { isTrendSchedule: false, shelf: post.shelf === "trend" ? null : post.shelf }
+              ? { isTrend: false, isTrendSchedule: false, shelf: post.shelf === "trend" ? null : post.shelf }
               : {}),
           };
     const response = await fetch(stockEndpoint(`/${post.id}`), {

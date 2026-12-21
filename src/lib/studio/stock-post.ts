@@ -145,6 +145,7 @@ export function normalizeStockPost(value: unknown): StockPost | null {
     images: asImages(row.images),
     lane: typeof row.lane === "string" ? row.lane : null,
     shelf: typeof row.shelf === "string" ? row.shelf : null,
+    isTrend: typeof row.isTrend === "boolean" ? row.isTrend : undefined,
     isTrendSchedule: typeof row.isTrendSchedule === "boolean" ? row.isTrendSchedule : undefined,
     scheduledAt: optString(row.scheduledAt),
     scheduledDate: optString(row.scheduledDate),

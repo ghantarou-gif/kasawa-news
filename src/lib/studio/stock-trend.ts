@@ -30,6 +30,8 @@ function hasScheduleField(post: StockPost): boolean {
 }
 
 export function isTrendPost(post: StockPost): boolean {
+  if (post.isTrend === true) return true;
+  if (post.isTrend === false) return false;
   if (post.isTrendSchedule === false) return false;
   if (post.shelf === TREND_SHELF || post.isTrendSchedule === true) return true;
   if (hasScheduleField(post)) return true;

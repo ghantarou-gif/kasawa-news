@@ -74,7 +74,9 @@ export type StockPost = {
   createdAt: string;
   copiedAt: string | null;
   status?: string;
-  /** Trend / schedule shelf. `trend` keeps the post on the dedicated shelf. */
+  /** Standard trend-shelf flag from the production controller. */
+  isTrend?: boolean;
+  /** Older alias kept so previously saved trend moves still load. */
   isTrendSchedule?: boolean;
   /** ISO 8601 schedule instant, such as `2026-12-21T20:00:00+09:00`. */
   scheduledAt?: string | null;

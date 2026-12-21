@@ -190,7 +190,7 @@ export async function setStockCategory(id: string, category: string): Promise<St
 
 export async function updateStockPost(
   id: string,
-  patch: { category?: string; shelf?: string | null; isTrendSchedule?: boolean },
+  patch: { category?: string; shelf?: string | null; isTrend?: boolean; isTrendSchedule?: boolean },
 ): Promise<StockPost | null> {
   const posts = await readAll();
   const index = posts.findIndex((post) => post.id === id);
@@ -199,6 +199,7 @@ export async function updateStockPost(
   const next: StockPost = { ...current };
   if (typeof patch.category === "string") next.category = patch.category.trim() || undefined;
   if (patch.shelf !== undefined) next.shelf = patch.shelf;
+  if (typeof patch.isTrend === "boolean") next.isTrend = patch.isTrend;
   if (typeof patch.isTrendSchedule === "boolean") next.isTrendSchedule = patch.isTrendSchedule;
   posts[index] = next;
   await writeAll(posts);

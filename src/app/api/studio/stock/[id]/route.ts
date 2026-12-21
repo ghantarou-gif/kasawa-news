@@ -15,13 +15,20 @@ export async function PATCH(
   const body = (await request.json().catch(() => null)) as {
     category?: unknown;
     shelf?: unknown;
+    isTrend?: unknown;
     isTrendSchedule?: unknown;
   } | null;
-  const patch: { category?: string; shelf?: string | null; isTrendSchedule?: boolean } = {};
+  const patch: { category?: string; shelf?: string | null; isTrend?: boolean; isTrendSchedule?: boolean } = {};
   if (typeof body?.category === "string") patch.category = body.category;
   if (body?.shelf === null || typeof body?.shelf === "string") patch.shelf = body.shelf;
+  if (typeof body?.isTrend === "boolean") patch.isTrend = body.isTrend;
   if (typeof body?.isTrendSchedule === "boolean") patch.isTrendSchedule = body.isTrendSchedule;
-  if (patch.category === undefined && patch.shelf === undefined && patch.isTrendSchedule === undefined) {
+  if (
+    patch.category === undefined &&
+    patch.shelf === undefined &&
+    patch.isTrend === undefined &&
+    patch.isTrendSchedule === undefined
+  ) {
     return NextResponse.json({ error: "カテゴリか棚を指定してください。" }, { status: 400 });
   }
   try {

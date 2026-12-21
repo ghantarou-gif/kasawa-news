@@ -23,16 +23,20 @@ test("normalize keeps schedule fields from bot payloads", () => {
     scheduledDate: "2026-12-21",
     scheduledTime: "20:00 JST",
     postOrder: 1,
+    isTrend: true,
     isTrendSchedule: true,
   });
   assert.equal(row.scheduledAt, "2026-12-21T20:00:00+09:00");
   assert.equal(row.scheduledDate, "2026-12-21");
   assert.equal(row.scheduledTime, "20:00 JST");
   assert.equal(row.postOrder, 1);
+  assert.equal(row.isTrend, true);
   assert.equal(row.isTrendSchedule, true);
 });
 
-test("trend shelf catches explicit flags and schedule categories", () => {
+test("trend shelf prefers isTrend and still falls back to schedule fields", () => {
+  assert.equal(isTrendPost(post({ id: "flag", isTrend: true, category: "日本の食ストーリー" })), true);
+  assert.equal(isTrendPost(post({ id: "off", isTrend: false, category: "トレンド投稿", scheduledTime: "20:00 JST" })), false);
   assert.equal(isTrendPost(post({ id: "a", shelf: "trend" })), true);
   assert.equal(isTrendPost(post({ id: "b", isTrendSchedule: true })), true);
   assert.equal(isTrendPost(post({ id: "c", scheduledTime: "20:00 JST" })), true);
