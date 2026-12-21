@@ -180,7 +180,7 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
       <section className="story-stock">
         <p className="story-kicker">Story stock</p>
         <div className="story-folders">
-          <div className="story-row" role="tablist" aria-label="トレンド投稿棚">
+          <div className="story-row" role="tablist" aria-label="推奨">
             <button
               type="button"
               role="tab"
@@ -196,7 +196,7 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
                 router.replace(`/${locale}/members/x/stock`, { scroll: false });
               }}
             >
-              🔥 トレンド投稿棚 <span className="story-count">{trendShelfPosts.length}</span>
+              推奨 <span className="story-count">{trendShelfPosts.length}</span>
             </button>
           </div>
           <div className="story-row" role="tablist" aria-label="カテゴリ">
@@ -293,16 +293,20 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
           ) : null}
         </div>
         <h2 className="story-title">
-          投稿在庫の
-          <span>
-            {trendOpen
-              ? "トレンド投稿棚"
-              : source || isAgentLane(lane) || legacyOpen
-                ? title
-                : category === ALL_CATEGORY
-                  ? "すべて"
-                  : category}
-          </span>
+          {trendOpen ? (
+            <span>推奨スケジュール</span>
+          ) : (
+            <>
+              投稿在庫の
+              <span>
+                {source || isAgentLane(lane) || legacyOpen
+                  ? title
+                  : category === ALL_CATEGORY
+                    ? "すべて"
+                    : category}
+              </span>
+            </>
+          )}
         </h2>
         <p className="story-note">
           {trendOpen
@@ -415,12 +419,12 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
             <p className="text-sm text-muted">
               {use === "unused"
                 ? trendOpen
-                  ? "トレンド投稿棚の未使用はありません。"
+                  ? "推奨の未使用はありません。"
                   : category === ALL_CATEGORY
                     ? "未使用の投稿はありません。"
                     : "このカテゴリの未使用はありません。"
                 : trendOpen
-                  ? "トレンド投稿棚にはまだありません。"
+                  ? "推奨にはまだありません。"
                   : category === ALL_CATEGORY
                     ? "この棚にはまだありません。"
                     : "このカテゴリにはまだありません。"}

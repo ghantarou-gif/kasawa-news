@@ -137,12 +137,12 @@ export function StockPostCard({
         ) : null}
         {onMoveTrend && !onTrend ? (
           <button className="open-btn px-5" type="button" onClick={onMoveTrend}>
-            トレンド投稿棚へ
+            推奨へ
           </button>
         ) : null}
         {onLeaveTrend && onTrend ? (
           <button className="open-btn px-5" type="button" onClick={onLeaveTrend}>
-            トレンド棚から外す
+            推奨から外す
           </button>
         ) : null}
       </div>
@@ -162,7 +162,7 @@ export function StockPostCard({
           }}
         >
           <option value="">選ぶ</option>
-          <option value={TREND_MOVE_VALUE}>🔥 トレンド投稿棚</option>
+          <option value={TREND_MOVE_VALUE}>推奨</option>
           {categories.map((item) => (
             <option key={item} value={item}>
               {item}
