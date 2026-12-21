@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { memberRequestOpen } from "@/lib/studio/access";
-import { setStockCategory } from "@/lib/studio/stock";
+import { updateStockPost } from "@/lib/studio/stock";
 
 export const dynamic = "force-dynamic";
 
@@ -12,12 +12,20 @@ export async function PATCH(
     return NextResponse.json({ error: "Locked." }, { status: 401 });
   }
   const { id } = await context.params;
-  const body = (await request.json().catch(() => null)) as { category?: unknown } | null;
-  if (typeof body?.category !== "string") {
-    return NextResponse.json({ error: "カテゴリを指定してください。" }, { status: 400 });
+  const body = (await request.json().catch(() => null)) as {
+    category?: unknown;
+    shelf?: unknown;
+    isTrendSchedule?: unknown;
+  } | null;
+  const patch: { category?: string; shelf?: string | null; isTrendSchedule?: boolean } = {};
+  if (typeof body?.category === "string") patch.category = body.category;
+  if (body?.shelf === null || typeof body?.shelf === "string") patch.shelf = body.shelf;
+  if (typeof body?.isTrendSchedule === "boolean") patch.isTrendSchedule = body.isTrendSchedule;
+  if (patch.category === undefined && patch.shelf === undefined && patch.isTrendSchedule === undefined) {
+    return NextResponse.json({ error: "カテゴリか棚を指定してください。" }, { status: 400 });
   }
   try {
-    const post = await setStockCategory(id, body.category);
+    const post = await updateStockPost(id, patch);
     if (!post) return NextResponse.json({ error: "Not found." }, { status: 404 });
     return NextResponse.json({ post });
   } catch (error) {

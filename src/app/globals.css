@@ -848,6 +848,17 @@ button.chip {
   color: #fff;
 }
 
+.story-chip-trend {
+  background: #f15a24;
+  color: #fff;
+  font-weight: 700;
+}
+
+.story-chip-trend.story-chip-on {
+  background: #fff;
+  color: #1c1612;
+}
+
 .story-count {
   font-variant-numeric: tabular-nums;
   opacity: 0.8;

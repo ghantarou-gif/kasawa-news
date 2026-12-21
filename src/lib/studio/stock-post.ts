@@ -145,7 +145,18 @@ export function normalizeStockPost(value: unknown): StockPost | null {
     images: asImages(row.images),
     lane: typeof row.lane === "string" ? row.lane : null,
     shelf: typeof row.shelf === "string" ? row.shelf : null,
+    isTrendSchedule: typeof row.isTrendSchedule === "boolean" ? row.isTrendSchedule : undefined,
+    scheduledAt: optString(row.scheduledAt),
+    scheduledDate: optString(row.scheduledDate),
+    scheduledTime: optString(row.scheduledTime),
+    postOrder: asPostOrder(row.postOrder),
   };
+}
+
+function asPostOrder(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) return Math.trunc(value);
+  if (typeof value === "string" && /^\d+$/.test(value.trim())) return Number(value.trim());
+  return null;
 }
 
 export function normalizeStockPosts(value: unknown): StockPost[] {

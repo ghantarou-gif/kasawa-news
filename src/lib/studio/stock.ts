@@ -185,11 +185,22 @@ export async function markStockCopied(id: string): Promise<StockPost | null> {
 }
 
 export async function setStockCategory(id: string, category: string): Promise<StockPost | null> {
-  const next = category.trim();
+  return updateStockPost(id, { category });
+}
+
+export async function updateStockPost(
+  id: string,
+  patch: { category?: string; shelf?: string | null; isTrendSchedule?: boolean },
+): Promise<StockPost | null> {
   const posts = await readAll();
   const index = posts.findIndex((post) => post.id === id);
   if (index < 0) return null;
-  posts[index] = { ...posts[index], category: next || undefined };
+  const current = posts[index];
+  const next: StockPost = { ...current };
+  if (typeof patch.category === "string") next.category = patch.category.trim() || undefined;
+  if (patch.shelf !== undefined) next.shelf = patch.shelf;
+  if (typeof patch.isTrendSchedule === "boolean") next.isTrendSchedule = patch.isTrendSchedule;
+  posts[index] = next;
   await writeAll(posts);
   return posts[index];
 }

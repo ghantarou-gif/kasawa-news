@@ -44,6 +44,7 @@ export function categoryFolders(posts: StockPost[]): CategoryFolder[] {
 
   for (const post of posts) {
     const label = postCategory(post);
+    if (label.includes("投稿スケジュール")) continue;
     const current = counts.get(label) ?? { count: 0, unused: 0 };
     current.count += 1;
     if (!postCopied(post)) current.unused += 1;

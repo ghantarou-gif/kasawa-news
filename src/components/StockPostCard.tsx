@@ -2,20 +2,27 @@
 
 import { UNCATEGORIZED } from "@/lib/studio/stock-categories";
 import { imageSrc, postCategory, postCopied, postImages, postPoints, postText, quoteHref } from "@/lib/studio/stock-post";
+import { isTrendPost, parseTrendSchedule, TREND_MOVE_VALUE } from "@/lib/studio/stock-trend";
 import type { StockPost } from "@/lib/studio/types";
 
 export function StockPostCard({
   post,
   copied,
   categories,
+  trendShelf = false,
   onCopy,
   onMove,
+  onMoveTrend,
+  onLeaveTrend,
 }: {
   post: StockPost;
   copied: boolean;
   categories: string[];
+  trendShelf?: boolean;
   onCopy: () => void;
   onMove: (category: string) => void;
+  onMoveTrend?: () => void;
+  onLeaveTrend?: () => void;
 }) {
   const text = postText(post);
   const explicitTitle = typeof post.title === "string" ? post.title.trim() : "";
@@ -24,9 +31,26 @@ export function StockPostCard({
   const points = postPoints(post);
   const quote = quoteHref(post);
   const done = postCopied(post);
+  const onTrend = trendShelf || isTrendPost(post);
+  const schedule = onTrend ? parseTrendSchedule(post) : null;
 
   return (
     <article className={`rounded-2xl border border-line bg-card p-5 ${done ? "opacity-70" : ""}`}>
+      {schedule ? (
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          {schedule.orderLabel ? (
+            <span className="rounded-xl bg-ink px-3 py-1.5 text-[18px] font-black tracking-wide text-paper">
+              {schedule.orderLabel}
+            </span>
+          ) : null}
+          <span className="rounded-xl bg-accent px-3 py-1.5 text-[18px] font-black text-white">{schedule.dateLabel}</span>
+          {schedule.timeLabel ? (
+            <span className="rounded-xl border border-ink px-3 py-1.5 text-[18px] font-black text-ink">
+              {schedule.timeLabel}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-accent">
         {category}
         {done ? <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[11px] text-paper">済</span> : null}
@@ -85,18 +109,34 @@ export function StockPostCard({
             引用元Xポストを開く
           </a>
         ) : null}
+        {onMoveTrend && !onTrend ? (
+          <button className="open-btn px-5" type="button" onClick={onMoveTrend}>
+            トレンド投稿棚へ
+          </button>
+        ) : null}
+        {onLeaveTrend && onTrend ? (
+          <button className="open-btn px-5" type="button" onClick={onLeaveTrend}>
+            トレンド棚から外す
+          </button>
+        ) : null}
       </div>
       <label className="mt-4 flex flex-col gap-2 text-sm text-muted sm:flex-row sm:items-center">
         <span>カテゴリを移す</span>
         <select
           className="min-h-11 rounded-full border border-line bg-card px-3 text-[14px] text-ink"
-          value={post.category?.trim() || UNCATEGORIZED}
+          value={onTrend ? TREND_MOVE_VALUE : post.category?.trim() || UNCATEGORIZED}
           onChange={(event) => {
             const next = event.target.value;
-            if (next) onMove(next === UNCATEGORIZED ? "" : next);
+            if (!next) return;
+            if (next === TREND_MOVE_VALUE) {
+              onMoveTrend?.();
+              return;
+            }
+            onMove(next === UNCATEGORIZED ? "" : next);
           }}
         >
           <option value="">選ぶ</option>
+          <option value={TREND_MOVE_VALUE}>🔥 トレンド投稿棚</option>
           {categories.map((item) => (
             <option key={item} value={item}>
               {item}

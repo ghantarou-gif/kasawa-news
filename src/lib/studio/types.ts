@@ -74,6 +74,16 @@ export type StockPost = {
   createdAt: string;
   copiedAt: string | null;
   status?: string;
+  /** Trend / schedule shelf. `trend` keeps the post on the dedicated shelf. */
+  isTrendSchedule?: boolean;
+  /** ISO 8601 schedule instant, such as `2026-12-21T20:00:00+09:00`. */
+  scheduledAt?: string | null;
+  /** Calendar day, such as `2026-12-21` or `12/21`. */
+  scheduledDate?: string | null;
+  /** Clock time, such as `20:00 JST`. */
+  scheduledTime?: string | null;
+  /** Posting order inside the schedule, such as `1` for `#01`. */
+  postOrder?: number | null;
   quoteUrl?: string | null;
   geminiUrl?: string | null;
   bot?: string | null;

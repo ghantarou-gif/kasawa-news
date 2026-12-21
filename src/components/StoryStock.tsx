@@ -14,6 +14,7 @@ import {
   postsInCategory,
 } from "@/lib/studio/stock-categories";
 import { postCopied, postText } from "@/lib/studio/stock-post";
+import { groupTrendPosts, isTrendPost, TREND_MOVE_VALUE, trendPosts } from "@/lib/studio/stock-trend";
 import {
   ALL_SHELF,
   filterByUse,
@@ -50,6 +51,7 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
   const [copied, setCopied] = useState("");
   const [category, setCategory] = useState(ALL_CATEGORY);
   const [legacyOpen, setLegacyOpen] = useState(false);
+  const [trendOpen, setTrendOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -78,6 +80,7 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
     setLane(nextLane);
     setShelf(nextShelf);
     setCategory(ALL_CATEGORY);
+    setTrendOpen(false);
     setUse("unused");
     setError("");
     const genre = nextShelf === ALL_SHELF ? nextLane : nextShelf;
@@ -90,12 +93,15 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
   const source = isSourceLane(lane);
   const folders = useMemo(() => categoryFolders(posts), [posts]);
   const categoryChoices = useMemo(() => knownCategoryChoices(posts), [posts]);
+  const trendShelfPosts = useMemo(() => trendPosts(posts), [posts]);
   const onShelf = useMemo(() => {
+    if (trendOpen) return trendShelfPosts;
     if (category !== ALL_CATEGORY) return postsInCategory(posts, category);
     if (legacyOpen || isAgentLane(lane)) return postsOnShelf(posts, lane, shelf);
     return posts;
-  }, [posts, lane, shelf, category, legacyOpen]);
+  }, [posts, lane, shelf, category, legacyOpen, trendOpen, trendShelfPosts]);
   const visible = useMemo(() => filterByUse(onShelf, use), [onShelf, use]);
+  const trendGroups = useMemo(() => (trendOpen ? groupTrendPosts(visible) : []), [trendOpen, visible]);
   const unusedCount = onShelf.filter((post) => !postCopied(post)).length;
   const doneCount = onShelf.length - unusedCount;
   const storyFolders = folders.filter((folder) => folder.group === "story");
@@ -145,10 +151,20 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
 
   async function movePost(post: StockPost, nextCategory: string) {
     setError("");
+    const leavingTrend = isTrendPost(post) && nextCategory !== TREND_MOVE_VALUE;
+    const body =
+      nextCategory === TREND_MOVE_VALUE
+        ? { shelf: "trend", isTrendSchedule: true }
+        : {
+            category: nextCategory,
+            ...(leavingTrend
+              ? { isTrendSchedule: false, shelf: post.shelf === "trend" ? null : post.shelf }
+              : {}),
+          };
     const response = await fetch(stockEndpoint(`/${post.id}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ category: nextCategory }),
+      body: JSON.stringify(body),
     });
     const payload = (await response.json()) as { post?: StockPost; error?: string };
     if (!response.ok || !payload.post) {
@@ -164,18 +180,38 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
       <section className="story-stock">
         <p className="story-kicker">Story stock</p>
         <div className="story-folders">
+          <div className="story-row" role="tablist" aria-label="トレンド投稿棚">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={trendOpen}
+              className={trendOpen ? "story-chip story-chip-trend story-chip-on" : "story-chip story-chip-trend"}
+              onClick={() => {
+                setTrendOpen(true);
+                setCategory(ALL_CATEGORY);
+                setLane("story");
+                setShelf("patriot");
+                setLegacyOpen(false);
+                setUse("unused");
+                router.replace(`/${locale}/members/x/stock`, { scroll: false });
+              }}
+            >
+              🔥 トレンド投稿棚 <span className="story-count">{trendShelfPosts.length}</span>
+            </button>
+          </div>
           <div className="story-row" role="tablist" aria-label="カテゴリ">
             <button
               type="button"
               role="tab"
-              aria-selected={category === ALL_CATEGORY && !source && !isAgentLane(lane)}
+              aria-selected={category === ALL_CATEGORY && !trendOpen && !source && !isAgentLane(lane)}
               className={
-                category === ALL_CATEGORY && !source && !isAgentLane(lane)
+                category === ALL_CATEGORY && !trendOpen && !source && !isAgentLane(lane)
                   ? "story-chip story-chip-on"
                   : "story-chip"
               }
                 onClick={() => {
                   setCategory(ALL_CATEGORY);
+                  setTrendOpen(false);
                   setLane("story");
                   setShelf("patriot");
                   setLegacyOpen(false);
@@ -192,10 +228,11 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
                 key={folder.id}
                 type="button"
                 role="tab"
-                aria-selected={category === folder.id}
-                className={category === folder.id ? "story-chip story-chip-hot" : "story-chip"}
+                aria-selected={!trendOpen && category === folder.id}
+                className={!trendOpen && category === folder.id ? "story-chip story-chip-hot" : "story-chip"}
                 onClick={() => {
                   setCategory(folder.id);
+                  setTrendOpen(false);
                   setLane("story");
                   setShelf("patriot");
                   setLegacyOpen(false);
@@ -213,10 +250,11 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
                 key={folder.id}
                 type="button"
                 role="tab"
-                aria-selected={category === folder.id}
-                className={category === folder.id ? "story-chip story-chip-hot" : "story-chip"}
+                aria-selected={!trendOpen && category === folder.id}
+                className={!trendOpen && category === folder.id ? "story-chip story-chip-hot" : "story-chip"}
                 onClick={() => {
                   setCategory(folder.id);
+                  setTrendOpen(false);
                   setLane("story");
                   setShelf("patriot");
                   setLegacyOpen(false);
@@ -236,10 +274,11 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
                     key={folder.id}
                     type="button"
                     role="tab"
-                    aria-selected={category === folder.id}
-                    className={category === folder.id ? "story-chip story-chip-hot" : "story-chip"}
+                    aria-selected={!trendOpen && category === folder.id}
+                    className={!trendOpen && category === folder.id ? "story-chip story-chip-hot" : "story-chip"}
                     onClick={() => {
                       setCategory(folder.id);
+                      setTrendOpen(false);
                       setLane("story");
                       setShelf("patriot");
                       setLegacyOpen(false);
@@ -256,19 +295,23 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
         <h2 className="story-title">
           投稿在庫の
           <span>
-            {source || isAgentLane(lane) || legacyOpen
-              ? title
-              : category === ALL_CATEGORY
-                ? "すべて"
-                : category}
+            {trendOpen
+              ? "トレンド投稿棚"
+              : source || isAgentLane(lane) || legacyOpen
+                ? title
+                : category === ALL_CATEGORY
+                  ? "すべて"
+                  : category}
           </span>
         </h2>
         <p className="story-note">
-          {source
-            ? note
-            : category === ALL_CATEGORY
-              ? "カテゴリごとに分かれています。コピーすると済が付きます。引用バズは引用元のXポストを開けます。"
-              : "このカテゴリの在庫です。コピーすると済が付きます。引用バズは引用元のXポストを開けます。"}
+          {trendOpen
+            ? "投稿する日付・時刻・順番の早い順です。上からコピーしてXへ出せます。"
+            : source
+              ? note
+              : category === ALL_CATEGORY
+                ? "カテゴリごとに分かれています。コピーすると済が付きます。引用バズは引用元のXポストを開けます。"
+                : "このカテゴリの在庫です。コピーすると済が付きます。引用バズは引用元のXポストを開けます。"}
         </p>
         <details
           className="story-legacy"
@@ -371,37 +414,68 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
           {visible.length === 0 ? (
             <p className="text-sm text-muted">
               {use === "unused"
-                ? category === ALL_CATEGORY
-                  ? "未使用の投稿はありません。"
-                  : "このカテゴリの未使用はありません。"
-                : category === ALL_CATEGORY
-                  ? "この棚にはまだありません。"
-                  : "このカテゴリにはまだありません。"}
+                ? trendOpen
+                  ? "トレンド投稿棚の未使用はありません。"
+                  : category === ALL_CATEGORY
+                    ? "未使用の投稿はありません。"
+                    : "このカテゴリの未使用はありません。"
+                : trendOpen
+                  ? "トレンド投稿棚にはまだありません。"
+                  : category === ALL_CATEGORY
+                    ? "この棚にはまだありません。"
+                    : "このカテゴリにはまだありません。"}
             </p>
           ) : null}
-          <div className="mt-3 flex flex-col gap-3">
-            {visible.map((post) =>
-              isAgentLane(lane) && category === ALL_CATEGORY ? (
-                <AgentStockCard
-                  key={post.id}
-                  post={post}
-                  title={title}
-                  copied={copied === post.id}
-                  onCopy={() => copyPost(post)}
-                />
-              ) : (
-                <StockPostCard
-                  key={post.id}
-                  post={post}
-                  copied={copied === post.id}
-                  categories={categoryChoices}
-                  onCopy={() => copyPost(post)}
-                  onMove={(nextCategory) => void movePost(post, nextCategory)}
-                />
-              ),
-            )}
-          </div>
-          {shelf === ALL_SHELF || isAgentLane(lane) ? null : (
+          {trendOpen ? (
+            <div className="mt-3 flex flex-col gap-6">
+              {trendGroups.map((group) => (
+                <section key={group.dateKey || group.dateLabel}>
+                  <h3 className="mb-3 text-left text-sm font-bold tracking-[0.08em] text-muted">{group.dateLabel}</h3>
+                  <div className="flex flex-col gap-3">
+                    {group.posts.map((post) => (
+                      <StockPostCard
+                        key={post.id}
+                        post={post}
+                        copied={copied === post.id}
+                        categories={categoryChoices}
+                        trendShelf
+                        onCopy={() => copyPost(post)}
+                        onMove={(nextCategory) => void movePost(post, nextCategory)}
+                        onMoveTrend={() => void movePost(post, TREND_MOVE_VALUE)}
+                        onLeaveTrend={() => void movePost(post, post.category?.trim() || "")}
+                      />
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-3 flex flex-col gap-3">
+              {visible.map((post) =>
+                isAgentLane(lane) && category === ALL_CATEGORY ? (
+                  <AgentStockCard
+                    key={post.id}
+                    post={post}
+                    title={title}
+                    copied={copied === post.id}
+                    onCopy={() => copyPost(post)}
+                  />
+                ) : (
+                  <StockPostCard
+                    key={post.id}
+                    post={post}
+                    copied={copied === post.id}
+                    categories={categoryChoices}
+                    onCopy={() => copyPost(post)}
+                    onMove={(nextCategory) => void movePost(post, nextCategory)}
+                    onMoveTrend={() => void movePost(post, TREND_MOVE_VALUE)}
+                    onLeaveTrend={() => void movePost(post, post.category?.trim() || "")}
+                  />
+                ),
+              )}
+            </div>
+          )}
+          {trendOpen || shelf === ALL_SHELF || isAgentLane(lane) ? null : (
             <form
               className="mt-6"
               onSubmit={(event) => {

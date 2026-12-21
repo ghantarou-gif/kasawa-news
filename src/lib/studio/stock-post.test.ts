@@ -54,6 +54,12 @@ test("category folders keep known labels and surface unknown ones", () => {
   assert.equal(folders.find((folder) => folder.id === "日本の食ストーリー")?.count, 1);
   assert.equal(folders.find((folder) => folder.id === "エンタメ・米国トレンド")?.count, 0);
   assert.equal(folders.find((folder) => folder.id === "新しい棚")?.group, "other");
+  assert.equal(
+    categoryFolders([
+      normalizeStockPost({ id: "sched", text: "S", category: "12/21夜〜投稿スケジュール" })!,
+    ]).some((folder) => folder.id === "12/21夜〜投稿スケジュール"),
+    false,
+  );
   assert.equal(folders.find((folder) => folder.id === "未分類")?.count, 1);
   assert.equal(postsInCategory(posts, "Xあるある短文").map((post) => post.id).join(","), "b");
 });
