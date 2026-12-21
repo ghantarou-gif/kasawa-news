@@ -92,6 +92,8 @@ export type StockPost = {
   selectionReason?: string | null;
   /** Older alias for `trendReason`. */
   whySelected?: string | null;
+  /** US keyword this trend post is aiming at. */
+  trendKeyword?: string | null;
   quoteUrl?: string | null;
   geminiUrl?: string | null;
   bot?: string | null;

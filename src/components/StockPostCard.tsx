@@ -8,6 +8,7 @@ import {
   postImages,
   postPoints,
   postText,
+  postTrendKeyword,
   postTrendReason,
   quoteHref,
 } from "@/lib/studio/stock-post";
@@ -43,6 +44,7 @@ export function StockPostCard({
   const onTrend = trendShelf || isTrendPost(post);
   const schedule = onTrend ? parseTrendSchedule(post) : null;
   const trendReason = onTrend ? postTrendReason(post) : "";
+  const trendKeyword = onTrend ? postTrendKeyword(post) : "";
 
   return (
     <article className={`rounded-2xl border border-line bg-card p-5 ${done ? "opacity-70" : ""}`}>
@@ -60,6 +62,14 @@ export function StockPostCard({
             </span>
           ) : null}
         </div>
+      ) : null}
+      {trendKeyword ? (
+        <p className="mb-3">
+          <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-ink bg-ink px-3 py-1.5 text-[13px] font-bold text-paper">
+            <span className="tracking-[0.08em] text-[#f0c36a]">狙うワード</span>
+            <span className="break-all">{trendKeyword}</span>
+          </span>
+        </p>
       ) : null}
       {trendReason ? (
         <div className="mb-3 rounded-2xl border border-[#f0c36a] bg-[#fff6dc] px-4 py-3">

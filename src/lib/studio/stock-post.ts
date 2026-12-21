@@ -154,7 +154,12 @@ export function normalizeStockPost(value: unknown): StockPost | null {
     trendReason: optString(row.trendReason),
     selectionReason: optString(row.selectionReason),
     whySelected: optString(row.whySelected),
+    trendKeyword: optString(row.trendKeyword),
   };
+}
+
+export function postTrendKeyword(post: Pick<StockPost, "trendKeyword">): string {
+  return typeof post.trendKeyword === "string" ? post.trendKeyword.trim() : "";
 }
 
 export function postTrendReason(

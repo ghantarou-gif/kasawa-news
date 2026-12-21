@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { normalizeStockPost, postTrendReason } from "./stock-post.ts";
+import { normalizeStockPost, postTrendKeyword, postTrendReason } from "./stock-post.ts";
 import {
   groupTrendPosts,
   isTrendPost,
@@ -25,6 +25,7 @@ test("normalize keeps schedule fields from bot payloads", () => {
     postOrder: 1,
     isTrend: true,
     isTrendSchedule: true,
+    trendKeyword: "Avengers Doomsday / Infinity Vision",
   });
   assert.equal(row.scheduledAt, "2026-12-21T20:00:00+09:00");
   assert.equal(row.scheduledDate, "2026-12-21");
@@ -32,6 +33,9 @@ test("normalize keeps schedule fields from bot payloads", () => {
   assert.equal(row.postOrder, 1);
   assert.equal(row.isTrend, true);
   assert.equal(row.isTrendSchedule, true);
+  assert.equal(row.trendKeyword, "Avengers Doomsday / Infinity Vision");
+  assert.equal(postTrendKeyword(row), "Avengers Doomsday / Infinity Vision");
+  assert.equal(postTrendKeyword(post({ id: "no-keyword" })), "");
 });
 
 test("trend reason prefers trendReason and falls back to older aliases", () => {
