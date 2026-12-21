@@ -1,11 +1,14 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getStore } from "@netlify/blobs";
+import { normalizeStockPosts } from "./stock-post";
 import type { StockPost, StockRegion } from "./types";
 
 const STORE = "studio-stock";
-const KEY = "posts";
+const KEY_V2 = "posts-v2";
+const KEY_V1 = "posts";
 const LOCAL_FILE = path.join(process.cwd(), ".data", "studio-stock.json");
+const LOCAL_FILE_V2 = path.join(process.cwd(), ".data", "studio-stock-v2.json");
 
 function onNetlify(): boolean {
   return process.env.NETLIFY === "true";
@@ -14,12 +17,6 @@ function onNetlify(): boolean {
 function stockFileOverride(): string {
   if (onNetlify()) return "";
   return process.env.STUDIO_STOCK_FILE?.trim() ?? "";
-}
-
-function isStockPost(value: unknown): value is StockPost {
-  if (!value || typeof value !== "object") return false;
-  const row = value as StockPost;
-  return typeof row.id === "string" && typeof row.text === "string";
 }
 
 function optString(value: unknown): string | null {
@@ -41,16 +38,8 @@ function optHooks(value: unknown): string[] | undefined {
 }
 
 function asPosts(value: unknown): StockPost[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter(isStockPost).map((post) => ({
+  return normalizeStockPosts(value).map((post) => ({
     ...post,
-    gloss: typeof post.gloss === "string" ? post.gloss : "",
-    templateId: post.templateId ?? "",
-    templateName: post.templateName ?? "",
-    createdAt: post.createdAt ?? new Date(0).toISOString(),
-    copiedAt: post.copiedAt ?? null,
-    lane: typeof post.lane === "string" ? post.lane : null,
-    shelf: typeof post.shelf === "string" ? post.shelf : null,
     hooks: optHooks(post.hooks),
     sourceUrl: optString(post.sourceUrl),
     sourceHandle: optString(post.sourceHandle),
@@ -66,6 +55,14 @@ function asPosts(value: unknown): StockPost[] {
   }));
 }
 
+function postsFromBlob(value: unknown): unknown {
+  if (Array.isArray(value)) return value;
+  if (value && typeof value === "object" && Array.isArray((value as { posts?: unknown }).posts)) {
+    return (value as { posts: unknown[] }).posts;
+  }
+  return [];
+}
+
 export function sortStock(posts: StockPost[]): StockPost[] {
   return [...posts].sort((a, b) => {
     const aCopied = a.copiedAt ? 1 : 0;
@@ -75,16 +72,20 @@ export function sortStock(posts: StockPost[]): StockPost[] {
   });
 }
 
-async function readLocal(): Promise<StockPost[]> {
+async function readLocalFile(file: string): Promise<StockPost[] | null> {
   try {
-    const override = stockFileOverride();
-    const raw = override
-      ? await readFile(/*turbopackIgnore: true*/ override, "utf8")
-      : await readFile(LOCAL_FILE, "utf8");
-    return asPosts(JSON.parse(raw));
+    return asPosts(postsFromBlob(JSON.parse(await readFile(/*turbopackIgnore: true*/ file, "utf8"))));
   } catch {
-    return [];
+    return null;
   }
+}
+
+async function readLocal(): Promise<StockPost[]> {
+  const override = stockFileOverride();
+  if (override) return (await readLocalFile(override)) ?? [];
+  const v2 = await readLocalFile(LOCAL_FILE_V2);
+  if (v2) return v2;
+  return (await readLocalFile(LOCAL_FILE)) ?? [];
 }
 
 async function writeLocal(posts: StockPost[]): Promise<void> {
@@ -95,14 +96,24 @@ async function writeLocal(posts: StockPost[]): Promise<void> {
     await writeFile(/*turbopackIgnore: true*/ override, body);
     return;
   }
-  await mkdir(path.dirname(LOCAL_FILE), { recursive: true });
-  await writeFile(LOCAL_FILE, body);
+  const v2 = await readLocalFile(LOCAL_FILE_V2);
+  const target = v2 ? LOCAL_FILE_V2 : LOCAL_FILE;
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, body);
+}
+
+async function activeBlobKey(): Promise<typeof KEY_V2 | typeof KEY_V1> {
+  const store = getStore(STORE);
+  const v2 = await store.get(KEY_V2, { type: "json" });
+  if (v2 != null) return KEY_V2;
+  return KEY_V1;
 }
 
 async function readAll(): Promise<StockPost[]> {
   if (!onNetlify()) return readLocal();
   const store = getStore(STORE);
-  return asPosts(await store.get(KEY, { type: "json" }));
+  const key = await activeBlobKey();
+  return asPosts(postsFromBlob(await store.get(key, { type: "json" })));
 }
 
 async function writeAll(posts: StockPost[]): Promise<void> {
@@ -111,7 +122,8 @@ async function writeAll(posts: StockPost[]): Promise<void> {
     return;
   }
   const store = getStore(STORE);
-  await store.setJSON(KEY, posts);
+  const key = await activeBlobKey();
+  await store.setJSON(key, posts);
 }
 
 export async function listStock(): Promise<StockPost[]> {
@@ -162,8 +174,22 @@ export async function markStockCopied(id: string): Promise<StockPost | null> {
   const index = posts.findIndex((post) => post.id === id);
   if (index < 0) return null;
   if (!posts[index].copiedAt) {
-    posts[index] = { ...posts[index], copiedAt: new Date().toISOString() };
+    posts[index] = {
+      ...posts[index],
+      copiedAt: new Date().toISOString(),
+      status: "copied",
+    };
     await writeAll(posts);
   }
+  return posts[index];
+}
+
+export async function setStockCategory(id: string, category: string): Promise<StockPost | null> {
+  const next = category.trim();
+  const posts = await readAll();
+  const index = posts.findIndex((post) => post.id === id);
+  if (index < 0) return null;
+  posts[index] = { ...posts[index], category: next || undefined };
+  await writeAll(posts);
   return posts[index];
 }

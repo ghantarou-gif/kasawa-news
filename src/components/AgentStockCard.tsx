@@ -1,5 +1,6 @@
 "use client";
 
+import { postCopied, postPoints, postText, quoteHref } from "@/lib/studio/stock-post";
 import type { StockPost } from "@/lib/studio/types";
 
 function formatWhen(iso: string): string {
@@ -47,13 +48,17 @@ export function AgentStockCard({
   const handle = post.sourceHandle?.replace(/^@/, "").trim();
   const showVideo = Boolean(post.videoUrl);
   const showImage = Boolean(post.imageUrl) && !showVideo;
+  const text = postText(post);
+  const points = postPoints(post);
+  const quote = quoteHref(post);
+  const done = postCopied(post);
 
   return (
-    <article className={`rounded-2xl border border-line bg-card p-5 ${post.copiedAt ? "opacity-70" : ""}`}>
+    <article className={`rounded-2xl border border-line bg-card p-5 ${done ? "opacity-70" : ""}`}>
       <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-accent">
         {title}
         {post.region ? <span className="ml-2 normal-case tracking-normal">{post.region}</span> : null}
-        {post.copiedAt ? (
+        {done ? (
           <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[11px] text-paper">済</span>
         ) : null}
       </p>
@@ -93,7 +98,7 @@ export function AgentStockCard({
           alt=""
         />
       ) : null}
-      <pre className="mt-3 whitespace-pre-wrap font-sans text-[16px] leading-7">{post.text}</pre>
+      <pre className="mt-3 whitespace-pre-wrap font-sans text-[16px] leading-7">{text}</pre>
       {post.hooks && post.hooks.length > 0 ? (
         <div className="mt-3 border-t border-line pt-3">
           <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-muted">別の書き出し</p>
@@ -112,6 +117,16 @@ export function AgentStockCard({
           <p className="mt-1 text-sm leading-6 text-muted">{post.gloss}</p>
         </div>
       ) : null}
+      {points.length > 0 ? (
+        <div className="mt-3">
+          <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-muted">解説ポイント</p>
+          <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm leading-6 text-muted">
+            {points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {credit ? <p className="mt-3 text-xs text-muted">{credit}</p> : null}
       {post.sourceUrl ? (
         <p className="mt-2 text-xs leading-5 text-muted">
@@ -128,6 +143,16 @@ export function AgentStockCard({
         {post.videoUrl ? (
           <a className="open-btn px-5" href={post.videoUrl} download rel="noreferrer">
             動画を保存
+          </a>
+        ) : null}
+        {showImage && post.imageUrl ? (
+          <a className="open-btn px-5" href={post.imageUrl} download rel="noreferrer" target="_blank">
+            画像を保存
+          </a>
+        ) : null}
+        {quote ? (
+          <a className="open-btn px-5" href={quote} target="_blank" rel="noreferrer">
+            引用元Xポストを開く
           </a>
         ) : null}
       </div>

@@ -4,8 +4,16 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AgentStockCard } from "@/components/AgentStockCard";
 import { OverseasBoard } from "@/components/OverseasBoard";
+import { StockPostCard } from "@/components/StockPostCard";
 import { publicHref } from "@/lib/hosting";
 import type { Locale } from "@/lib/locale";
+import {
+  ALL_CATEGORY,
+  categoryFolders,
+  knownCategoryChoices,
+  postsInCategory,
+} from "@/lib/studio/stock-categories";
+import { postCopied, postText } from "@/lib/studio/stock-post";
 import {
   ALL_SHELF,
   filterByUse,
@@ -40,6 +48,8 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState("");
+  const [category, setCategory] = useState(ALL_CATEGORY);
+  const [legacyOpen, setLegacyOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -67,6 +77,7 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
   function openGenre(nextLane: StoryLaneId, nextShelf: string) {
     setLane(nextLane);
     setShelf(nextShelf);
+    setCategory(ALL_CATEGORY);
     setUse("unused");
     setError("");
     const genre = nextShelf === ALL_SHELF ? nextLane : nextShelf;
@@ -77,10 +88,19 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
   const title = shelfTitle(lane, shelf);
   const note = shelfNote(lane, shelf);
   const source = isSourceLane(lane);
-  const onShelf = useMemo(() => postsOnShelf(posts, lane, shelf), [posts, lane, shelf]);
+  const folders = useMemo(() => categoryFolders(posts), [posts]);
+  const categoryChoices = useMemo(() => knownCategoryChoices(posts), [posts]);
+  const onShelf = useMemo(() => {
+    if (category !== ALL_CATEGORY) return postsInCategory(posts, category);
+    if (legacyOpen || isAgentLane(lane)) return postsOnShelf(posts, lane, shelf);
+    return posts;
+  }, [posts, lane, shelf, category, legacyOpen]);
   const visible = useMemo(() => filterByUse(onShelf, use), [onShelf, use]);
-  const unusedCount = onShelf.filter((post) => !post.copiedAt).length;
+  const unusedCount = onShelf.filter((post) => !postCopied(post)).length;
   const doneCount = onShelf.length - unusedCount;
+  const storyFolders = folders.filter((folder) => folder.group === "story");
+  const shortFolders = folders.filter((folder) => folder.group === "short");
+  const otherFolders = folders.filter((folder) => folder.group === "other");
 
   async function placeDraft() {
     setBusy(true);
@@ -106,7 +126,7 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
   async function copyPost(post: StockPost) {
     setError("");
     try {
-      await navigator.clipboard.writeText(post.text);
+      await navigator.clipboard.writeText(postText(post));
     } catch {
       setError("コピーできませんでした。");
       return;
@@ -123,59 +143,187 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
     setPosts((current) => current.map((item) => (item.id === updated.id ? updated : item)));
   }
 
+  async function movePost(post: StockPost, nextCategory: string) {
+    setError("");
+    const response = await fetch(stockEndpoint(`/${post.id}`), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ category: nextCategory }),
+    });
+    const payload = (await response.json()) as { post?: StockPost; error?: string };
+    if (!response.ok || !payload.post) {
+      setError(payload.error || "カテゴリを移せませんでした。");
+      return;
+    }
+    const updated = payload.post;
+    setPosts((current) => current.map((item) => (item.id === updated.id ? updated : item)));
+  }
+
   return (
     <div>
       <section className="story-stock">
         <p className="story-kicker">Story stock</p>
-        <div className="story-row" role="tablist" aria-label="棚">
-          {storyLanes.map((item) => {
-            const count =
-              item.id === "reply"
-                ? overseas.length
-                : item.id === "viral"
-                  ? overseas.filter((post) => post.likes >= 50_000).length
-                  : laneCount(posts, item.id);
-            const active = item.id === lane;
-            return (
+        <div className="story-folders">
+          <div className="story-row" role="tablist" aria-label="カテゴリ">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={category === ALL_CATEGORY && !source && !isAgentLane(lane)}
+              className={
+                category === ALL_CATEGORY && !source && !isAgentLane(lane)
+                  ? "story-chip story-chip-on"
+                  : "story-chip"
+              }
+                onClick={() => {
+                  setCategory(ALL_CATEGORY);
+                  setLane("story");
+                  setShelf("patriot");
+                  setLegacyOpen(false);
+                  router.replace(`/${locale}/members/x/stock`, { scroll: false });
+                }}
+            >
+              すべて <span className="story-count">{posts.length}</span>
+            </button>
+          </div>
+          <p className="story-group">長文ストーリー系</p>
+          <div className="story-row" role="tablist" aria-label="長文ストーリー系">
+            {storyFolders.map((folder) => (
               <button
-                key={item.id}
+                key={folder.id}
                 type="button"
                 role="tab"
-                aria-selected={active}
-                className={active ? "story-chip story-chip-on" : "story-chip"}
-                onClick={() => openGenre(item.id, item.id === "story" ? "patriot" : ALL_SHELF)}
+                aria-selected={category === folder.id}
+                className={category === folder.id ? "story-chip story-chip-hot" : "story-chip"}
+                onClick={() => {
+                  setCategory(folder.id);
+                  setLane("story");
+                  setShelf("patriot");
+                  setLegacyOpen(false);
+                  router.replace(`/${locale}/members/x/stock`, { scroll: false });
+                }}
               >
-                {item.label} <span className="story-count">{count}</span>
+                {folder.label} <span className="story-count">{folder.count}</span>
               </button>
-            );
-          })}
+            ))}
+          </div>
+          <p className="story-group">短文・引用バズ系</p>
+          <div className="story-row" role="tablist" aria-label="短文・引用バズ系">
+            {shortFolders.map((folder) => (
+              <button
+                key={folder.id}
+                type="button"
+                role="tab"
+                aria-selected={category === folder.id}
+                className={category === folder.id ? "story-chip story-chip-hot" : "story-chip"}
+                onClick={() => {
+                  setCategory(folder.id);
+                  setLane("story");
+                  setShelf("patriot");
+                  setLegacyOpen(false);
+                  router.replace(`/${locale}/members/x/stock`, { scroll: false });
+                }}
+              >
+                {folder.label} <span className="story-count">{folder.count}</span>
+              </button>
+            ))}
+          </div>
+          {otherFolders.length > 0 ? (
+            <>
+              <p className="story-group">その他</p>
+              <div className="story-row" role="tablist" aria-label="その他のカテゴリ">
+                {otherFolders.map((folder) => (
+                  <button
+                    key={folder.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={category === folder.id}
+                    className={category === folder.id ? "story-chip story-chip-hot" : "story-chip"}
+                    onClick={() => {
+                      setCategory(folder.id);
+                      setLane("story");
+                      setShelf("patriot");
+                      setLegacyOpen(false);
+                      router.replace(`/${locale}/members/x/stock`, { scroll: false });
+                    }}
+                  >
+                    {folder.label} <span className="story-count">{folder.count}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : null}
         </div>
         <h2 className="story-title">
-          投稿在庫の<span>{title}</span>
+          投稿在庫の
+          <span>
+            {source || isAgentLane(lane) || legacyOpen
+              ? title
+              : category === ALL_CATEGORY
+                ? "すべて"
+                : category}
+          </span>
         </h2>
-        <p className="story-note">{note}</p>
-        <div className="story-row" role="tablist" aria-label={title}>
-          {choices.map((choice) => {
-            const count = source
-              ? lane === "viral"
-                ? overseas.filter((post) => post.likes >= 50_000).length
-                : overseas.length
-              : postsOnShelf(posts, lane, choice.id).length;
-            const active = choice.id === shelf;
-            return (
-              <button
-                key={choice.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                className={active ? "story-chip story-chip-hot" : "story-chip"}
-                onClick={() => openGenre(lane, choice.id)}
-              >
-                {choice.label} <span className="story-count">{count}</span>
-              </button>
-            );
-          })}
-        </div>
+        <p className="story-note">
+          {source
+            ? note
+            : category === ALL_CATEGORY
+              ? "カテゴリごとに分かれています。コピーすると済が付きます。引用バズは引用元のXポストを開けます。"
+              : "このカテゴリの在庫です。コピーすると済が付きます。引用バズは引用元のXポストを開けます。"}
+        </p>
+        <details
+          className="story-legacy"
+          open={legacyOpen || source || isAgentLane(lane)}
+          onToggle={(event) => setLegacyOpen(event.currentTarget.open)}
+        >
+          <summary>これまでの棚（物語・返信・ブックマークなど）</summary>
+          <div className="story-row" role="tablist" aria-label="棚">
+            {storyLanes.map((item) => {
+              const count =
+                item.id === "reply"
+                  ? overseas.length
+                  : item.id === "viral"
+                    ? overseas.filter((post) => post.likes >= 50_000).length
+                    : laneCount(posts, item.id);
+              const active = item.id === lane && (source || isAgentLane(lane) || legacyOpen);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={active ? "story-chip story-chip-on" : "story-chip"}
+                  onClick={() => openGenre(item.id, item.id === "story" ? "patriot" : ALL_SHELF)}
+                >
+                  {item.label} <span className="story-count">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          {source || isAgentLane(lane) || lane !== "story" ? (
+            <div className="story-row" role="tablist" aria-label={title}>
+              {choices.map((choice) => {
+                const count = source
+                  ? lane === "viral"
+                    ? overseas.filter((post) => post.likes >= 50_000).length
+                    : overseas.length
+                  : postsOnShelf(posts, lane, choice.id).length;
+                const active = choice.id === shelf;
+                return (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={active ? "story-chip story-chip-hot" : "story-chip"}
+                    onClick={() => openGenre(lane, choice.id)}
+                  >
+                    {choice.label} <span className="story-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+        </details>
         {source ? null : (
           <div className="story-row story-use" role="tablist" aria-label="使用">
             <button
@@ -220,10 +368,20 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
               コピーしました
             </p>
           ) : null}
-          {visible.length === 0 ? <p className="text-sm text-muted">この棚にはまだありません。</p> : null}
+          {visible.length === 0 ? (
+            <p className="text-sm text-muted">
+              {use === "unused"
+                ? category === ALL_CATEGORY
+                  ? "未使用の投稿はありません。"
+                  : "このカテゴリの未使用はありません。"
+                : category === ALL_CATEGORY
+                  ? "この棚にはまだありません。"
+                  : "このカテゴリにはまだありません。"}
+            </p>
+          ) : null}
           <div className="mt-3 flex flex-col gap-3">
             {visible.map((post) =>
-              isAgentLane(lane) ? (
+              isAgentLane(lane) && category === ALL_CATEGORY ? (
                 <AgentStockCard
                   key={post.id}
                   post={post}
@@ -232,22 +390,14 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
                   onCopy={() => copyPost(post)}
                 />
               ) : (
-                <article
+                <StockPostCard
                   key={post.id}
-                  className={`rounded-2xl border border-line bg-card p-5 ${post.copiedAt ? "opacity-70" : ""}`}
-                >
-                  <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-accent">
-                    {title}
-                    {post.copiedAt ? (
-                      <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[11px] text-paper">済</span>
-                    ) : null}
-                  </p>
-                  <pre className="mt-3 whitespace-pre-wrap font-sans text-[16px] leading-7">{post.text}</pre>
-                  {post.gloss ? <p className="mt-3 text-sm leading-6 text-muted">{post.gloss}</p> : null}
-                  <button className="open-btn mt-4 px-5" type="button" onClick={() => copyPost(post)}>
-                    {copied === post.id ? "コピーしました" : "本文をコピー"}
-                  </button>
-                </article>
+                  post={post}
+                  copied={copied === post.id}
+                  categories={categoryChoices}
+                  onCopy={() => copyPost(post)}
+                  onMove={(nextCategory) => void movePost(post, nextCategory)}
+                />
               ),
             )}
           </div>

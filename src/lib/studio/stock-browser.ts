@@ -1,4 +1,5 @@
 import { TANPUKUNOKAMI } from "./tanpukunokami";
+import { normalizeStockPost, postCopied, postText } from "./stock-post";
 import type { StockPost } from "./types";
 
 export const STOCK_NIGHTLY = 20;
@@ -122,26 +123,15 @@ function templateName(id: string): string {
 function asPosts(value: unknown): StockPost[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((item) => {
-    if (!item || typeof item !== "object") return [];
-    const row = item as StockPost;
-    if (typeof row.id !== "string" || typeof row.text !== "string") return [];
-    return [
-      {
-        ...row,
-        gloss: typeof row.gloss === "string" ? row.gloss : "",
-        templateId: row.templateId ?? "",
-        templateName: row.templateName ?? "",
-        createdAt: row.createdAt ?? new Date(0).toISOString(),
-        copiedAt: row.copiedAt ?? null,
-      },
-    ];
+    const post = normalizeStockPost(item);
+    return post ? [post] : [];
   });
 }
 
 function sortStock(posts: StockPost[]): StockPost[] {
   return [...posts].sort((a, b) => {
-    const aCopied = a.copiedAt ? 1 : 0;
-    const bCopied = b.copiedAt ? 1 : 0;
+    const aCopied = postCopied(a) ? 1 : 0;
+    const bCopied = postCopied(b) ? 1 : 0;
     if (aCopied !== bCopied) return aCopied - bCopied;
     return b.createdAt.localeCompare(a.createdAt);
   });
@@ -179,7 +169,7 @@ export function markBrowserCopied(id: string): StockPost | null {
 export function addBrowserDrafts(count = STOCK_NIGHTLY): StockPost[] {
   const size = Math.max(1, count);
   const existing = readBrowserStock();
-  const used = new Set(existing.filter((post) => !post.copiedAt).map((post) => post.text));
+  const used = new Set(existing.filter((post) => !postCopied(post)).map((post) => postText(post)));
   const now = new Date().toISOString();
   const added: StockPost[] = [];
   let cursor = existing.length;

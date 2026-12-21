@@ -8,11 +8,12 @@ import {
   maybeNightlyBrowserStock,
   readBrowserStock,
 } from "@/lib/studio/stock-browser";
+import { postCopied, postText } from "@/lib/studio/stock-post";
 import type { StockPost } from "@/lib/studio/types";
 
 function compareStock(a: StockPost, b: StockPost): number {
-  const aCopied = a.copiedAt ? 1 : 0;
-  const bCopied = b.copiedAt ? 1 : 0;
+  const aCopied = postCopied(a) ? 1 : 0;
+  const bCopied = postCopied(b) ? 1 : 0;
   if (aCopied !== bCopied) return aCopied - bCopied;
   return b.createdAt.localeCompare(a.createdAt);
 }
@@ -86,7 +87,7 @@ export function StockBoard() {
   async function copyPost(post: StockPost) {
     setError("");
     try {
-      await navigator.clipboard.writeText(post.text);
+      await navigator.clipboard.writeText(postText(post));
     } catch {
       setError("コピーできませんでした。");
       return;
@@ -110,7 +111,7 @@ export function StockBoard() {
     );
   }
 
-  const unused = posts.filter((post) => !post.copiedAt).length;
+  const unused = posts.filter((post) => !postCopied(post)).length;
 
   return (
     <div className="mt-8">
@@ -133,15 +134,15 @@ export function StockBoard() {
         {posts.map((post) => (
           <article
             key={post.id}
-            className={`rounded-2xl border border-line bg-card p-5 ${post.copiedAt ? "opacity-70" : ""}`}
+            className={`rounded-2xl border border-line bg-card p-5 ${postCopied(post) ? "opacity-70" : ""}`}
           >
             <p className="font-sans text-[12px] tracking-[0.14em] uppercase text-accent">
               {post.templateName || "ポスト"}
-              {post.copiedAt ? (
+              {postCopied(post) ? (
                 <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[11px] text-paper">済</span>
               ) : null}
             </p>
-            <pre className="mt-3 whitespace-pre-wrap font-sans text-[16px] leading-7">{post.text}</pre>
+            <pre className="mt-3 whitespace-pre-wrap font-sans text-[16px] leading-7">{postText(post)}</pre>
             {post.gloss ? <p className="mt-3 text-sm leading-6 text-muted">{post.gloss}</p> : null}
             <button className="open-btn mt-4 px-5" type="button" onClick={() => copyPost(post)}>
               {copied === post.id ? "コピーしました" : "本文をコピー"}
