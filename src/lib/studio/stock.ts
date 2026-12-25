@@ -7,8 +7,10 @@ import type { StockPost, StockRegion } from "./types";
 const STORE = "studio-stock";
 const KEY_V2 = "posts-v2";
 const KEY_V1 = "posts";
+const KEY_VIDEO = "posts-video";
 const LOCAL_FILE = path.join(process.cwd(), ".data", "studio-stock.json");
 const LOCAL_FILE_V2 = path.join(process.cwd(), ".data", "studio-stock-v2.json");
+const LOCAL_FILE_VIDEO = path.join(process.cwd(), ".data", "posts-video.json");
 
 function onNetlify(): boolean {
   return process.env.NETLIFY === "true";
@@ -31,6 +33,18 @@ function optRegion(value: unknown): StockRegion | null {
   return value === "海外" || value === "日本" ? value : null;
 }
 
+function isVideoPost(post: Pick<StockPost, "lane" | "shelf">): boolean {
+  return post.lane === "video" || post.shelf === "video";
+}
+
+function mergeStock(main: StockPost[], video: StockPost[] | null): StockPost[] {
+  if (!video) return main;
+  const byId = new Map<string, StockPost>();
+  for (const post of main) byId.set(post.id, post);
+  for (const post of video) byId.set(post.id, post);
+  return [...byId.values()];
+}
+
 function optHooks(value: unknown): string[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const hooks = value.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
@@ -51,7 +65,9 @@ function asPosts(value: unknown): StockPost[] {
     credit: optString(post.credit),
     likes: optNumber(post.likes),
     likesPerHour: optNumber(post.likesPerHour),
-    region: optRegion(post.region),
+    region: optRegion(post.region) ?? optString(post.region),
+    embedUrl: optString(post.embedUrl),
+    quoteUrl: optString(post.quoteUrl),
   }));
 }
 
@@ -80,26 +96,35 @@ async function readLocalFile(file: string): Promise<StockPost[] | null> {
   }
 }
 
+async function readLocalVideo(): Promise<StockPost[] | null> {
+  return readLocalFile(LOCAL_FILE_VIDEO);
+}
+
 async function readLocal(): Promise<StockPost[]> {
   const override = stockFileOverride();
   if (override) return (await readLocalFile(override)) ?? [];
   const v2 = await readLocalFile(LOCAL_FILE_V2);
-  if (v2) return v2;
-  return (await readLocalFile(LOCAL_FILE)) ?? [];
+  const main = v2 ?? (await readLocalFile(LOCAL_FILE)) ?? [];
+  return mergeStock(main, await readLocalVideo());
 }
 
 async function writeLocal(posts: StockPost[]): Promise<void> {
   const override = stockFileOverride();
-  const body = JSON.stringify(posts);
   if (override) {
     await mkdir(/*turbopackIgnore: true*/ path.dirname(override), { recursive: true });
-    await writeFile(/*turbopackIgnore: true*/ override, body);
+    await writeFile(/*turbopackIgnore: true*/ override, JSON.stringify(posts));
     return;
   }
+  const videoShelf = await readLocalVideo();
   const v2 = await readLocalFile(LOCAL_FILE_V2);
   const target = v2 ? LOCAL_FILE_V2 : LOCAL_FILE;
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, body);
+  if (!videoShelf) {
+    await writeFile(target, JSON.stringify(posts));
+    return;
+  }
+  await writeFile(LOCAL_FILE_VIDEO, JSON.stringify(posts.filter(isVideoPost)));
+  await writeFile(target, JSON.stringify(posts.filter((post) => !isVideoPost(post))));
 }
 
 async function activeBlobKey(): Promise<typeof KEY_V2 | typeof KEY_V1> {
@@ -109,11 +134,19 @@ async function activeBlobKey(): Promise<typeof KEY_V2 | typeof KEY_V1> {
   return KEY_V1;
 }
 
+async function readBlobVideo(): Promise<StockPost[] | null> {
+  const store = getStore(STORE);
+  const video = await store.get(KEY_VIDEO, { type: "json" });
+  if (video == null) return null;
+  return asPosts(postsFromBlob(video));
+}
+
 async function readAll(): Promise<StockPost[]> {
   if (!onNetlify()) return readLocal();
   const store = getStore(STORE);
   const key = await activeBlobKey();
-  return asPosts(postsFromBlob(await store.get(key, { type: "json" })));
+  const main = asPosts(postsFromBlob(await store.get(key, { type: "json" })));
+  return mergeStock(main, await readBlobVideo());
 }
 
 async function writeAll(posts: StockPost[]): Promise<void> {
@@ -123,7 +156,16 @@ async function writeAll(posts: StockPost[]): Promise<void> {
   }
   const store = getStore(STORE);
   const key = await activeBlobKey();
-  await store.setJSON(key, posts);
+  const videoShelf = await readBlobVideo();
+  if (!videoShelf) {
+    await store.setJSON(key, posts);
+    return;
+  }
+  await store.setJSON(KEY_VIDEO, posts.filter(isVideoPost));
+  await store.setJSON(
+    key,
+    posts.filter((post) => !isVideoPost(post)),
+  );
 }
 
 export async function listStock(): Promise<StockPost[]> {

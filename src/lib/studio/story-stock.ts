@@ -42,7 +42,7 @@ const AGENT_LANES = new Set<StoryLaneId>(["bookmark", "video"]);
 
 const AGENT_NOTES: Partial<Record<StoryLaneId, string>> = {
   bookmark: "書き直した英語を新しい順に置きます。コピーすると済が付きます。",
-  video: "縦動画と英語の投稿を新しい順に置きます。コピーすると済が付きます。",
+  video: "推奨の日付・時刻の順です。Xの動画は引用リンクから開き、元ファイルの保存は外部素材だけです。コピーすると済が付きます。",
 };
 
 export function isLaneId(value: string): value is StoryLaneId {

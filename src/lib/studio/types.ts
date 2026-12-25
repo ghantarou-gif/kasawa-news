@@ -95,6 +95,8 @@ export type StockPost = {
   /** US keyword this trend post is aiming at. */
   trendKeyword?: string | null;
   quoteUrl?: string | null;
+  /** X video embed URL, such as `https://x.com/handle/status/123/video/1`. */
+  embedUrl?: string | null;
   geminiUrl?: string | null;
   bot?: string | null;
   source?: string | null;
@@ -124,5 +126,5 @@ export type StockPost = {
   likes?: number | null;
   /** Likes per hour at the moment a video was picked. */
   likesPerHour?: number | null;
-  region?: StockRegion | null;
+  region?: StockRegion | string | null;
 };

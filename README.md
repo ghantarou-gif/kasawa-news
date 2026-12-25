@@ -110,7 +110,7 @@ X_BUZZ_EXCLUDE_HANDLES=""        # 追加で外すハンドル。カンマ区切
 開くページは Netlify です。GitHub Pages の静的版にはこの API がありません。
 
 - ブックマーク: `https://candid-cassata-bceae7.netlify.app/ja/members/x/stock?genre=bookmark`
-- 動画: `https://candid-cassata-bceae7.netlify.app/ja/members/x/stock?genre=video`
+- 動画: `https://candid-cassata-bceae7.netlify.app/ja/members/x/stock/video`（`?genre=video` でも同じ棚）
 
 mp4 自体はこのサイトに置きません。Netlify の関数はリクエストが約 4.5MB、応答のストリームが約 20MB までで、1080×1920 の動画は収まりません。Vercel 本番は止まっているので Vercel Blob も使いません。動画とサムネイルは、作った機械か別の HTTPS の置き場に置き、その URL を JSON の `videoUrl` と `videoPoster` に書きます。オーナーのブラウザがその URL を再生・保存できる必要があります。ファイルは git に入れません。
 

@@ -138,6 +138,7 @@ export function normalizeStockPost(value: unknown): StockPost | null {
     copiedAt,
     status: typeof row.status === "string" ? row.status : copiedAt ? "copied" : "stock",
     quoteUrl: optString(row.quoteUrl),
+    embedUrl: optString(row.embedUrl),
     geminiUrl: optString(row.geminiUrl),
     bot: optString(row.bot),
     source: optString(row.source),
