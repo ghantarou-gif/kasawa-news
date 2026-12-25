@@ -17,4 +17,6 @@ export type Article = {
   locales: Locale[];
   firstSeenAt: string;
   image: string | null;
+  /** Position in the source feed. Yahoo top picks use this to keep the editorial order. */
+  rank?: number;
 };

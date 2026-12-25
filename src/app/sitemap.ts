@@ -17,6 +17,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     });
     entries.push({
+      url: `${base}/${locale}/search`,
+      changeFrequency: "hourly",
+      priority: 0.7,
+    });
+    entries.push({
       url: `${base}/${locale}/book`,
       changeFrequency: "monthly",
       priority: 0.6,

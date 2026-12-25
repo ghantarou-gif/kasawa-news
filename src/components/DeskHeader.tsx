@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
-import { publicHref } from "@/lib/hosting";
+import { newsSearchHref, publicHref } from "@/lib/hosting";
 import { nyanchuBaseUrl } from "@/lib/nyanchu";
 import { genres, type GenreId } from "@/lib/genres";
 import { t } from "@/lib/i18n";
@@ -104,6 +104,25 @@ export function DeskHeader({
             {copy.memberNav}
           </Link>
         </nav>
+
+        <form
+          action={newsSearchHref(locale)}
+          method="get"
+          role="search"
+          className="news-search"
+        >
+          <label className="sr-only" htmlFor="header-news-q">
+            {copy.search}
+          </label>
+          <input
+            id="header-news-q"
+            name="q"
+            type="search"
+            placeholder={copy.searchPlaceholder}
+            autoComplete="off"
+          />
+          <button type="submit">{copy.searchSubmit}</button>
+        </form>
 
         <p className="max-w-2xl text-[13px] leading-6 text-muted sm:text-[14px]">
           {copy.deskLead} {formatStamp(updatedAt)} {copy.updated}

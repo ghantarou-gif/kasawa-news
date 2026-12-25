@@ -4,8 +4,10 @@ import { useSearchParams } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { GenreChips } from "@/components/DeskHeader";
 import { TopStories } from "@/components/TopStories";
-import { isGenre, type GenreId } from "@/lib/genres";
+import { YahooTopPicks } from "@/components/YahooTopPicks";
+import { isYahooTopPick } from "@/lib/day-cap";
 import { excludeMinorSports, sortDomesticFirst } from "@/lib/feed-order";
+import { isGenre, type GenreId } from "@/lib/genres";
 import type { Article } from "@/lib/types";
 import type { Locale } from "@/lib/locale";
 
@@ -15,19 +17,22 @@ export function DayDeskFeed({
   date,
   counts,
   total,
+  yahooPicks = [],
 }: {
   items: Article[];
   locale: Locale;
   date: string;
   counts?: Partial<Record<GenreId, number>>;
   total?: number;
+  yahooPicks?: Article[];
 }) {
   const query = useSearchParams();
   const raw = query.get("desk");
   const desk = raw && isGenre(raw) ? raw : undefined;
   const scoped = desk ? items.filter((article) => article.desks.includes(desk)) : items;
   const base = desk === "sports" ? scoped : excludeMinorSports(scoped);
-  const feedItems = sortDomesticFirst(base);
+  const visiblePicks = desk ? [] : yahooPicks;
+  const feedItems = sortDomesticFirst(base.filter((article) => !isYahooTopPick(article)));
 
   return (
     <>
@@ -41,7 +46,10 @@ export function DayDeskFeed({
         />
       </div>
       <AdSlot placement="feed" className="mt-6" />
-      <TopStories items={feedItems} locale={locale} headings={false} />
+      <YahooTopPicks items={visiblePicks} locale={locale} />
+      {feedItems.length > 0 || visiblePicks.length === 0 ? (
+        <TopStories items={feedItems} locale={locale} headings={false} />
+      ) : null}
     </>
   );
 }

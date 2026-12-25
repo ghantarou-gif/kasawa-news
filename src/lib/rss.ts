@@ -11,6 +11,7 @@ import {
   shouldExpandStory,
 } from "./article-body";
 import { FETCH_TIMEOUT_MS, isPaywalledText, isPaywalledUrl, PER_SOURCE_PER_DAY, REVALIDATE_SECONDS } from "./config";
+import { capDay as capDayArticles, currentYahooTopPicks } from "./day-cap";
 import { encodeArticleId } from "./article-id";
 import { isJapaneseElectionArticle } from "./election";
 import { aboutJapan, isIslamWatchArticle, mentionsIslam } from "./islam-watch";
@@ -147,36 +148,37 @@ function itemBody(block: string, title: string): string {
 }
 
 function parseFeed(xml: string, feed: Feed): Article[] {
-  return itemBlocks(xml)
-    .map((block) => {
-      const title = inner(block, "title");
-      const url = itemLink(block);
-      if (!title || !url || !url.startsWith("http")) return null;
-      const cleanUrl = canonicalizeUrl(url);
-      const described = feed.id.startsWith("nhk-")
-        ? nhkLeadText(decodeEntities(rawInner(block, "description")))
-        : "";
-      const body = itemBody(block, title) || described;
-      const excerpt = excerptFromBody(body);
-      if (isPaywalledUrl(cleanUrl) || isPaywalledText(`${title} ${excerpt} ${body}`)) {
-        return null;
-      }
-      return {
-        id: `${feed.id}:${cleanUrl}`,
-        title,
-        url: cleanUrl,
-        excerpt,
-        body,
-        publishedAt: itemDate(block),
-        source: feed.name,
-        sourceId: feed.id,
-        desks: feed.categories,
-        locales: feed.locales,
-        firstSeenAt: new Date().toISOString(),
-        image: itemImage(block),
-      } satisfies Article;
-    })
-    .filter((article): article is Article => article !== null);
+  const articles: Article[] = [];
+  for (const block of itemBlocks(xml)) {
+    const title = inner(block, "title");
+    const url = itemLink(block);
+    if (!title || !url || !url.startsWith("http")) continue;
+    const cleanUrl = canonicalizeUrl(url);
+    const described = feed.id.startsWith("nhk-")
+      ? nhkLeadText(decodeEntities(rawInner(block, "description")))
+      : "";
+    const body = itemBody(block, title) || described;
+    const excerpt = excerptFromBody(body);
+    if (isPaywalledUrl(cleanUrl) || isPaywalledText(`${title} ${excerpt} ${body}`)) {
+      continue;
+    }
+    articles.push({
+      id: `${feed.id}:${cleanUrl}`,
+      title,
+      url: cleanUrl,
+      excerpt,
+      body,
+      publishedAt: itemDate(block),
+      source: feed.name,
+      sourceId: feed.id,
+      desks: feed.categories,
+      locales: feed.locales,
+      firstSeenAt: new Date().toISOString(),
+      image: itemImage(block),
+      rank: articles.length,
+    });
+  }
+  return articles;
 }
 
 async function fetchFeed(feed: Feed): Promise<Article[]> {
@@ -207,15 +209,7 @@ function sortNewest(articles: Article[]): Article[] {
 }
 
 function capDay(articles: Article[]): Article[] {
-  const seen = new Map<string, number>();
-  const kept: Article[] = [];
-  for (const article of sortNewest(articles)) {
-    const n = seen.get(article.source) ?? 0;
-    if (n >= PER_SOURCE_PER_DAY) continue;
-    seen.set(article.source, n + 1);
-    kept.push(article);
-  }
-  return kept;
+  return capDayArticles(articles, PER_SOURCE_PER_DAY);
 }
 
 export type DaySummary = {
@@ -271,6 +265,11 @@ export async function getDaySummaries(
     });
 
   return { days, updatedAt: new Date().toISOString() };
+}
+
+export async function getYahooTopPicks(locale: Locale): Promise<Article[]> {
+  if (locale !== "ja") return [];
+  return currentYahooTopPicks(await ingest(locale));
 }
 
 export async function getDayArticles(

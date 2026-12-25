@@ -14,3 +14,9 @@ export function publicHref(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return `${githubPagesBasePath}${normalized}`;
 }
+
+/** GitHub Pages serves the exported search page at a trailing-slash URL. */
+export function newsSearchHref(locale: string): string {
+  const path = `/${locale}/search`;
+  return publicHref(githubPagesBasePath ? `${path}/` : path);
+}
