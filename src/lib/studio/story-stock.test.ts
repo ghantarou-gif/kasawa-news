@@ -61,7 +61,10 @@ test("bookmark and video are their own shelves", () => {
   assert.equal(isAgentLane("video"), true);
   assert.equal(isAgentLane("story"), false);
   assert.equal(shelfNote("bookmark", "all"), "書き直した英語を新しい順に置きます。コピーすると済が付きます。");
-  assert.equal(shelfNote("video", "all"), "縦動画と英語の投稿を新しい順に置きます。コピーすると済が付きます。");
+  assert.equal(
+    shelfNote("video", "all"),
+    "推奨の日付・時刻の順です。Xの動画は引用リンクから開き、元ファイルの保存は外部素材だけです。コピーすると済が付きます。",
+  );
   assert.equal(shelfNote("story", "patriot"), "22時と18時に2本。1本につき2回書く。");
   assert.equal(postsOnShelf(posts, "bookmark", "all").length, 0);
 });

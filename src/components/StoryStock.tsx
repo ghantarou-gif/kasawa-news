@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AgentStockCard } from "@/components/AgentStockCard";
 import { OverseasBoard } from "@/components/OverseasBoard";
 import { StockPostCard } from "@/components/StockPostCard";
+import { VideoStockCard, videoCardCopyText } from "@/components/VideoStockCard";
 import { publicHref } from "@/lib/hosting";
 import type { Locale } from "@/lib/locale";
 import {
@@ -14,6 +15,7 @@ import {
   postsInCategory,
 } from "@/lib/studio/stock-categories";
 import { postCopied, postText } from "@/lib/studio/stock-post";
+import { sortVideoPosts } from "@/lib/studio/stock-video";
 import { groupTrendPosts, isTrendPost, TREND_MOVE_VALUE, trendPosts } from "@/lib/studio/stock-trend";
 import {
   ALL_SHELF,
@@ -84,7 +86,11 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
     setUse("unused");
     setError("");
     const genre = nextShelf === ALL_SHELF ? nextLane : nextShelf;
-    router.replace(`/${locale}/members/x/stock?genre=${genre}`, { scroll: false });
+    const href =
+      nextLane === "video" && nextShelf === ALL_SHELF
+        ? `/${locale}/members/x/stock/video`
+        : `/${locale}/members/x/stock?genre=${genre}`;
+    router.replace(href, { scroll: false });
   }
 
   const choices = shelfChoices(lane);
@@ -100,7 +106,10 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
     if (legacyOpen || isAgentLane(lane)) return postsOnShelf(posts, lane, shelf);
     return posts;
   }, [posts, lane, shelf, category, legacyOpen, trendOpen, trendShelfPosts]);
-  const visible = useMemo(() => filterByUse(onShelf, use), [onShelf, use]);
+  const visible = useMemo(() => {
+    const filtered = filterByUse(onShelf, use);
+    return lane === "video" && category === ALL_CATEGORY && !trendOpen ? sortVideoPosts(filtered) : filtered;
+  }, [onShelf, use, lane, category, trendOpen]);
   const trendGroups = useMemo(() => (trendOpen ? groupTrendPosts(visible) : []), [trendOpen, visible]);
   const unusedCount = onShelf.filter((post) => !postCopied(post)).length;
   const doneCount = onShelf.length - unusedCount;
@@ -132,7 +141,7 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
   async function copyPost(post: StockPost) {
     setError("");
     try {
-      await navigator.clipboard.writeText(postText(post));
+      await navigator.clipboard.writeText(post.lane === "video" ? videoCardCopyText(post) : postText(post));
     } catch {
       setError("コピーできませんでした。");
       return;
@@ -311,7 +320,7 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
         <p className="story-note">
           {trendOpen
             ? "投稿する日付・時刻・順番の早い順です。上からコピーしてXへ出せます。"
-            : source
+            : source || isAgentLane(lane)
               ? note
               : category === ALL_CATEGORY
                 ? "カテゴリごとに分かれています。コピーすると済が付きます。引用バズは引用元のXポストを開けます。"
@@ -456,7 +465,15 @@ export function StoryStock({ locale, initialGenre }: { locale: Locale; initialGe
           ) : (
             <div className="mt-3 flex flex-col gap-3">
               {visible.map((post) =>
-                isAgentLane(lane) && category === ALL_CATEGORY ? (
+                lane === "video" && category === ALL_CATEGORY ? (
+                  <VideoStockCard
+                    key={post.id}
+                    post={post}
+                    title={title}
+                    copied={copied === post.id}
+                    onCopy={() => copyPost(post)}
+                  />
+                ) : isAgentLane(lane) && category === ALL_CATEGORY ? (
                   <AgentStockCard
                     key={post.id}
                     post={post}
